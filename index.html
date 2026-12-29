@@ -764,7 +764,7 @@ body.step-mode .btn-step { background: #7C3AED; color: #fff; border-color: #7C3A
 @media (max-width: 720px) { .holmes-banner, .conan-grid, .cipher-board, .egg-grid { grid-template-columns: 1fr; } .hb-vs { text-align: center; } }
 
 /* Print Styles */
-@media print {
+@media print { #back-core-star-pill { display: none !important; } 
   .topbar, .toolbar, .hero-actions, .card-cta { display: none !important; }
   body { background: #fff; }
   .tab-panel { display: block !important; page-break-before: always; }
@@ -8884,17 +8884,63 @@ function resetDetectiveAll() {
   resetCipherGame();
 }
 
-function jumpToQuestion(tabId, anchorId) {
-  switchTab(tabId);
+function jumpToQuestion(tabId, anchorId, instant) {
+  switchTab(tabId, true);
+  const panel = document.getElementById('panel-' + tabId);
+  if (panel) {
+    const allBtn = panel.querySelector('.filter-group .filter-btn');
+    if (allBtn && !allBtn.classList.contains('active')) filterQuestions(tabId, 'all', allBtn);
+  }
   const el = document.getElementById(anchorId);
   if (el) {
     el.classList.remove('hidden');
-    setTimeout(() => {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const det = el.querySelector('details:not(.scan-details)');
+    if (det) det.open = true;
+    const go = () => {
+      el.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
       el.classList.remove('flash-highlight');
       void el.offsetWidth;
       el.classList.add('flash-highlight');
-    }, 80);
+    };
+    requestAnimationFrame(() => setTimeout(go, instant ? 30 : 80));
+    if (instant) {
+      let cancelled = false;
+      const cancel = () => { cancelled = true; };
+      window.addEventListener('wheel', cancel, { once: true, passive: true });
+      window.addEventListener('touchstart', cancel, { once: true, passive: true });
+      setTimeout(() => { if (!cancelled) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 420);
+    }
+  }
+}
+
+function mountBackToCoreStarPill() {
+  const sp = new URLSearchParams(location.search);
+  const back = sp.get('back');
+  const fromCS = !!back || (document.referrer && document.referrer.includes('core_star'));
+  if (!fromCS || document.getElementById('back-core-star-pill')) return;
+  const target = back === 'overview' ? 'overview' : 'mistakes';
+  const label = target === 'overview' ? '← 返回冲星复习主页' : '← 返回冲星错题本';
+  const a = document.createElement('a');
+  a.id = 'back-core-star-pill';
+  a.href = './core_star.html#' + target;
+  a.textContent = label;
+  a.style.cssText = 'position:fixed;right:18px;bottom:20px;z-index:9999;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.32);border:1.5px solid rgba(251,191,36,.65);transition:transform .15s ease;';
+  a.onmouseenter = () => { a.style.transform = 'translateY(-2px)'; };
+  a.onmouseleave = () => { a.style.transform = 'none'; };
+  document.body.appendChild(a);
+}
+
+function handleDeepHash(instant) {
+  const id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  if (!id) return;
+  let tab = null;
+  if (id.startsWith('core-q-')) tab = 'core';
+  else if (id.startsWith('phy-q-') || id.startsWith('lab-phy-')) tab = 'phy';
+  else if (id.startsWith('m2-q-') || id.startsWith('lab-m2-')) tab = 'm2';
+  else if (id.startsWith('lab-')) tab = 'core';
+  else if (id.startsWith('panel-')) { switchTab(id.slice(6), false); return; }
+  if (tab && document.getElementById(id)) {
+    jumpToQuestion(tab, id, !!instant);
   }
 }
 
@@ -9129,14 +9175,14 @@ function toggleEnMode() {
   }
 }
 
-function switchTab(tabId) {
+function switchTab(tabId, noScroll) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
   const panel = document.getElementById('panel-' + tabId);
   const btn = document.querySelector('.nav-tab[data-tab="' + tabId + '"]');
   if (panel) panel.classList.add('active');
   if (btn) btn.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function filterQuestions(panelId, mode, btnEl) {
@@ -9263,7 +9309,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initAllCoreLabs();
   initPhyM2Labs();
   loadKatexWithFallback();
+  mountBackToCoreStarPill();
+  if (location.hash) handleDeepHash(true);
 });
+window.addEventListener('hashchange', () => handleDeepHash(false));
 
 
 

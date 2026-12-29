@@ -4570,7 +4570,7 @@ window.MICRO_TIPS = {
       <div class="sm-box fix"><div class="sm-lbl">${LP('🛡 Permanent Fix','🛡 永久防呆动作')}</div><div>${LB(c.fixEn, c.fixZh)}</div></div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;">
         <button class="btn ${isDone ? 'btn-gold' : ''}" id="sm-mark-done">${isDone ? `✓ ${LP('Corrected!','已订正过关!')}` : LP('Mark as Corrected (+80)','标记已订正 (+80)')}</button>
-        ${SLIP_ANCHOR_1218[c.id] ? `<a class="btn" href="./index.html#${SLIP_ANCHOR_1218[c.id]}" style="text-decoration:none;">📄 ${LP('12.18 Full Solution','回 12.18 原精讲')}</a>` : ''}
+        ${SLIP_ANCHOR_1218[c.id] ? `<a class="btn" href="./index.html?back=${currentView==='mistakes'?'mistakes':'overview'}#${SLIP_ANCHOR_1218[c.id]}" style="text-decoration:none;">📄 ${LP('12.18 Full Solution','回 12.18 原精讲')}</a>` : ''}
         <button class="btn btn-primary" id="sm-jump">${LP(`Drill Twin ${c.twin} →`,`直达孪生题 ${c.twin} →`)}</button>
       </div>`;
     panel.querySelector('#sm-mark-done').onclick = () => {
@@ -4618,7 +4618,7 @@ window.MICRO_TIPS = {
           <div class="scard-actions no-print">
             <button class="scard-mini-btn ans" data-scsol="${c.id}">💡 ${showSolByDefault ? LP('Hide Solution','收起答案') : LP('Answer & Steps','答案与思路')}</button>
             <button class="scard-mini-btn ${isDone ? 'done' : ''}" data-scfix="${c.id}">${isDone ? '✓ '+LP('Fixed','已订正') : LP('+80 Fix','订正 +80')}</button>
-            ${anchor ? `<a class="scard-mini-btn" href="./index.html#${anchor}" data-stop="1" title="${LP('Open original 12.18 full solution','直达 12.18 原卷精讲')}">📄 ${LP('12.18 Full','原精讲')}</a>` : ''}
+            ${anchor ? `<a class="scard-mini-btn" href="./index.html?back=${currentView==='mistakes'?'mistakes':'overview'}#${anchor}" data-stop="1" title="${LP('Open original 12.18 full solution','直达 12.18 原卷精讲')}">📄 ${LP('12.18 Full','原精讲')}</a>` : ''}
           </div>
           <div class="scard-sol">
             <div class="scard-sol-box ${isGood ? 'good' : 'wrong'}">
@@ -5956,6 +5956,12 @@ window.MICRO_TIPS = {
   document.body.classList.toggle('zen-mode', !!state.zen);
   if (zb) zb.classList.toggle('active', !!state.zen);
   setLang(state.lang || 'en');
+  const initHash = (location.hash || '').replace(/^#/, '');
+  if (['overview','mistakes','calculator','mock'].includes(initHash)) switchView(initHash);
+  window.addEventListener('hashchange', () => {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (['overview','mistakes','calculator','mock'].includes(h) && h !== currentView) switchView(h);
+  });
   updateGlobalProgress();
   refreshMoonPill();
   window.addEventListener('pageshow', refreshMoonPill);

@@ -9987,6 +9987,18 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </style>
 <style>#sky .stage5{margin:14px auto;position:relative;border:1px solid #bf995b;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 24%,#fffacb 0 7%,#91b9e042 7.3%,transparent 36%),linear-gradient(#181539,#565492 56%,#14132d)}#sky .stage5 #land3{position:relative;max-width:none;aspect-ratio:100/48}#sky .label5{text-align:center;color:#ffe39c;padding:9px;background:#132044cc}#sky .number5{position:absolute;right:19%;top:24%;font:bold clamp(25px,5vw,46px) Georgia;color:#fff4a1;text-shadow:0 2px 6px #450a1d;opacity:0}</style><style>#form62 input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #8799bb;background:#111a34;color:white;font:16px system-ui}#form62 input::placeholder{color:#bbc5d7}</style><style>
 #sky .info71,#sky .xp71{padding:12px 16px;border:1px solid #f2c98444;border-radius:14px;margin:10px auto;background:#0e1734aa}
+#sky .duo90{margin:10px 0;padding:10px 12px;border-radius:12px;border:1px solid #febd5644;background:rgba(255,255,255,.04)}
+#sky .duo90-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+#sky .duo90-pill{font-size:12px;padding:4px 10px;border-radius:999px;border:1px dashed #8292b866;color:#9aa8c7;background:rgba(255,255,255,.03)}
+#sky .duo90-pill.on{border:1px solid #ffdb83;color:#ffefb3;background:linear-gradient(135deg,#6f4d14,#2d2248);box-shadow:0 0 12px #ffdb8338;font-weight:700}
+#sky .boss90{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;margin:4px 0;background:#7f1d1d;color:#fecaca;border:1px solid #f87171;animation:pulse90 1.2s ease-in-out infinite}
+#sky .boss90.next{background:#78350f;color:#fde68a;border-color:#fbbf24;animation:none}
+@keyframes pulse90{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+#sky .land90{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#1e3a5f;color:#bae6fd;border:1px solid #38bdf866;margin-left:4px}
+#sky .tip90{margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(255,235,170,.09);border:1px solid #ffdb8344;color:#fde68a;font-size:12.5px}
+#sky .sweep90{margin-top:4px;font-size:11px!important;padding:4px 8px!important;background:#78350f!important;color:#fde68a!important;border:1px solid #f59e0b!important;border-radius:8px!important}
+@keyframes shake90{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+#grid4.shake90{animation:shake90 .26s ease}
 #sky .win71{margin:10px auto;border:1px solid #febd5677;border-radius:18px;padding:16px 4%;text-align:center;background:radial-gradient(ellipse at 50% 5%,#a3642b5e,transparent 40%),linear-gradient(155deg,#282854,#0c132b)}
 #sky .title71{font:bold clamp(32px,6vw,60px)/1.12 Georgia;letter-spacing:.12em;color:#ffe69c;text-shadow:0 0 20px #ffb7479c;animation:crown71 .58s both}
 #sky .stars71{color:#ffd471;letter-spacing:7px;font-size:27px;line-height:1.3;animation:crown71 .56s .14s backwards}
@@ -10221,8 +10233,24 @@ let tab=0,f=null,timer2,region=0,note=''
 const lands='初始森林 失落王城 极寒雪域 星辰高塔 深渊魔域 永夜神殿'.split(' '),mobs='荆棘狼王 堕落骑士 冰霜巨龙 星界魔导师 深渊女皇 永夜之神 花露史莱姆 暗翼蝠 熔岩巨像'.split(' '),curse='荆刺反击 裂甲斩 冰息 星陨 汲魂 日蚀'.split(' '),skill='银月守护 幽影诅咒 龙焰突击 晨曦祷告 破风箭 潮汐炮 花舞曲 极寒封印 猎鹰俯冲 红枫连斩 森之息 秘典结界 流沙缚 月下祈愿 天羽盾 深海咒 追踪箭 爆裂药剂 唐璜 西风颂 水仙花 忽必烈汗 夜莺颂 火焰之虎'.split(' '),el='光暗火光风水光水风火风暗火暗光水风火暗风风暗光火',types='防咒攻疗攻攻疗咒攻攻疗防咒疗防咒攻攻攻咒疗咒疗攻',gear=['无','铁剑','月弓','星杖','龙牙','圣冠'],own=()=>Object.keys(s.cards).map(Number),done=()=>ids.filter(x=>s.paid.includes(x)).length
 const words71=['全员归队。今晚我来守夜。','看清最后一步，胜负就定了。','我的龙还没飞够呢！','光照到了每一位归来的伙伴。','这一箭，风向刚好。','航线已打开，下一站由你决定。','让我把这一战写进副歌！','冰雪散了，路就在脚下。','鹰已经替我们看过下一座山。','最后一剑，送给不肯放弃的你。','大家都辛苦了，来喝碗热汤。','这一页，值得夹一枚金书签。','沙海再大，也留下了我们的足迹。','今夜的月光会记住你。','长枪收起，我们凯旋。','听见了吗？潮水在为你喝彩。','宝箱找到了，敌人也没逃掉。','这次的胜利配方，我记下了！']
 words71.push('这就是我改写的结局。','西风带来了胜利。','湖光又照亮了归途。','梦醒了，胜利还在。','夜莺在为你歌唱。','把这一刻画下来吧。')
+function csDone(){return Array.isArray(s.csPaid)?s.csPaid.filter(x=>x.startsWith('done:')).length:0}
+function progDone(){return done()+Math.floor(csDone()/2)}
+const tips90=['慢一点，冰面下还有一个解——别忘了 (rej.) 增根与 k≠0。','遇到因式分解，合上前用 n=2, m=1 三秒验一遍符号吧。','见到 AH = BH = CH，立刻把它翻译成：H 就是外心。','等腰三角形的对称轴，是四心一起排队的星光大道。','遇面积比先停五秒——双垂直就是相似 △，别硬算坐标！','330 + b 不是 33b；把单位和负号带好，这一步值得写进副歌。']
+function tip90(){return tips90[(s.n+s.r.clear+(f?f.n:0))%tips90.length]}
+function duoPanel90(){
+const has=id=>s.r.team.includes(id)
+const list=[
+  [[18,19],'拜伦 + 雪莱·西风','暴击 +15%'],
+  [[20,21],'华兹华斯 + 柯勒律治','每回合全队回血 8%'],
+  [[18,19,22],'拜伦 + 雪莱 + 济慈','技能/终极技 +25%']
+]
+return '<div class="duo90"><b style="color:#ffdb83;font-size:12.5px">✨ 诗社联动羁绊（上阵自动生效）</b><div class="duo90-row">'+list.map(([ids,nm,fx])=>{
+  const ok=ids.every(has),miss=ids.filter(i=>!has(i)).length
+  return '<span class="duo90-pill '+(ok?'on':'')+'">'+(ok?'✦ ':'')+nm+' · '+fx+(ok?'':'（缺'+miss+'）')+'</span>'
+}).join('')+'</div></div>'
+}
 function energy71(){
-return Math.max(0,5+done()+diary().days.length+s.r.flags.filter(x=>/^(quiz|mockMC)right\d+$/.test(x)).length-s.r.spent71)
+return Math.max(0,5+done()+Math.floor(csDone()/2)+diary().days.length+s.r.flags.filter(x=>/^(quiz|mockMC)right\d+$/.test(x)).length-s.r.spent71)
 }
 function init71(r){
 if(r.spent71==null){
@@ -10272,7 +10300,7 @@ return `<div class="win71"><small>${lands[Math.floor(n/5)]}　 /　 第 ${n+1} �
 <div class="loot71">${cards.map(([icon,title,val,quality],i)=>`<div class="${quality>=4?'rare71':''}" style="--wait:${.22+i*.11}s"><span>${icon}</span><small>${title}</small><b>${val}</b></div>`).join('')}</div>
 <small>奖励已自动入账 · 体力 −1，剩余 ${energy}　${first?(f.loot?'金币含地图宝箱 +'+f.loot:''):'积分和装备仅首通发放'}</small>
 <div class="xp71">${levels.join('<br>')}</div>
-${next===30?'<b>永夜神殿已通关</b>':done()<need?'<small>下一章还需掌握 '+(need-done())+' 题</small>':btn('next71','下一关 →',!energy,true)}
+${next===30?'<b>永夜神殿已通关</b>':progDone()<need?'<small>下一章还需掌握 '+(need-progDone())+' 题（含 Core 冲星站 2:1 折算！）</small>':btn('next71','下一关 →',!energy,true)}<div class="tip90">✎ ${tip90()}</div>
 ${btn('rest','前往营地')}${btn('again71','再次挑战',!energy)}${btn('back','地图')}${btn('study71',energy?'返回学习':'补充体力 · 去学习',false,!energy)}
 ${energy?'':'<small>首次掌握新题或首次答对排雷、模拟选择题可恢复体力。</small>'}</div>`
 }
@@ -10308,7 +10336,7 @@ const btn=(k,t,off=false,g=false)=>`<button data-act="${k}" ${off?'disabled':''}
 function camp(){
 let r=s.r,i=s.pet,l=s.cards[i]||1,a=r.rank[i]||0,b=r.bond[i]||0,z=stats(i),w=r.eq[i]||0,team=r.team.includes(i)
 return `<div class="banner"><div><small>${roles[i]} · ${el[i]} · ${types[i]}　Lv.${l}/60 · ${xp71(i)}</small><strong>${names[i]}</strong><br>生命 ${z.max}　攻击 ${z.atk}　防御 ${z.def}<br>${skill[i]} · ${({攻:'强力打击',防:'全队减伤',疗:'全队回血',咒:'削弱敌方攻击'})[types[i]]}<small>羁绊 ${b>=50?'SS':b>=30?'S':b>=15?'A':b>=5?'B':'C'} · 好感 Lv.${Math.min(10,1+Math.floor(b/5))} · ${b} 点</small>「${lines[i]}」<small>${b>=5?'我记得你第一次陪我出征的那天。':''}${b>=15?'那时我把一张写满错题的纸折成护符，至今还带在身边。':''}${b>=30?'月冠誓约已点亮。':''}${b>=50?'获得称号「永夜同行者」。':''}</small></div><div style="width:34%;box-shadow:0 0 ${a===6||b>=30?35:5}px gold">${art(i)}</div></div>
-${btn('book','经验书升级',!r.books||l>=60,true)}${btn('bulk','升最多 5 级',!r.books||l>=60)}${btn('rank','突破 '+a+'/6 · 3 石',r.stones<3||a>=6)}${btn('join',team?'离队':r.team.length===5?'替换队首':'入队',team&&r.team.length===1)}
+${duoPanel90()}${btn('book','经验书升级',!r.books||l>=60,true)}${btn('bulk','升最多 5 级',!r.books||l>=60)}${btn('rank','突破 '+a+'/6 · 3 石',r.stones<3||a>=6)}${btn('join',team?'离队':r.team.length===5?'替换队首':'入队',team&&r.team.length===1)}
 <p>装备 · ${gear[w]}　每星提升基础属性 12%</p>${gear.map((x,j)=>j?btn('equip'+j,'★'+j+x+' ×'+r.bag[j],!r.bag[j]):btn('equip0','卸下',!w)).join('')}
 <br>${btn('forge','锻造随机装备 · 300 金',r.gold<300)}
 <p>出战　${r.team.map(j=>names[j]).join(' / ')}</p>选择同行伙伴，首次掌握题目增加她的羁绊。每阶突破增加 15% 基础属性。
@@ -10318,8 +10346,8 @@ const enemy=n=>n%5===4?Math.floor(n/5):6+(n%5)%3
 function world(){
 let r=s.r
 return `${history71()}<p>远征进度　${r.clear} / 30　·　${r.team.map(i=>names[i]).join(' / ')}</p>${lands.map((x,j)=>btn('map'+j,x,false,j===region)).join('')}
-<div class="banner"><div><small>CHAPTER 0${region+1}　·　${lands[region]}</small><strong>${mobs[region]}</strong><br>每三回合强化攻击<small>掌握 ${region*10} 题开启本章，按顺序通关。<br>当前已掌握 ${done()} 题。</small></div><div style="width:32%">${pic(region)}</div></div>
-<div class="deck">${Array.from({length:5},(_,j)=>{let n=region*5+j;return btn('go'+n,pic(enemy(n))+(n+1)+' · '+mobs[enemy(n)]+'<br>'+(n<r.clear?('★'.repeat(r.best71[n]||0)+' 重温'):n>r.clear||done()<region*10?'未开放':energy71()?'挑战':'体力不足'),!energy71()||n>r.clear||done()<region*10,n===r.clear)}).join('')}</div>
+<div class="banner"><div><small>CHAPTER 0${region+1}　·　${lands[region]}</small><strong>${mobs[region]}</strong><br>每三回合强化攻击<small>掌握 ${region*10} 题开启本章，按顺序通关。<br>当前进度 ${progDone()} 题（12.18：${done()}${csDone()?' + Core 折算 +'+Math.floor(csDone()/2):''}）。</small></div><div style="width:32%">${pic(region)}</div></div>
+<div class="deck">${Array.from({length:5},(_,j)=>{let n=region*5+j,st=r.best71[n]||0,canSweep=n<r.clear&&st>=3;return '<div style="display:flex;flex-direction:column">'+btn('go'+n,pic(enemy(n))+(n+1)+' · '+mobs[enemy(n)]+'<br>'+(n<r.clear?('★'.repeat(st)+' 重温'):n>r.clear||progDone()<region*10?'未开放':energy71()?'挑战':'体力不足'),!energy71()||n>r.clear||progDone()<region*10,n===r.clear)+(canSweep?'<button class="sweep90" data-act="sweep'+n+'" '+(energy71()?'':'disabled')+'>⚡ 一键扫荡 · 体力−1</button>':'')+'</div>'}).join('')}</div>
 <small>组队上限 5 人。第 3、6、9 等回合 Boss 强击。首通获得积分、金币、经验书、突破石与随机装备。</small>`
 }
 const stories=['计算器失踪案｜绯娜：它们偷走了计算器！｜艾琳：追！我可不想手算三角函数。','王城的负号｜守卫：今天只准正数入城。｜绯娜：那我们把你移到等号另一边。','冰湖制动测试｜芙洛拉：谁说摩擦力可以忽略？｜艾琳：刚滑进湖里那位。','星塔的切线｜艾琳：弓箭走的是抛物线。｜绯娜：那我为什么还得求导？','深渊补考日｜女皇：交卷，最后三十秒！｜芙洛拉：先检查单位！','永夜的证明｜绯娜：这回不用计算器了。｜艾琳：因为你终于记住公式了？｜绯娜：因为我把电池装反了。'],jobs=['原职','圣盾骑士','星辉术士','飞翼游侠']
@@ -10356,9 +10384,12 @@ let dmg=Math.max(4,Math.round(u.atk*(!u.bad&&k&&duo8(18,19,22)?1.25:1)*(k===2?3.
 return {hit,crit,dmg}
 }
 function strike(u,v,k){
-let {hit,crit,dmg}=forecast(u,v,k),n=Math.random()*100<hit?dmg*(Math.random()*100<crit?2:1):0
+let {hit,crit,dmg}=forecast(u,v,k),isCrit=false,n=0
+if(Math.random()*100<hit){isCrit=Math.random()*100<crit;n=isCrit?dmg*2:dmg}
 if(!u.bad)u.points=(u.points||0)+Math.min(n,v.h);v.h=Math.max(0,v.h-n);if(cinema&&!broken)queue.push({u:{...u},v:{...v},n,k})
-log4(u.name+' → '+v.name+' '+(n?'−'+n:'闪避')+(v.h?'':' · 击败'))
+log4(u.name+' → '+v.name+' '+(n?(isCrit?'暴击 −':'−')+n:'闪避')+(v.h?'':' · 击败'))
+try{startSound();if(!n)bell([220]);else if(!v.h)bell([523,659,784,1047]);else if(isCrit)bell([587,880,1175]);else bell([392,494])}catch{}
+if(isCrit||!v.h){flash((!v.h?'⚔ 击败 '+v.name+'！':'')+(isCrit?' ✦ 暴击 −'+n+'！':''));setTimeout(()=>{let g=sky.querySelector('#grid4');if(g){g.classList.remove('shake90');void g.offsetWidth;g.classList.add('shake90')}},20)}
 if(k===1){u.cd=3;if(types[u.i]==='疗')for(let a of f.team)if(a.h&&dist(u.p,a.p)<=3){u.points=(u.points||0)+Math.min(a.max-a.h,u.atk);a.h=Math.min(a.max,a.h+u.atk)}}
 u.en=k===2?0:Math.min(3,(u.en||0)+1)
 }
@@ -10418,9 +10449,10 @@ return `<div class="top4"><b>${lands[region]} · ${f.n+1}　${f.end?f.win?'胜�
 let a=at(p),z=f.terrain[p],hot=a?.bad&&dist(p,u.p)<=u.range
 return `<button data-act="tile${p}" aria-label="${p} ${a?.name||z}" class="square ${a===u?'selected':a?.bad?'red':a?'ally':''} ${go.includes(p)?'can':''} ${hot?'hot':''}" ${f.end||timer2?'disabled':''}>${a?`<span class="flat">${a.name.slice(0,2)}</span><i style="width:${90*a.h/a.max}%"></i>${a.boss?'♛':a.used&&!a.bad?'✓':''}`:z==='地'?'':z}</button>`}).join('')}</div>
 <small>蓝格移动 · 红色实框可攻击 · 林闪避 +20% · 城防 +18 · 飞行可过河 · 箱首胜 +50 金</small></div>
-<div class="panel4">${f.end?`<strong>${f.win?'胜利':'撤退'}</strong><p>${f.note}</p>`:`<div style="float:right;width:33%">${art(u.i)}</div><b>${u.name} · ${job(u.i)?jobs[job(u.i)]:roles[u.i]}</b><br>HP ${u.h}/${u.max}<br>攻 ${u.atk}　防 ${u.def}<br>移动 ${u.mov}　射程 ${u.range}<br>${'◆'.repeat(u.en)+'◇'.repeat(3-u.en)} ${aura(u)?'羁绊 +20%':''}
-<hr>${v?v.name+'　HP '+v.h+'<br>射程 '+v.range+' · 移动 '+v.mov+'<br>':''}
-${ok?[0,1,2].map(k=>{let a=forecast(u,v,k);return btn('hit'+k,['普攻',skill[u.i],'终极技'][k]+' · '+a.dmg,timer2||k===1&&u.cd||k===2&&u.en<3,k===0)}).join('')+'<br>命中 '+forecast(u,v,0).hit+'% · 暴击 12%':heal?btn('heal','治疗',timer2):v?'目标不在攻击范围内':u.moved?'选红框敌人，或待机':'点蓝格移动或选择目标'}
+<div class="panel4">${f.end?`<strong>${f.win?'胜利':'撤退'}</strong><p>${f.note}</p><div class="tip90">✎ ${tip90()}</div>`:`<div style="float:right;width:33%">${art(u.i)}</div><b>${u.name} · ${job(u.i)?jobs[job(u.i)]:roles[u.i]}</b><br>HP ${u.h}/${u.max}<br>攻 ${u.atk}　防 ${u.def}<br>移动 ${u.mov}　射程 ${u.range}<br>${'◆'.repeat(u.en)+'◇'.repeat(3-u.en)} ${aura(u)?'羁绊 +20%':''}${duo8(18,19)?'<br><span style="color:#ffdb83;font-size:11px">✦ 诗社暴击 +15%</span>':''}${duo8(20,21)?'<br><span style="color:#86efac;font-size:11px">✦ 湖畔回血 +8%/回合</span>':''}
+${f.bad.some(b=>b.h&&b.boss)?(f.round%3===0?'<br><span class="boss90">⚠ Boss 本回合 1.6× 强击！</span>':f.round%3===2?'<br><span class="boss90 next">⏳ Boss 下回合 1.6× 蓄力</span>':''):''}
+<hr>${v?v.name+'　HP '+v.h+(f.terrain[v.p]==='林'?'<span class="land90">林 · 命中−20%</span>':f.terrain[v.p]==='城'?'<span class="land90">城 · 防御+18</span>':'')+'<br>射程 '+v.range+' · 移动 '+v.mov+'<br>':''}
+${ok?[0,1,2].map(k=>{let a=forecast(u,v,k);return btn('hit'+k,['普攻',skill[u.i],'终极技'][k]+' · '+a.dmg,timer2||k===1&&u.cd||k===2&&u.en<3,k===0)}).join('')+'<br>命中 '+forecast(u,v,0).hit+'% · 暴击 '+forecast(u,v,0).crit+'%':heal?btn('heal','治疗',timer2):v?'目标不在攻击范围内':u.moved?'选红框敌人，或待机':'点蓝格移动或选择目标'}
 <br>${btn('wait4','待机',timer2)}${btn('smart','代为行动',timer2)}`}
 <hr><b>战场日志</b><small>${f.log.join('<br>')}</small></div></div>`
 }
@@ -10844,7 +10876,7 @@ else if(k==='cinema')cinema=!cinema
 else if(k==='study71'){sky.close();return}
 else if(k==='again71'||k==='next71'){
 let n=f.n+Number(k==='next71')
-if(!energy71()||n>=30||n>r.clear||done()<Math.floor(n/5)*10)return
+if(!energy71()||n>=30||n>r.clear||progDone()<Math.floor(n/5)*10)return
 region=Math.floor(n/5);start(n);sky.scrollTop=0
 }
 else if(k==='deploy'&&energy71())f.intro=false
@@ -10868,8 +10900,12 @@ else if(k==='join'){if(r.team.includes(i))r.team=r.team.filter(v=>v!==i);else{if
 else if(k==='forge'){r.gold-=300;r.bag[1+Math.floor(Math.random()*5)]++}
 else if(k.startsWith('equip')){if(r.eq[i])r.bag[r.eq[i]]++;if(j)r.bag[j]--;r.eq[i]=j}
 else if(k.startsWith('map'))region=j
+else if(k.startsWith('sweep')&&energy71()){
+  let boss=j%5===4,gold=boss?120:60,books=boss?2:1
+  if(j<r.clear&&(r.best71[j]||0)>=3){r.spent71++;r.gold+=gold;r.books+=books;save();startSound();bell([523,659,784,1047]);flash('⚡ 扫荡第 '+(j+1)+' 关成功！+'+gold+' 金 · +'+books+' 经验书');render();return}
+}
 else if(k.startsWith('go')&&energy71()){start(j);sky.scrollTop=0}
-else if(k==='back'){stop();f=null;region=Math.min(5,Math.floor(done()/10),Math.floor(r.clear/5))}
+else if(k==='back'){stop();f=null;region=Math.min(5,Math.floor(progDone()/10),Math.floor(r.clear/5))}
 else if(k==='auto'){f.fx=null;if(timer2)stop();else timer2=setInterval(()=>{if(!show){turn(2);render()}},620)}
 else if(['atk','skill','ult'].includes(k))turn(['atk','skill','ult'].indexOf(k))
 else if(k.startsWith('pick')&&confirm('选择'+names[j]+'？已有角色将获得 6 石。')){if(s.cards[j])r.stones+=6;else s.cards[j]=1;s.pet=j;r.pick=true;tab=1}

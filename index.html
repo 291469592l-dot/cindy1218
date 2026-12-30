@@ -10154,6 +10154,18 @@ body.embed-drawer-93 .hero-header,body.embed-drawer-93 .tab-bar,body.embed-drawe
 body.embed-drawer-93 .main-container,body.embed-drawer-93 .container{max-width:100%!important;padding:8px 10px 30px!important;margin:0!important}
 body.embed-drawer-93 .filter-bar,body.embed-drawer-93 .section-banner{display:none!important}
 @media(prefers-reduced-motion:reduce){#sky .cutin93.go{animation:none!important;opacity:0!important}}
+#sky .harlan94{background-image:url(./assets/harlan.svg);background-size:cover;background-position:center 20%}
+#sky .dual-up-grid94{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+#sky .up-card94{display:flex;align-items:center;gap:10px;padding:11px;border-radius:14px;border:1.5px solid #94a3b855;background:linear-gradient(125deg,#171a36,#2d2248);color:#f8fafc;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+#sky .up-card94:hover{transform:translateY(-2px);border-color:#fde04788}
+#sky .up-card94.active{border-color:#fde047;background:linear-gradient(125deg,#1d3338,#3e2a50 62%,#6e4d1c);box-shadow:0 0 18px #fde04744,inset 0 0 0 1px #fef08a66}
+#sky .up-card94 .portrait{width:76px;height:76px;flex-shrink:0;margin:0}
+#sky .up-card94 .up-info{min-width:0;flex:1}
+#sky .up-card94 .up-info strong{display:block;font-size:clamp(15px,2.4vw,20px)!important;color:#ffefb3!important;line-height:1.2}
+#sky .up-card94 .up-info small{font-size:11.5px!important;color:#cbd5e1!important;margin-top:2px}
+#sky .up-pill94{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;margin-bottom:4px;background:#334155;color:#cbd5e1}
+#sky .up-card94.active .up-pill94{background:linear-gradient(90deg,#f59e0b,#fde047);color:#1e1b4b}
+@media(max-width:560px){#sky .dual-up-grid94{grid-template-columns:1fr}}
 #sky .sweep90{margin-top:4px;font-size:11px!important;padding:4px 8px!important;background:#78350f!important;color:#fde68a!important;border:1px solid #f59e0b!important;border-radius:8px!important}
 @keyframes shake90{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 #grid4.shake90{animation:shake90 .26s ease}
@@ -10253,9 +10265,9 @@ groups={phy:'物理',m2:'M2',core:'Core',drill:'变式'},
 roles='银月骑士 暗夜魔女 赤焰龙骑士 晨光祭司 逐风弓手 远洋提督 蔷薇歌姬 极光术师 猎鹰骑士 红枫剑士 森林医师 星塔学者 沙海公主 月读巫女 天羽枪骑 潮汐魔女 林间游侠 炼金术师'.split(' '),
 lines='今晚的月亮，照得清你写下的每一步。|那个负号藏得不错，还是被你找到了。|下一关坐稳了，我们从云上过去！|歇一会儿吧，我替你留着灯。|瞄准题目最后问的那个量。|画张图吧，航线就清楚了。|这一步漂亮，值得写进副歌。|慢一点，冰面下还有一个解。|从高处看，条件就连起来了。|这招练熟了，下次换你教我。|错题也能长出新芽。|合上书，讲一遍给我听吧。|一行一行走，沙海也有尽头。|你写下的答案，比预言更有趣。|先看方向，再算大小。|潮水会回来，忘掉的公式也会。|圈出关键词，跟着线索走。|等等，单位加上才算配方完整！'.split('|'),
 names='艾莉西亚 塞西莉亚 伊芙琳 索菲娅 岚希 维奥拉 莉芙 雪莱 阿黛尔 绯娜 芙洛拉 梅芙 莎米拉 千夜 奥蕾娜 薇澜 艾琳 桃乐丝'.split(' ')
-names.push('拜伦','雪莱·西风','华兹华斯','柯勒律治','济慈','布莱克')
-roles.push('永夜剑士','西风使者','湖畔祭司','梦境学者','夜莺诗人','烈焰画师')
-lines.push('命运？撕掉重写就是了。','冬天来了，春天还会远吗？','湖边的水仙开了，走走吧。','你是我梦里的人，还是我终于醒了？','把今天的小小胜利夹进诗集吧。','我在你的草稿里看见了一头发光的虎。')
+names.push('拜伦','雪莱·西风','华兹华斯','柯勒律治','济慈','布莱克','哈兰·埃里森')
+roles.push('永夜剑士','西风使者','湖畔祭司','梦境学者','夜莺诗人','烈焰画师','翠镜叛客')
+lines.push('命运？撕掉重写就是了。','冬天来了，春天还会远吗？','湖边的水仙开了，走走吧。','你是我梦里的人，还是我终于醒了？','把今天的小小胜利夹进诗集吧。','我在你的草稿里看见了一头发光的虎。','我没有嘴，但我必须呐喊——把这道压轴题撕开！')
 let s={paid:[],cash:0,pity:0,ten:0,n:0,dust:0,cards:{},pet:0},timer,result=[],msg=''
 function flash(t){toast.textContent=t;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,3200)}
 try{s=JSON.parse(localStorage.getItem(key))||s}catch{flash('浏览器存储不可用，请勿关闭页面')}
@@ -10389,7 +10401,7 @@ for(let g of bonuses){s.paid.push(g);s.cash+=960}
 reward();if(s.cash>old)flash('✦ +'+(s.cash-old)+' 积分 '+bonuses.map(g=>groups[g]+'集齐 +6 抽已计入').join(' '))
 save()}
 let tab=0,f=null,timer2,region=0,note=''
-const lands='初始森林 失落王城 极寒雪域 星辰高塔 深渊魔域 永夜神殿'.split(' '),mobs='荆棘狼王 堕落骑士 冰霜巨龙 星界魔导师 深渊女皇 永夜之神 花露史莱姆 暗翼蝠 熔岩巨像'.split(' '),curse='荆刺反击 裂甲斩 冰息 星陨 汲魂 日蚀'.split(' '),skill='银月守护 幽影诅咒 龙焰突击 晨曦祷告 破风箭 潮汐炮 花舞曲 极寒封印 猎鹰俯冲 红枫连斩 森之息 秘典结界 流沙缚 月下祈愿 天羽盾 深海咒 追踪箭 爆裂药剂 唐璜 西风颂 水仙花 忽必烈汗 夜莺颂 火焰之虎'.split(' '),el='光暗火光风水光水风火风暗火暗光水风火暗风风暗光火',types='防咒攻疗攻攻疗咒攻攻疗防咒疗防咒攻攻攻咒疗咒疗攻',gear=['无','铁剑','月弓','星杖','龙牙','圣冠'],own=()=>Object.keys(s.cards).map(Number),done=()=>ids.filter(x=>s.paid.includes(x)).length
+const lands='初始森林 失落王城 极寒雪域 星辰高塔 深渊魔域 永夜神殿'.split(' '),mobs='荆棘狼王 堕落骑士 冰霜巨龙 星界魔导师 深渊女皇 永夜之神 花露史莱姆 暗翼蝠 熔岩巨像'.split(' '),curse='荆刺反击 裂甲斩 冰息 星陨 汲魂 日蚀'.split(' '),skill='银月守护 幽影诅咒 龙焰突击 晨曦祷告 破风箭 潮汐炮 花舞曲 极寒封印 猎鹰俯冲 红枫连斩 森之息 秘典结界 流沙缚 月下祈愿 天羽盾 深海咒 追踪箭 爆裂药剂 唐璜 西风颂 水仙花 忽必烈汗 夜莺颂 火焰之虎 无声呐喊'.split(' '),el='光暗火光风水光水风火风暗火暗光水风火暗风风暗光火风',types='防咒攻疗攻攻疗咒攻攻疗防咒疗防咒攻攻攻咒疗咒疗攻攻',gear=['无','铁剑','月弓','星杖','龙牙','圣冠'],own=()=>Object.keys(s.cards).map(Number),done=()=>ids.filter(x=>s.paid.includes(x)).length
 const words71=['全员归队。今晚我来守夜。','看清最后一步，胜负就定了。','我的龙还没飞够呢！','光照到了每一位归来的伙伴。','这一箭，风向刚好。','航线已打开，下一站由你决定。','让我把这一战写进副歌！','冰雪散了，路就在脚下。','鹰已经替我们看过下一座山。','最后一剑，送给不肯放弃的你。','大家都辛苦了，来喝碗热汤。','这一页，值得夹一枚金书签。','沙海再大，也留下了我们的足迹。','今夜的月光会记住你。','长枪收起，我们凯旋。','听见了吗？潮水在为你喝彩。','宝箱找到了，敌人也没逃掉。','这次的胜利配方，我记下了！']
 words71.push('这就是我改写的结局。','西风带来了胜利。','湖光又照亮了归途。','梦醒了，胜利还在。','夜莺在为你歌唱。','把这一刻画下来吧。')
 function csDone(){return Array.isArray(s.csPaid)?s.csPaid.filter(x=>x.startsWith('done:')).length:0}
@@ -10686,12 +10698,12 @@ ${jobs.map((t,j)=>btn('job'+j,t,s.cards[i]<5,j===job(i))).join('')}
 <div class="deck">${own().map(i=>card(i)).join('')}</div>`
 }
 let renderer,broken=false,queue=[],show=null,cinema=true
-const ults=['月神降临','紫夜星蚀','赤龙焚空'],tints=['#8df5ff','#de8aff','#ff7943'];ults[18]='永夜断罪';ults[19]='西风颂歌';ults[20]='水仙圣辉';ults[21]='幻梦星海';tints[18]='#ff6b81';tints[19]='#5efce8';tints[20]='#ffe066';tints[21]='#c084fc';ults[22]='夜莺花咏';ults[23]='烈焰虎啸';tints[22]='#fda4af';tints[23]='#fb923c'
+const ults=['月神降临','紫夜星蚀','赤龙焚空'],tints=['#8df5ff','#de8aff','#ff7943'];ults[18]='永夜断罪';ults[19]='西风颂歌';ults[20]='水仙圣辉';ults[21]='幻梦星海';tints[18]='#ff6b81';tints[19]='#5efce8';tints[20]='#ffe066';tints[21]='#c084fc';ults[22]='夜莺花咏';ults[23]='烈焰虎啸';tints[22]='#fda4af';tints[23]='#fb923c';ults[24]='齿轮·无声呐喊';tints[24]='#34d399'
 let hero6=0,spin6=0,playing=false,zoom7=false
 function gallery(){
 let i=hero6
 show={u:{i,name:names[i]},v:{i:7,bad:true,range:2,h:100,name:'暗翼蝠'},k:i<3?2:1,n:320,idle:!playing}
-return `<div style="text-align:center">${[0,1,2,18,19,20,21,22,23].map(j=>btn('hero'+j,(j>=18&&j<=21?'✦ ':j>=22?'◈ ':'')+names[j],false,j===i)).join('')}
+return `<div style="text-align:center">${[24,18,0,1,2,21,20,19,22,23].map(j=>btn('hero'+j,((j>=18&&j<=21)||j===24?'✦ ':j>=22?'◈ ':'')+names[j],false,j===i)).join('')}
 <section class="stage5 drag93" style="background:radial-gradient(ellipse at 50% 80%,${tints[i]||'#d7b572'}55,transparent 65%),linear-gradient(#090e27,#28244e)"><div class="label5" style="color:${tints[i]||'#edd2aa'}">${'★'.repeat(five8(i)?5:four8(i)?4:3)}　${roles[i]} · ${names[i]}　/　${ults[i]||skill[i]}${mockC6?' · ✦ 预览满命':''}</div><div id="land3"></div><span class="number5">−320</span></section>
 ${playing?btn('idle','返回待机'):btn('zoom7',zoom7?'查看全身':'人物特写')+btn('mockC6',mockC6?'✦ 满命光环：开':'✦ 预览 C6 光环',false,mockC6)+btn('turnL','↶ 左转')+btn('demo','▶ 试演 · '+(ults[i]||skill[i]),false,true)+btn('turnR','右转 ↷')}
 <small>💡 可直接在舞台上按住左右拖拽 360° 旋转模型。试演伤害为示例，不消耗积分，不改变队伍或存档。</small><div class="deck">${names.map((name,j)=>btn('hero'+j,art(j)+name,false,j===i)).join('')}</div></div>`
@@ -10814,10 +10826,10 @@ if(!show)for(let p of cells){
   }
 }
 
-const hair=['#ebedff','#391c58','#cd392b','#f4bf73','#378e91','#283864','#ed7b90','#cedaff','#743927','#ae4226','#99b184','#bc93da','#ece3df','#231836','#efd17c','#2c939c','#914c2f','#ef79af','#241928','#e2e8ef','#905e3e','#b491df','#f4a794','#b43c16']
+const hair=['#ebedff','#391c58','#cd392b','#f4bf73','#378e91','#283864','#ed7b90','#cedaff','#743927','#ae4226','#99b184','#bc93da','#ece3df','#231836','#efd17c','#2c939c','#914c2f','#ef79af','#241928','#e2e8ef','#905e3e','#b491df','#f4a794','#b43c16','#342c33']
 
 function model(u,j){
-let g=group(S),i=u.i,monster=u.bad,c=hair[i],gold='#ffca66',skin=i===12?'#bb775a':'#ffd8ba',dark='#201b36',ice='#b9faff',cloth=['#3851a3','#572583','#b01d37','#fff6cf','#086766','#243368','#dc4f78','#4b87cf','#12604c','#b02a34','#458253','#613675','#bc5833','#942641','#4875ac','#1179a2','#326041','#c44096','#721936','#338c99','#326046','#443479','#b95569','#562718'][i]
+let g=group(S),i=u.i,monster=u.bad,c=hair[i],gold='#ffca66',skin=i===12?'#bb775a':'#ffd8ba',dark='#201b36',ice='#b9faff',cloth=['#3851a3','#572583','#b01d37','#fff6cf','#086766','#243368','#dc4f78','#4b87cf','#12604c','#b02a34','#458253','#613675','#bc5833','#942641','#4875ac','#1179a2','#326041','#c44096','#721936','#338c99','#326046','#443479','#b95569','#562718','#f5b727'][i]
 let kind=monster?u.range>1?'orb':'claw':job(i)?['','shield','orb','bow'][job(i)]:[4,16].includes(i)?'bow':types[i]==='疗'?'heal':types[i]==='咒'?'orb':types[i]==='防'?'shield':'sword'
 let body=group(g),arm=group(body,.31,.84,0),head=group(body,0,1.33,0),tail=group(head,0,.15,-.27)
 let heroCon=!monster&&((show&&show.idle&&mockC6)?6:(typeof conOf==='function'?conOf(i):0))
@@ -10920,6 +10932,7 @@ if(i===18){cloth='#721936';c='#241928'}
 if(i===19){cloth='#1d7a84';c='#e2e8ef'}
 if(i===20){cloth='#2e6446';c='#905e3e'}
 if(i===21){cloth='#3b246e';c='#b491df'}
+if(i===24){cloth='#f5b727';c='#342c33';hLite='#c8c4d1';metal='#b91c1c'}
 gold='#f0bc68'
 
 let skirt=group(rig,0,2.98,0),locks=[],cloaks=[],eyes=[]
@@ -10965,7 +10978,7 @@ let tex=document.createElement('canvas');tex.width=show?768:512;tex.height=tex.w
 let ctx=tex.getContext('2d');ctx.scale(tex.width/600,tex.width/600)
 let grad=ctx.createLinearGradient(0,150,0,590)
 grad.addColorStop(0,i===12?'#9c5a43':'#e89987');grad.addColorStop(.5,i===12?'#df9868':'#fff0df');grad.addColorStop(1,i===12?'#bb7557':'#ffddc6');ctx.fillStyle=grad;ctx.fillRect(0,0,600,600)
-let iris=['#6462c5','#b538fb','#ee451d','#b68032','#159588','#3f5aca','#cf4270','#49a6e1','#ab6b20','#bb3f27','#669233','#7742ac','#665899','#b03255','#4b8dcb','#578ac2','#34916a','#de3c85','#be2848','#26b8bc','#469857','#8936ac','#5e9934','#f69c32'][i]
+let iris=['#6462c5','#b538fb','#ee451d','#b68032','#159588','#3f5aca','#cf4270','#49a6e1','#ab6b20','#bb3f27','#669233','#7742ac','#665899','#b03255','#4b8dcb','#578ac2','#34916a','#de3c85','#be2848','#26b8bc','#469857','#8936ac','#5e9934','#f69c32','#10b981'][i]
 function path(s,col){ctx.fillStyle=col;ctx.fill(new Path2D(s))}
 function ellipse(x,y,a,b,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,2*P);ctx.fill()}
 for(let q of [1,-1]){
@@ -11044,6 +11057,16 @@ cone(hat,'#2e1a58',0,.02,0,.78,.06,.74,20,{out:.025})
 ring(hat,'#c084fc',.76,.03,.022)
 cone(hat,'#3b246e',0,.48,-.04,.4,.86,.04,14,{out:.03}).rotation.x=-.18
 jewel(hat,0,.22,.4,.11,'#e9d5ff')
+}else if(i===24){
+// Harlan Ellison: iconic glowing emerald-green retro sunglasses + gold aviator bridge!
+let shades=group(head,0,.04,.465)
+for(let q of [-1,1]){
+  let ln=part(shades,new T.BoxGeometry(.29,.16,.04),'#10b981',q*.17,0,.01,{mat:{emissive:'#059669',emissiveIntensity:.55,transparent:true,opacity:.9}})
+  part(shades,new T.BoxGeometry(.32,.19,.028),'#f59e0b',q*.17,0,-.008,{metal:true})
+  part(shades,new T.BoxGeometry(.05,.04,.34),'#f59e0b',q*.35,.01,-.15,{metal:true})
+}
+part(shades,new T.BoxGeometry(.1,.032,.04),'#fef08a',0,.04,.01,{metal:true})
+part(shades,new T.BoxGeometry(.64,.025,.03),'#f59e0b',0,.09,.01,{metal:true})
 }else if(i===18){
 // Byron: sharp dark-gold duel crown & crimson rose ornament
 for(let q of [-1,1])line(head,gold,.022,[0,.34,.55],[q*.28,.48,.42],[q*.48,.28,.18])
@@ -11122,6 +11145,13 @@ if(i===18){
     let a=m*Math.PI/4
     blade(halo,m%2?'#fffbeb':'#fde047',Math.cos(a)*.92,Math.sin(a)*.92,0,.34,.08,a-Math.PI/2)
   }
+}else if(i===24){
+  // Harlan: floating emerald & gold clockwork gear halo + crimson diamond lapel
+  let gears=group(rig,0,3.88,-.55);g.userData.finery.cloaks.push(gears)
+  part(gears,new T.TorusGeometry(.78,.038,8,24),'#f59e0b',0,0,0,{metal:true})
+  part(gears,new T.TorusGeometry(.48,.032,6,18),'#34d399',0,0,.08,{mat:{emissive:'#10b981',emissiveIntensity:.72}})
+  for(let m=0;m<8;m++){let a=m*Math.PI/4;part(gears,new T.BoxGeometry(.14,.24,.06),'#fde047',Math.cos(a)*.86,Math.sin(a)*.86,0,{metal:true}).rotation.z=a-Math.PI/2}
+  jewel(rig,0,3.62,.39,.14,'#34d399')
 }else if(i===21){
   // Coleridge: floating dream astrolabe rings & grimoire
   let astro=group(rig,-.75,3.8,-.2)
@@ -11253,7 +11283,7 @@ if(arrow){box(bolt,gold,0,0,0,.84,.043,.04);cone(bolt,ice,.46,0,0,.091,.24).rota
 else ball(bolt,color,0,0,0,.19,{mat:{emissive:color,emissiveIntensity:.85}})
 let sparks=Array.from({length:14},(_,j)=>part(S,new T.OctahedronGeometry(j%2?.055:.042),j%3?'#ffffff':color,0,0,0,{mat:{emissive:color,emissiveIntensity:.95}}))
 
-const special=k===2&&!u.bad&&[0,1,2,18,19,20,21].includes(u.i),accent=special?(tints[u.i]||color):color
+const special=k===2&&!u.bad&&[0,1,2,18,19,20,21,24].includes(u.i),accent=special?(tints[u.i]||color):color
 function drift(g,time,speed){
 let {finery:w,head,tail,body,conHalo}=g.userData
 if(conHalo)conHalo.rotation.y=time*1.3
@@ -11279,6 +11309,9 @@ ball(trail6,'#150932',0,0,0,.364)
 for(let j=0;j<3;j++){let orbit=part(trail6,new T.TorusGeometry(.56,.028,6,42),accent,0,0,0,{mat:{emissive:accent,emissiveIntensity:1}});orbit.rotation.x=.9;orbit.rotation.y=j*1.04}
 }else if(u.i===19){
 for(let j=0;j<4;j++){let wR=part(trail6,new T.TorusGeometry(.32+j*.16,.028,6,36),'#5efce8',-j*.16,0,0,{mat:{emissive:'#5efce8',emissiveIntensity:.95}});wR.rotation.y=Math.PI/2;embers.push(wR)}
+}else if(u.i===24){
+for(let j=0;j<3;j++){let gr=part(trail6,new T.TorusGeometry(.42+j*.19,.036,6,16),j%2?'#fde047':'#34d399',0,0,0,{mat:{emissive:j%2?'#f59e0b':'#10b981',emissiveIntensity:1}});gr.rotation.z=j*.7;embers.push(gr)}
+for(let j=0;j<8;j++){let a=j*Math.PI/4,sp=part(trail6,new T.BoxGeometry(.09,.28,.05),'#fef08a',Math.cos(a)*.62,Math.sin(a)*.62,0,{mat:{emissive:'#34d399',emissiveIntensity:.95}});sp.rotation.z=a-Math.PI/2;embers.push(sp)}
 }else if(u.i===20){
 for(let j=0;j<8;j++){let a=j*Math.PI/4,pet=part(trail6,new T.OctahedronGeometry(.11),j%2?'#ffe066':'#ffffff',Math.cos(a)*.52,Math.sin(a)*.52,0,{mat:{emissive:'#fde047',emissiveIntensity:1}});pet.scale.y=2;pet.rotation.z=a-Math.PI/2;embers.push(pet)}
 }else{
@@ -11337,7 +11370,7 @@ if(special){
 aura6.position.x=A.position.x;aura6.rotation.y=p*8
 trail6.visible=p>.27&&p<.79;trail6.position.set(-1.52+3.39*fly,1.05+.29*Math.sin(fly*Math.PI),.69)
 trail6.scale.setScalar(Math.min(1,Math.max(0,(p-.27)*11),Math.max(0,(.79-p)*6)))
-trail6.rotation.z=u.i===1||u.i===20||u.i===21?p*10:.22*Math.sin(7*p)
+trail6.rotation.z=u.i===1||u.i===20||u.i===21||u.i===24?p*10:.22*Math.sin(7*p)
 embers.forEach((o,j)=>{if(u.i===19)o.scale.setScalar(1+.25*Math.sin(24*p-j));else if(u.i!==20)o.position.y=.19*Math.sin(22*p-j*.46)})
 bolt.visible=slash.visible=false
 C.zoom=1+.09*strike;C.updateProjectionMatrix()
@@ -11355,7 +11388,7 @@ ${done()===56&&!s.r.pick?[0,1,2].map(j=>btn('pick'+j,'自选 '+names[j])).join('
 }
 function restore(data){
 let {state:x,study:y}=data,r=x.r,num=v=>Number.isSafeInteger(v)&&v>=0,idx=j=>num(j)&&j<names.length,dict=o=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.entries(o).every(([k,v])=>String(+k)===k&&idx(+k)&&num(v))
-if((x.guarantee8!==undefined&&typeof x.guarantee8!=="boolean")||x.pity>79||x.ten>9||(r.jobs&&(!dict(r.jobs)||Object.values(r.jobs).some(v=>v>3)))||(r.con&&(!dict(r.con)||Object.values(r.con).some(v=>v>6)))||(r.pulls&&!Array.isArray(r.pulls))||data.version!==2||![x.cash,x.n,x.ten,x.pity,x.dust,r.clear,r.gold,r.stones,r.books,r.count].every(num)||r.clear>30||![x.cards,r.rank,r.eq,r.bond].every(dict)||!idx(x.pet)||!x.cards[x.pet]||!Array.isArray(r.team)||!r.team.length||r.team.length>5||!r.team.every(j=>idx(j)&&x.cards[j])||!Array.isArray(r.bag)||r.bag.length!==6||!r.bag.every(num)||![r.flags,r.reviews,x.paid].every(a=>Array.isArray(a)&&a.every(v=>typeof v==='string'))||!y||!Object.entries(y).every(([k,v])=>ids.includes(k)&&['todo','review','done'].includes(v)))throw Error()
+if((x.guarantee8!==undefined&&typeof x.guarantee8!=="boolean")||(x.upChoice8!==undefined&&x.upChoice8!==0&&x.upChoice8!==1)||x.pity>79||x.ten>9||(r.jobs&&(!dict(r.jobs)||Object.values(r.jobs).some(v=>v>3)))||(r.con&&(!dict(r.con)||Object.values(r.con).some(v=>v>6)))||(r.pulls&&!Array.isArray(r.pulls))||data.version!==2||![x.cash,x.n,x.ten,x.pity,x.dust,r.clear,r.gold,r.stones,r.books,r.count].every(num)||r.clear>30||![x.cards,r.rank,r.eq,r.bond].every(dict)||!idx(x.pet)||!x.cards[x.pet]||!Array.isArray(r.team)||!r.team.length||r.team.length>5||!r.team.every(j=>idx(j)&&x.cards[j])||!Array.isArray(r.bag)||r.bag.length!==6||!r.bag.every(num)||![r.flags,r.reviews,x.paid].every(a=>Array.isArray(a)&&a.every(v=>typeof v==='string'))||!y||!Object.entries(y).every(([k,v])=>ids.includes(k)&&['todo','review','done'].includes(v)))throw Error()
 if(r.spent71!=null&&(!num(r.spent71)||!dict(r.xp71)||!r.best71||Object.values(r.best71).some(z=>!num(z)||z>3)||!Array.isArray(r.log71)||!r.log71.every(z=>z&&[z.n,z.pts,z.gold,z.books,z.stones,z.stars].every(num)&&z.stars<=3&&Array.isArray(z.items)&&z.items.every(v=>num(v)&&v<=5))||(r.catch71!=null&&!num(r.catch71))))throw Error()
 if(x.archive72&& (Array.isArray(x.archive72)||typeof x.archive72!=='object'||!Object.values(x.archive72).every(v=>['review','done'].includes(v))))throw Error()
 if(x.journal){let a=x.journal;if(!Array.isArray(a.days)||!a.days.every(num)||!Array.isArray(a.entries)||!a.entries.every(z=>z&&num(z.n)&&num(z.d)&&typeof z.key==='string'&&typeof z.label==='string')||!a.pending||typeof a.pending!=='object'||Array.isArray(a.pending)||!Object.values(a.pending).every(num))throw Error()}
@@ -11503,27 +11536,30 @@ window.setMastery=(...a)=>{let old=s.cash
 if(ids.includes(a[0])&&['review','done'].includes(a[1])&&masteryState[a[0]]!==a[1]){if(a[1]==='review')remember72(a[0],true);daily();repeat62(a[0],a[1]==='review')}
 if(a[1]==='done'&&masteryState[a[0]]==='review'&&!s.r.reviews.includes(a[0])){s.r.reviews.push(a[0]);s.r.stones+=3}original(...a);sync(old)}
 sync()
-const cycle8=21*86400000,epoch8=Date.parse('2026-12-23T00:00:00+08:00'),order8=[18,21,20,19],five8=i=>i<3||i>=18&&i<=21,four8=i=>i<9||i>=18
+const cycle8=21*86400000,epoch8=Date.parse('2026-12-23T00:00:00+08:00'),order8=[18,24,21,20,19],dualOrder94=[[18,24],[21,20],[19,18],[24,21],[20,19]],five8=i=>i<3||i>=18&&i<=21||i===24,four8=i=>i<9||i>=18
+function upIdx94(){return s.upChoice8===0?0:1}
+function curPair94(n=season8()){return dualOrder94[n%dualOrder94.length]}
 let limited8=true,shown8=-1
 function season8(){return Math.max(0,Math.floor((Date.now()-epoch8)/cycle8))}
 function date8(n){return new Date(epoch8+n*cycle8+28800000).toISOString().slice(0,10)}
 function clock8(){let h=Math.max(0,Math.ceil((epoch8+(shown8+1)*cycle8-Date.now())/3600000));return Math.floor(h/24)+' 天 '+h%24+' 小时'}
 function poets8(){
-let n=shown8=season8(),i=order8[n%4],next=order8[(n+1)%4]
-return `<div style="margin:12px 0"><button id="limited8" class="${limited8?'gold':''}">诗社限定 UP</button> <button id="normal8" class="${limited8?'':'gold'}">常驻召唤</button></div>`+(limited8?`
-<div class="banner" style="background:linear-gradient(115deg,#15132d,#39234e 66%,#754459);border:1px solid #bd9768;padding:16px">
-<div><small style="color:#e7c489;letter-spacing:2px">午夜诗社　/　VOL. ${n+1}</small>
-<strong style="color:#ffe0a3">${names[i]}　UP</strong>
-<div style="color:#ffda87">★★★★★ · ${roles[i]}</div><p>「${lines[i]}」</p>
-<small>四星 UP　济慈 · 布莱克</small>
-<small>距换期 <b id="clock8">${clock8()}</b></small>
-</div><div style="width:39%;max-width:300px">${art(i)}</div></div>
-<p style="color:#ffdf9c">${s.guarantee8?'✦ 大保底生效 · 下个限定池五星必为':'下个五星有 50% 概率为'}${names[i]}　·　最多 ${(s.guarantee8?80:160)-s.pity} 抽获得当期 UP</p>
-<details><summary>下期 · ${names[next]}　${date8(n+1)} 00:00 北京时间</summary>
-<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">${order8.map((_,k)=>{let j=order8[(n+k)%4];return '<div style="display:flex;align-items:center"><div style="width:38%">'+art(j)+'</div><div>'+names[j]+'<small>'+date8(n+k)+' 开始</small></div></div>'}).join('')}</div>
-每 21 天轮换，四期后循环。按设备时间计算，北京时间零点交接。五星限定只在本人当期出现。济慈和布莱克每期均在限定池。</details>`:
-'<p>常驻五星 · 艾莉西亚、塞西莉亚、伊芙琳。常驻池不含诗社新角色，不消耗限定大保底。</p>')+
-'<small>两池共享四星与五星计数，换期继续累计。限定池若五星未中 UP，下次限定池五星必为届时的 UP。</small>'
+let n=shown8=season8(),pair=curPair94(n),pick=upIdx94(),target=pair[pick],nextPair=curPair94(n+1)
+return `<div style="margin:12px 0"><button id="limited8" class="${limited8?'gold':''}">限定双 UP</button> <button id="normal8" class="${limited8?'':'gold'}">常驻召唤</button></div>`+(limited8?`
+<div class="banner" style="background:linear-gradient(115deg,#12242a,#2d2248 56%,#693e4e);border:1px solid #bd9768;padding:15px;flex-direction:column;align-items:stretch">
+<div style="max-width:100%"><small style="color:#e7c489;letter-spacing:2px">午夜诗社 × 翠镜叛客　/　VOL. ${n+1} · 双五星同时 UP</small>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:2px">
+<strong style="color:#ffe0a3;font-size:clamp(19px,3vw,26px)">${names[pair[0]]}　×　${names[pair[1]]}</strong>
+<small style="color:#a7f3d0">四星 UP 济慈 · 布莱克　|　距换期 <b id="clock8">${clock8()}</b></small>
+</div>
+<div class="dual-up-grid94">${pair.map((cid,k)=>{let act=k===pick;return '<button type="button" id="upPick'+k+'" class="up-card94 '+(act?'active':'')+'">'+art(cid)+'<div class="up-info"><span class="up-pill94">'+(act?'✦ 当前定轨 UP':'点击切换定轨')+'</span><strong>'+names[cid]+'</strong><small>★★★★★ · '+roles[cid]+'</small><small>「'+lines[cid]+'」</small></div></button>'}).join('')}</div>
+</div></div>
+<p style="color:#ffdf9c">${s.guarantee8?'✦ 大保底生效 · 下个限定池五星必为':'下个五星有 50% 概率为'} <b>${names[target]}</b>　·　最多 ${(s.guarantee8?80:160)-s.pity} 抽必得定轨 UP（切换定轨保留全部保底！）</p>
+<details><summary>双 UP 轮换表 · 下期 ${names[nextPair[0]]} × ${names[nextPair[1]]}（${date8(n+1)} 00:00）</summary>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px">${dualOrder94.map((_,k)=>{let pr=curPair94(n+k);return '<div style="display:flex;align-items:center;gap:6px;padding:6px;border-radius:10px;background:#1e293b88"><div style="width:44px;flex-shrink:0">'+art(pr[0])+'</div><div style="width:44px;flex-shrink:0">'+art(pr[1])+'</div><div><small style="color:#fde68a">'+names[pr[0]]+' × '+names[pr[1]]+'</small><small>'+date8(n+k)+' 开始</small></div></div>'}).join('')}</div>
+每 21 天轮换，每期固定两位五星同时 UP，可自由切换定轨目标且共享四/五星保底与大保底。济慈和布莱克每期均在限定池。</details>`:
+'<p>常驻五星 · 艾莉西亚、塞西莉亚、伊芙琳。常驻池不含限定新角色，不消耗限定大保底。</p>')+
+'<small>两池共享四星与五星计数，换期继续累计。限定池若五星未中定轨 UP，下次限定池五星必为届时定轨 UP。</small>'
 }
 setInterval(()=>{let e=sky.querySelector('#clock8');if(sky.open&&e&&!active81){if(shown8!==season8())render();else e.textContent=clock8()}},30000)
 function roll8(n){
@@ -11532,14 +11568,14 @@ if(s.pity>=79||r<.02){
 if(limited8){
 let win=s.guarantee8||Math.random()<.5
 s.guarantee8=!win
-if(win)return order8[n%4]
+if(win)return curPair94(n)[upIdx94()]
 }
 return Math.floor(Math.random()*3)}
 if(s.ten>=9||r<.15)return limited8&&Math.random()<.5?22+Math.floor(Math.random()*2):3+Math.floor(Math.random()*6)
 return 9+Math.floor(Math.random()*9)
 }
-function art(i){if(i>=18)return `<span class="portrait poet8" role="img" aria-label="${names[i]}" style="background-position:${i%3*50}% ${i>=21?100:0}%"></span>`;return `<span class="portrait sheet${Math.floor(i/9)}" role="img" aria-label="${names[i]}" style="background-position:${i%3*50}% ${Math.floor(i%9/3)*50}%"></span>`}
-const voice81={0:'月光落在盾上，艾莉西亚替你守住最后一道防线。',1:'群星熄灭的瞬间，塞西莉亚睁开了双眼。',2:'听，云海之上，伊芙琳正乘赤龙归来。',18:'她把命运写成决斗书。落款，拜伦。',19:'当最后一片枯叶升空，雪莱带来了春天。',20:'湖面没有起风。是华兹华斯，唤醒了一万朵水仙。',21:'你以为自己醒了？柯勒律治，才刚翻开梦的第一页。'}
+function art(i){if(i===24)return `<span class="portrait harlan94" role="img" aria-label="${names[i]}"></span>`;if(i>=18)return `<span class="portrait poet8" role="img" aria-label="${names[i]}" style="background-position:${i%3*50}% ${i>=21?100:0}%"></span>`;return `<span class="portrait sheet${Math.floor(i/9)}" role="img" aria-label="${names[i]}" style="background-position:${i%3*50}% ${Math.floor(i%9/3)*50}%"></span>`}
+const voice81={0:'月光落在盾上，艾莉西亚替你守住最后一道防线。',1:'群星熄灭的瞬间，塞西莉亚睁开了双眼。',2:'听，云海之上，伊芙琳正乘赤龙归来。',18:'她把命运写成决斗书。落款，拜伦。',19:'当最后一片枯叶升空，雪莱带来了春天。',20:'湖面没有起风。是华兹华斯，唤醒了一万朵水仙。',21:'你以为自己醒了？柯勒律治，才刚翻开梦的第一页。',24:'戴上翠镜，把所有规矩敲碎。哈兰·埃里森，准时开火。'}
 let sound81=true,ctx81,active81=false
 try{sound81=localStorage.moonSound81!=='off'}catch{}
 function cinema81(items,preview=false){
@@ -11558,7 +11594,7 @@ function startSound(){try{ac=ctx81??=new AudioContext();ac.resume();vol=ac.creat
 function bell(notes){if(!sound81||!vol)return
 notes.forEach((hz,i)=>{let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.095;o.frequency.value=hz;o.connect(g);g.connect(vol);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.062,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+1.35);o.start(t);o.stop(t+1.4)})}
 function stopVoice(){if(spoken){window.speechSynthesis?.cancel();spoken=false}}
-const jp82={0:'月光が盾に宿る。最後の砦は、アリシアが守る。',1:'星々が消えたその瞬間、セシリアは目を開いた。',2:'聞こえるか。雲海の彼方から、赤き竜に乗って、エヴリンが帰ってくる。',18:'彼女は運命を決闘状に書き換えた。署名は、バイロン。',19:'最後の枯れ葉が舞い上がるとき、シェリーが春を連れてくる。',20:'湖に風は吹いていない。一万輪の水仙を目覚めさせたのは、ワーズワース。',21:'もう目が覚めたと思った？ コールリッジは今、夢の最初のページを開いたばかり。'}
+const jp82={0:'月光が盾に宿る。最後の砦は、アリシアが守る。',1:'星々が消えたその瞬間、セシリアは目を開いた。',2:'聞こえるか。雲海の彼方から、赤き竜に乗って、エヴリンが帰ってくる。',18:'彼女は運命を決闘状に書き換えた。署名は、バイロン。',19:'最後の枯れ葉が舞い上がるとき、シェリーが春を連れてくる。',20:'湖に風は吹いていない。一万輪の水仙を目覚めさせたのは、ワーズワース。',21:'もう目が覚めたと思った？ コールリッジは今、夢の最初のページを開いたばかり。',24:'緑のレンズ越しに、ルールなんて叩き割ってやる。ハーラン・エリスン、出陣よ。'}
 let jpOn=false,sys=window.speechSynthesis
 try{jpOn=localStorage.moonJP82==='on'}catch{}
 function ja(){return sys?.getVoices().find(v=>/^ja(-|_|$)/i.test(v.lang))}
@@ -11613,7 +11649,7 @@ let prevGuar=!!s.guarantee8,pityUsed=s.pity+1,i=roll8(period)
 s.n++;s.pity=five8(i)?0:s.pity+1;s.ten=four8(i)?0:s.ten+1
 let fresh=!s.cards[i],r=s.r,is5=five8(i),is4=four8(i),tag
 r.con??={}
-let mTag=limited8?(is5?(i===order8[period%4]?(prevGuar?'大保底UP':'小保底UP'):'歪常驻'):'限定'):'常驻'
+let mTag=limited8?(is5?(i===curPair94(period)[upIdx94()]?(prevGuar?'大保底UP':'小保底UP'):'歪常驻'):'限定'):'常驻'
 r.pulls.unshift({i,n:s.n,p:is5?pityUsed:0,m:mTag});if(r.pulls.length>200)r.pulls.length=200
 if(fresh){s.cards[i]=1;r.con[i]=0;if(Object.keys(s.cards).length===1)s.pet=i;tag='NEW'}
 else{
@@ -11638,14 +11674,15 @@ ${poets8()}
 ${(() => { let used = diary().entries.some(x => x.key === 'code-10pull-bug') || !!localStorage.getItem('cindy.code.bug10.v1'); return `<form id="redeemForm91" autocomplete="off" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 6px;padding:8px 10px;border-radius:12px;background:#1c2947;border:1px dashed ${used?'#52b78866':'#f2ca8066'}"><span style="font-size:13px;color:#ffe1a0;font-weight:700">🎁 兑换码</span>${used?'<small style="color:#9ef0c2;font-size:12px">✓ Bug 排查谢礼（+1600 积分 / 十连）已领取</small>':'<input id="redeemIn91" type="text" placeholder="输入老师给的兑换码" maxlength="40" style="width:170px;padding:5px 9px;border-radius:8px;border:1px solid #f2ca8055;background:#0e172c;color:#fff;font-size:13px"><button type="submit" style="padding:5px 12px;font-size:13px">兑换</button>'}<span id="redeemMsg91" role="status" style="font-size:12px;color:#ffe1a0"></span></form>`; })()}
 ${result.length?'<div class="deck">'+result.map(a=>card(...a)).join('')+'</div>':''}
 ${luckPanel93()}${dustShop93()}
-<details><summary>召唤试映 · 免费，不计保底</summary>${[9,11,18,21,20,19,0,1,2].map(i=>`<button data-film="${i}" style="color:${five8(i)?'#ffda81':four8(i)?'#ce96ff':'#72cbff'}">${five8(i)?'金':four8(i)?'紫':'蓝'} · ${names[i]}</button>`).join('')}<small>五星默认仅显示中文字幕。演出右上角可开启设备日语合成旁白，需安装日语语音。</small></details>${report61()}<div class="banner"><div><small>CINDY　 /　 01　 月冠骑士团</small><strong>${l?names[p]+' · Lv.'+l:'银月骑士 · 艾莉西亚'}</strong>${l?'<span class="hero-tier-row">'+conBadge92(p,true)+((r.rank[p]||0)>0?rkBadge92(r.rank[p],true):'')+'</span>':''}<small>${l?roles[p]+"　「"+lines[p]+"」":"五星伙伴预览"}</small>${l?['初识','相伴','默契','挚友','永恒'][Math.min(4,Math.floor(l/2))]+'　<button id="up" '+(l>=60||s.dust<cost?'disabled':'')+'>'+(l>=60?'已满级':'升级 · '+cost+' 星尘')+'</button>':'首次掌握一题，即可召唤一次'}<small>${msg||'点击已招募的卡片，选择同行伙伴'}</small></div><div style="width:38%;max-width:280px;filter:drop-shadow(0 0 ${(l||1)*2}px #ffdf99)">${art(p)}</div></div>
+<details><summary>召唤试映 · 免费，不计保底</summary>${[9,11,24,18,21,20,19,0,1,2].map(i=>`<button data-film="${i}" style="color:${five8(i)?'#ffda81':four8(i)?'#ce96ff':'#72cbff'}">${five8(i)?'金':four8(i)?'紫':'蓝'} · ${names[i]}</button>`).join('')}<small>五星默认仅显示中文字幕。演出右上角可开启设备日语合成旁白，需安装日语语音。</small></details>${report61()}<div class="banner"><div><small>CINDY　 /　 01　 月冠骑士团</small><strong>${l?names[p]+' · Lv.'+l:'银月骑士 · 艾莉西亚'}</strong>${l?'<span class="hero-tier-row">'+conBadge92(p,true)+((r.rank[p]||0)>0?rkBadge92(r.rank[p],true):'')+'</span>':''}<small>${l?roles[p]+"　「"+lines[p]+"」":"五星伙伴预览"}</small>${l?['初识','相伴','默契','挚友','永恒'][Math.min(4,Math.floor(l/2))]+'　<button id="up" '+(l>=60||s.dust<cost?'disabled':'')+'>'+(l>=60?'已满级':'升级 · '+cost+' 星尘')+'</button>':'首次掌握一题，即可召唤一次'}<small>${msg||'点击已招募的卡片，选择同行伙伴'}</small></div><div style="width:38%;max-width:280px;filter:drop-shadow(0 0 ${(l||1)*2}px #ffdf99)">${art(p)}</div></div>
 <small>需巩固先得 40，掌握补至 160。首次掌握、+2 星尘。每组全部领过奖励后再送 960 积分，重置打卡不重复发放。</small>
 ${Object.keys(groups).map(g=>{let a=ids.filter(x=>x.startsWith(g+'-'));return groups[g]+' '+a.filter(x=>s.paid.includes(x)).length+'/'+a.length+(s.paid.includes(g)?' ✓':'')}).join('　')}
 <details><summary>召唤概率与养成规则</summary>基础概率为五星 2%、四星 13%、三星 85%，常驻同星级等概率。限定池五星有 50% 为当期 UP，另 50% 均分给常驻五星，未中后下个限定五星必为当期 UP。限定池四星中济慈、布莱克各占 25%，余下 50% 均分给常驻四星。三星与常驻相同。连续 9 抽未得四星或以上，第 10 抽五星 2%、四星 98%。连续 79 抽未出五星，第 80 抽必出五星。获得对应星级或以上即重置该计数，单抽十连共用。重复卡自动提升命座（最高 C6 满命）并按星级返还材料：5★ 返 12 星尘+2 突破石、4★ 返 8 星尘+1 石、3★ 返 5 星尘+1 石；满命溢满返还翻倍（5★ 25 星尘+4 石 / 4★ 15+2 / 3★ 10+1）。每阶命座提升基础属性（5★ +6% / 4★ +5% / 3★ +4%），C2 暴击提升、C3 战技/治疗 +20%、C4 防御 +15% 且开局+1能量、C5 终结技 +25%、C6 暴击与终结技再大幅强化并解锁流光满命卡面。仅保存在当前浏览器。</details>
-<b>骑士团图鉴　${Object.keys(s.cards).length} / 24</b><div class="deck">${names.map((_,i)=>card(i)).join('')}</div>`}</article>`;if(tab===6)preview63();if(f&&tab===2||tab===5)paint();if(sky.querySelector(".win71"))sky.scrollTop=0}
+<b>骑士团图鉴　${Object.keys(s.cards).length} / ${names.length}</b><div class="deck">${names.map((_,i)=>card(i)).join('')}</div>`}</article>`;if(tab===6)preview63();if(f&&tab===2||tab===5)paint();if(sky.querySelector(".win71"))sky.scrollTop=0}
 gate.onclick=()=>{result=[];msg='';render();sky.showModal();sky.scrollTop=0}
 sky.onclick=e=>{let b=e.target.closest('button');if(!b||b.disabled||b.closest("#form62")||b.closest("#redeemForm91"))return
 if(b.dataset.film)return cinema81([[+b.dataset.film,'']],true);if(['limited8','normal8'].includes(b.id)){limited8=b.id==='limited8';result=[];render();return}
+if(b.id==='upPick0'||b.id==='upPick1'){s.upChoice8=b.id==='upPick0'?0:1;save();render();flash('已定轨 UP：'+names[curPair94()[upIdx94()]]);return}
 if(b.dataset.act)return action(b.dataset.act);if(b.id==='leave'){stop();sky.close()}
 else if(b.id==='single'||b.id==='multi')draw(b.id==='single'?1:10)
 else{if(b.id==='up'){let l=s.cards[s.pet];if(l>=60||s.dust<5*l)return;s.dust-=5*l;s.cards[s.pet]++;msg='✦ 升级成功'}else{s.pet=+b.dataset.i;talk="";if(tab!==4)tab=1;msg='已切换同行伙伴'}result=[];save();render();sky.scrollTop=0}}

@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#1e4449"/>
+      <stop offset="48%" stop-color="#152038"/>
+      <stop offset="100%" stop-color="#0b0e1e"/>
+    </radialGradient>
+    <radialGradient id="emeraldGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#10b981" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe7d2"/>
+      <stop offset="65%" stop-color="#f7cfb4"/>
+      <stop offset="100%" stop-color="#e3a88d"/>
+    </linearGradient>
+    <linearGradient id="neckSh" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c98873"/>
+      <stop offset="100%" stop-color="#f3c4a6"/>
+    </linearGradient>
+    <linearGradient id="hairMain" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#4e4650"/>
+      <stop offset="42%" stop-color="#28222a"/>
+      <stop offset="100%" stop-color="#141118"/>
+    </linearGradient>
+    <linearGradient id="hairSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8b5c2" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#6b6472" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2c2630" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="blazer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd85a"/>
+      <stop offset="50%" stop-color="#f4b629"/>
+      <stop offset="100%" stop-color="#c77b12"/>
+    </linearGradient>
+    <linearGradient id="blazerShade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a8620b"/>
+      <stop offset="100%" stop-color="#e09c1c"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c82834"/>
+      <stop offset="100%" stop-color="#7c1220"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.92"/>
+      <stop offset="42%" stop-color="#10b981" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#064e3b" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <pattern id="diamonds" width="24" height="28" patternUnits="userSpaceOnUse">
+      <polygon points="12,3 19,14 12,25 5,14" fill="#f5c451" fill-opacity="0.48"/>
+      <polygon points="12,7 16,14 12,21 8,14" fill="#ffe999" fill-opacity="0.28"/>
+    </pattern>
+    <clipPath id="lensL"><path d="M180 226 Q216 218 248 228 Q250 256 232 268 Q196 274 176 254 Z"/></clipPath>
+    <clipPath id="lensR"><path d="M268 228 Q302 218 334 226 Q336 254 316 268 Q282 274 266 256 Z"/></clipPath>
+    <clipPath id="shirtClip"><path d="M196 346 L256 364 L316 346 L338 512 L174 512 Z"/></clipPath>
+  </defs>
+
+  <!-- Twilight Sci-Fi Backdrop -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="240" r="230" fill="url(#emeraldGlow)"/>
+
+  <!-- Clockwork Gears & Halo -->
+  <g fill="none" stroke="#34d399" stroke-opacity="0.28">
+    <circle cx="256" cy="224" r="186" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle cx="256" cy="224" r="168" stroke-width="1"/>
+  </g>
+  <g transform="translate(94,142) rotate(18)" fill="#f59e0b" fill-opacity="0.18" stroke="#fde047" stroke-opacity="0.36" stroke-width="2">
+    <circle r="44"/><circle r="22" fill="#0b0e1e"/>
+    <path d="M-6,-58 H6 V-42 H-6 Z M-6,42 H6 V58 H-6 Z M-58,-6 H-42 V6 H-58 Z M42,-6 H58 V6 H42 Z M-43,-35 L-35,-43 L-24,-32 L-32,-24 Z M24,32 L32,24 L43,35 L35,43 Z M35,-43 L43,-35 L32,-24 L24,-32 Z M-32,24 L-24,32 L-35,43 L-43,35 Z"/>
+  </g>
+  <g transform="translate(418,162) rotate(-14)" fill="#10b981" fill-opacity="0.18" stroke="#6ee7b7" stroke-opacity="0.42" stroke-width="2">
+    <circle r="36"/><circle r="16" fill="#0b0e1e"/>
+    <path d="M-5,-48 H5 V-34 H-5 Z M-5,34 H5 V48 H-5 Z M-48,-5 H-34 V5 H-48 Z M34,-5 H48 V5 H34 Z"/>
+  </g>
+  <!-- Drifting Manuscript Pages -->
+  <g transform="translate(68,310) rotate(-18)" opacity="0.58">
+    <rect width="62" height="82" rx="4" fill="#f8f5e8" stroke="#d4c7a3" stroke-width="1.5"/>
+    <path d="M10 18 H52 M10 28 H46 M10 38 H50 M10 48 H38 M10 58 H48" stroke="#2d2630" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(388,284) rotate(14)" opacity="0.52">
+    <rect width="58" height="76" rx="4" fill="#f8f5e8" stroke="#d4c7a3" stroke-width="1.5"/>
+    <path d="M9 16 H48 M9 26 H42 M9 36 H46 M9 46 H34" stroke="#2d2630" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating Emerald & Gold Sparks -->
+  <g>
+    <circle cx="146" cy="96" r="3.2" fill="#6ee7b7"/>
+    <circle cx="378" cy="92" r="2.8" fill="#fef08a"/>
+    <circle cx="118" cy="252" r="2.5" fill="#fef08a"/>
+    <circle cx="404" cy="242" r="3.5" fill="#34d399"/>
+    <circle cx="192" cy="72" r="2" fill="#a7f3d0"/>
+    <circle cx="326" cy="68" r="2.2" fill="#fde68a"/>
+    <path d="M354 114 L358 124 L368 128 L358 132 L354 142 L350 132 L340 128 L350 124 Z" fill="#fef08a" opacity="0.88"/>
+    <path d="M150 202 L153 210 L161 213 L153 216 L150 224 L147 216 L139 213 L147 210 Z" fill="#6ee7b7" opacity="0.9"/>
+  </g>
+
+  <!-- Back Hair Mass (Voluminous 80s Swept Layered Bob) -->
+  <path d="M156 176 Q130 226 122 292 Q118 336 146 364 Q166 376 196 366 L326 366 Q360 374 378 346 Q394 316 382 252 Q368 164 318 126 Q246 76 176 132 Z" fill="url(#hairMain)"/>
+  <path d="M148 250 Q124 294 128 338 Q138 354 156 348" fill="#1e1922"/>
+  <path d="M368 232 Q390 278 386 322 Q376 340 356 336" fill="#1e1922"/>
+
+  <!-- Neck & Collar Shadow -->
+  <path d="M226 300 L286 300 L294 368 Q256 386 218 368 Z" fill="url(#neckSh)"/>
+  <path d="M226 302 Q256 330 286 302 Q284 328 256 338 Q228 328 226 302 Z" fill="#c9806c" opacity="0.65"/>
+
+  <!-- Crimson Diamond-Patterned Blouse -->
+  <path d="M196 346 L256 364 L316 346 L338 512 L174 512 Z" fill="url(#shirt)"/>
+  <g clip-path="url(#shirtClip)">
+    <rect x="170" y="344" width="176" height="172" fill="url(#diamonds)"/>
+    <path d="M204 348 Q256 384 308 348" fill="none" stroke="#ffe599" stroke-width="2" opacity="0.7"/>
+  </g>
+  <!-- Crisp Cream Inner Ruffle Accent -->
+  <path d="M214 344 Q236 370 256 368 Q276 370 298 344 L290 338 Q256 356 222 338 Z" fill="#fff3d6" opacity="0.9"/>
+
+  <!-- Iconic Bright Mustard-Yellow Tailored Blazer -->
+  <path d="M68 512 Q78 408 134 366 Q172 342 214 336 L246 512 Z" fill="url(#blazer)" stroke="#9a5d0c" stroke-width="2"/>
+  <path d="M444 512 Q434 408 378 366 Q340 342 298 336 L266 512 Z" fill="url(#blazer)" stroke="#9a5d0c" stroke-width="2"/>
+  <!-- Bold Tailored Lapels -->
+  <path d="M214 336 L170 364 L204 416 L186 436 L232 512 L246 512 Z" fill="url(#blazerShade)" stroke="#8b5208" stroke-width="1.5"/>
+  <path d="M298 336 L342 364 L308 416 L326 436 L280 512 L266 512 Z" fill="url(#blazerShade)" stroke="#8b5208" stroke-width="1.5"/>
+  <!-- Gold Lapel Edge Trim -->
+  <path d="M170 364 L204 416 L186 436 L232 512" fill="none" stroke="#fef08a" stroke-width="2" opacity="0.8"/>
+  <path d="M342 364 L308 416 L326 436 L280 512" fill="none" stroke="#fef08a" stroke-width="2" opacity="0.8"/>
+  <!-- Shoulder Seam & Emerald Typewriter Brooch -->
+  <circle cx="192" cy="404" r="10" fill="url(#gold)" stroke="#78350f" stroke-width="1.5"/>
+  <circle cx="192" cy="404" r="6" fill="#10b981"/>
+  <circle cx="190" cy="402" r="2" fill="#a7f3d0"/>
+  <!-- Gold Button -->
+  <circle cx="234" cy="482" r="7" fill="url(#gold)" stroke="#78350f" stroke-width="1.2"/>
+
+  <!-- Gold Drop Earrings -->
+  <g>
+    <circle cx="171" cy="276" r="5" fill="url(#gold)"/>
+    <polygon points="171,284 176,298 171,310 166,298" fill="#10b981" stroke="#fef08a" stroke-width="1.5"/>
+    <circle cx="341" cy="276" r="5" fill="url(#gold)"/>
+    <polygon points="341,284 346,298 341,310 336,298" fill="#10b981" stroke="#fef08a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Ears & Sculpted Face -->
+  <ellipse cx="175" cy="248" rx="14" ry="22" fill="#efb89c"/>
+  <ellipse cx="337" cy="248" rx="14" ry="22" fill="#efb89c"/>
+  <path d="M180 186 Q174 246 196 290 Q222 330 256 336 Q290 330 316 290 Q338 246 332 186 Q312 132 256 128 Q200 132 180 186 Z" fill="url(#skin)"/>
+
+  <!-- Subtle Cheek Blush -->
+  <ellipse cx="204" cy="274" rx="22" ry="11" fill="#f07178" opacity="0.24"/>
+  <ellipse cx="308" cy="274" rx="22" ry="11" fill="#f07178" opacity="0.24"/>
+
+  <!-- Sharp Nose & Confident Rebellious Smirk -->
+  <path d="M256 248 L252 276 Q256 280 262 276" fill="none" stroke="#c9806c" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M236 296 Q256 306 280 292" fill="none" stroke="#8f303e" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M242 299 Q258 308 274 298" fill="none" stroke="#f09898" stroke-width="1.5" opacity="0.65"/>
+
+  <!-- Sharp Arched Eyebrows -->
+  <path d="M186 212 Q214 202 242 212" fill="none" stroke="#282028" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M270 212 Q298 200 326 212" fill="none" stroke="#282028" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Subtle Eyes Hinted Behind Emerald Lenses -->
+  <g opacity="0.58">
+    <ellipse cx="216" cy="245" rx="14" ry="10" fill="#062c22"/>
+    <ellipse cx="298" cy="245" rx="14" ry="10" fill="#062c22"/>
+    <circle cx="213" cy="243" r="3" fill="#a7f3d0"/>
+    <circle cx="295" cy="243" r="3" fill="#a7f3d0"/>
+  </g>
+
+  <!-- Signature Retro-Chic EMERALD GREEN SUNGLASSES -->
+  <g>
+    <!-- Gold Temple Arms -->
+    <path d="M174 236 L158 232 M338 236 L354 232" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+    <!-- Left Lens -->
+    <path d="M180 226 Q216 218 248 228 Q250 256 232 268 Q196 274 176 254 Z" fill="url(#lens)" stroke="url(#gold)" stroke-width="4"/>
+    <g clip-path="url(#lensL)">
+      <path d="M178 268 L224 214 L236 214 L190 268 Z" fill="#d1fae5" opacity="0.52"/>
+      <path d="M208 268 L244 226 L250 226 L214 268 Z" fill="#a7f3d0" opacity="0.28"/>
+      <circle cx="232" cy="252" r="10" fill="none" stroke="#fef08a" stroke-width="1.2" opacity="0.38"/>
+    </g>
+    <!-- Right Lens -->
+    <path d="M268 228 Q302 218 334 226 Q336 254 316 268 Q282 274 266 256 Z" fill="url(#lens)" stroke="url(#gold)" stroke-width="4"/>
+    <g clip-path="url(#lensR)">
+      <path d="M268 268 L314 214 L326 214 L280 268 Z" fill="#d1fae5" opacity="0.52"/>
+      <path d="M298 268 L334 226 L340 226 L304 268 Z" fill="#a7f3d0" opacity="0.28"/>
+      <circle cx="284" cy="252" r="9" fill="none" stroke="#fef08a" stroke-width="1.2" opacity="0.35"/>
+    </g>
+    <!-- Gold Nose Bridge & Double Top Bar -->
+    <path d="M248 234 Q258 226 268 234" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M194 220 Q258 214 320 220" fill="none" stroke="url(#gold)" stroke-width="2.6"/>
+  </g>
+
+  <!-- Swept Layered Front Hair & Iconic Silver-Streaked Side Bangs -->
+  <path d="M158 188 Q166 118 242 104 Q326 96 360 158 Q378 192 362 238 Q348 210 326 196 Q296 172 252 178 Q210 184 182 218 Q168 234 162 252 Z" fill="url(#hairMain)"/>
+  <!-- Silver-Tinted Swept Fringe Highlights (from Harlan photo!) -->
+  <path d="M188 158 Q232 126 300 132 Q336 138 352 164 Q316 146 270 150 Q222 154 188 180 Z" fill="url(#hairSheen)"/>
+  <path d="M174 202 Q208 164 268 158 Q234 176 212 204 Z" fill="url(#hairSheen)"/>
+  <path d="M286 156 Q328 168 356 214 Q346 184 316 168 Z" fill="url(#hairSheen)"/>
+  <!-- Loose Cheek-Framing Strands -->
+  <path d="M168 214 Q160 256 174 294 Q178 264 184 238 Z" fill="#231d26"/>
+  <path d="M348 214 Q356 254 342 292 Q338 262 332 238 Z" fill="#231d26"/>
+
+  <!-- Subtle Hairline Emerald Rim Glow -->
+  <path d="M168 178 Q196 118 266 110 Q328 106 356 152" fill="none" stroke="#6ee7b7" stroke-width="2" opacity="0.45"/>
+</svg>

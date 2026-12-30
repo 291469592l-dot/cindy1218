@@ -10595,12 +10595,12 @@ ${jobs.map((t,j)=>btn('job'+j,t,s.cards[i]<5,j===job(i))).join('')}
 <div class="deck">${own().map(i=>card(i)).join('')}</div>`
 }
 let renderer,broken=false,queue=[],show=null,cinema=true
-const ults=['月神降临','紫夜星蚀','赤龙焚空'],tints=['#8df5ff','#de8aff','#ff7943']
+const ults=['月神降临','紫夜星蚀','赤龙焚空'],tints=['#8df5ff','#de8aff','#ff7943'];ults[18]='永夜断罪';ults[19]='西风颂歌';ults[20]='水仙圣辉';ults[21]='幻梦星海';tints[18]='#ff6b81';tints[19]='#5efce8';tints[20]='#ffe066';tints[21]='#c084fc'
 let hero6=0,spin6=0,playing=false,zoom7=false
 function gallery(){
 let i=hero6
 show={u:{i,name:names[i]},v:{i:7,bad:true,range:2,h:100,name:'暗翼蝠'},k:i<3?2:1,n:320,idle:!playing}
-return `<div style="text-align:center">${names.slice(0,3).map((x,j)=>btn('hero'+j,x,false,j===i)).join('')}
+return `<div style="text-align:center">${[0,1,2,18,19,20,21].map(j=>btn('hero'+j,(j>=18?'✦ ':'')+names[j],false,j===i)).join('')}
 <section class="stage5" style="background:radial-gradient(ellipse at 50% 80%,${tints[i]||'#d7b572'}55,transparent 65%),linear-gradient(#090e27,#28244e)"><div class="label5" style="color:${tints[i]||'#edd2aa'}">${'★'.repeat(five8(i)?5:four8(i)?4:3)}　${roles[i]} · ${names[i]}　/　${ults[i]||skill[i]}</div><div id="land3"></div><span class="number5">−320</span></section>
 ${playing?btn('idle','返回待机'):btn('zoom7',zoom7?'查看全身':'人物特写')+btn('turnL','↶ 左转')+btn('demo','▶ 试演 · '+(ults[i]||skill[i]),false,true)+btn('turnR','右转 ↷')}
 <small>试演伤害为示例，不消耗积分，不改变队伍或存档。</small><div class="deck">${names.map((name,j)=>btn('hero'+j,art(j)+name,false,j===i)).join('')}</div></div>`
@@ -10620,55 +10620,221 @@ let T=THREE,S=new T.Scene(),C=new T.OrthographicCamera(-5,5,3.2,-3.2,.1,70)
 if(!renderer){renderer=new T.WebGLRenderer({alpha:true,antialias:true});renderer.setSize(1200,768,false)}
 const canvas=renderer.domElement;d.append(canvas)
 
-C.position.set(0,12,9);C.lookAt(0,0,0)
-let light=new T.DirectionalLight(0xfff6db,2.25);light.position.set(-4,10,5);S.add(light,new T.HemisphereLight(0xfffaff,0xb8adfa,1.8))
-let objs=[];renderer.setSize(show?1250:1050,show?600:672,false)
-function part(g,geo,color,x,y,z){let o=new T.Mesh(geo,new T.MeshStandardMaterial({color,flatShading:true,roughness:.78}));g.add(o);o.position.set(x,y,z);objs.push(o);return o}
-function box(g,c,x,y,z,w,h,b){return part(g,new T.BoxGeometry(w,h,b),c,x,y,z)}
-function ball(g,c,x,y,z,r){return part(g,new T.IcosahedronGeometry(r,1),c,x,y,z)}
-function cone(g,c,x,y,z,r,h,t=0){return part(g,new T.CylinderGeometry(t,r,h,8),c,x,y,z)}
-let green=['#5c9479','#798090','#70afcb','#7f75af','#915e74','#937c65'][region]
+// Route A: Cel-Shaded 3-step toon ramp + 3-point anime lighting + soft contact shadow texture
+const rampData=new Uint8Array([108,108,108,255, 198,198,198,255, 255,255,255,255])
+const toonRamp=new T.DataTexture(rampData,3,1,T.RGBAFormat)
+toonRamp.minFilter=toonRamp.magFilter=T.NearestFilter;toonRamp.generateMipmaps=false;toonRamp.needsUpdate=true
 
-if(!show)for(let p of cells){
-let x=X(p)-4.5,z=Y(p)-3.5,t=f.terrain[p]
-box(S,({林:'#255d4f',城:'#808397',桥:'#c7945c',河:'#277ec2',箱:'#ca8734'})[t]||green,x,-.135,z,.98,.27,.98)
-if(t==='林')cone(S,'#103e36',x-.28,.22,z,.18,.46)
-if(t==='城')box(S,'#d1ccaa',x+.28,.14,z,.21,.36,.22)
-if(t==='箱')box(S,'#ffc848',x,.14,z,.54,.3,.36)
+const shCanvas=document.createElement('canvas');shCanvas.width=shCanvas.height=128
+const shCtx=shCanvas.getContext('2d'),shGrad=shCtx.createRadialGradient(64,64,6,64,64,60)
+shGrad.addColorStop(0,'rgba(8,10,24,0.62)');shGrad.addColorStop(0.55,'rgba(8,10,24,0.32)');shGrad.addColorStop(1,'rgba(8,10,24,0)')
+shCtx.fillStyle=shGrad;shCtx.fillRect(0,0,128,128)
+const shadowTex=new T.CanvasTexture(shCanvas)
+const shadowMat=new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,opacity:.9})
+const shadowGeo=new T.PlaneGeometry(1.18,1.18)
+const outlineMat=new T.MeshBasicMaterial({color:'#161126',side:T.BackSide})
+
+C.position.set(0,12,9);C.lookAt(0,0,0)
+let keyLight=new T.DirectionalLight(0xfff4dd,1.88);keyLight.position.set(-4,10,6)
+let rimLight=new T.DirectionalLight(0x9ce8ff,1.18);rimLight.position.set(5,6,-6)
+let hemiLight=new T.HemisphereLight(0xf3f6ff,0x45326c,1.35)
+S.add(keyLight,rimLight,hemiLight)
+
+let objs=[],extraGeos=[shadowGeo],extraMats=[shadowMat,outlineMat],extraTexs=[toonRamp,shadowTex]
+renderer.setSize(show?1250:1050,show?600:672,false)
+
+function dispose(){
+  let seenG=new Set(),seenM=new Set(),seenT=new Set()
+  for(let o of objs){
+    if(o.geometry&&!seenG.has(o.geometry)){seenG.add(o.geometry);o.geometry.dispose()}
+    if(o.material&&!seenM.has(o.material)){
+      seenM.add(o.material)
+      if(o.material.map&&!seenT.has(o.material.map)){seenT.add(o.material.map);o.material.map.dispose()}
+      o.material.dispose()
+    }
+  }
+  for(let g of extraGeos)if(!seenG.has(g))g.dispose()
+  for(let m of extraMats)if(!seenM.has(m))m.dispose()
+  for(let tx of extraTexs)if(!seenT.has(tx))tx.dispose()
 }
-const hair=['#ebedff','#391c58','#cd392b','#f4bf73','#378e91','#283864','#ed7b90','#cedaff','#743927','#ae4226','#99b184','#bc93da','#ece3df','#231836','#efd17c','#2c939c','#914c2f','#ef79af','#241928','#e2e8ef','#905e3e','#b491df','#f4a794','#b43c16']
+
+function makeToon(color,opts={}){
+  return new T.MeshToonMaterial({color,gradientMap:toonRamp,...opts})
+}
+function part(g,geo,color,x,y,z,opts={}){
+  let mat=opts.metal?new T.MeshStandardMaterial({color,roughness:.28,metalness:.42,flatShading:false,...(opts.mat?.side?{side:opts.mat.side}:{})}):makeToon(color,opts.mat||{})
+  let o=new T.Mesh(geo,mat);g.add(o);o.position.set(x,y,z);objs.push(o)
+  if(opts.out){
+    if(!geo.boundingBox)geo.computeBoundingBox()
+    let ctr=new T.Vector3();geo.boundingBox.getCenter(ctr)
+    let ol=new T.Mesh(geo,outlineMat);ol.scale.setScalar(1+opts.out);ol.position.copy(ctr).multiplyScalar(-opts.out);o.add(ol)
+  }
+  return o
+}
+function box(g,c,x,y,z,w,h,b,opts){return part(g,new T.BoxGeometry(w,h,b),c,x,y,z,opts)}
+function ball(g,c,x,y,z,r,opts){return part(g,new T.IcosahedronGeometry(r,opts?.hi?2:1),c,x,y,z,opts)}
+function cone(g,c,x,y,z,r,h,t=0,seg=10,opts){return part(g,new T.CylinderGeometry(t,r,h,seg),c,x,y,z,opts)}
+function blobShadow(parent,scale=1,y=.012){
+  let sh=new T.Mesh(shadowGeo,shadowMat);sh.rotation.x=-Math.PI/2;sh.position.y=y;sh.scale.setScalar(scale);parent.add(sh);return sh
+}
 function group(parent,x=0,y=0,z=0){let g=new T.Group;parent.add(g);g.position.set(x,y,z);return g}
-function ring(g,c,r,y){let o=part(g,new T.TorusGeometry(r,.018,5,40),c,0,y,0);o.rotation.x=Math.PI/2;return o}
+function ring(g,c,r,y,thick=.02){
+  let o=part(g,new T.TorusGeometry(r,thick,6,48),c,0,y,0,{mat:{emissive:c,emissiveIntensity:.35}});o.rotation.x=Math.PI/2;return o
+}
+
+// Upgraded tactile diorama board
+let green=['#5e9a7c','#7e8598','#6eb2cf','#8277b5','#986077','#998067'][region]
+let greenSide=['#345c49','#474d5e','#3b6e87','#4a4073','#5b3246','#5b4938'][region]
+if(!show)for(let p of cells){
+  let x=X(p)-4.5,z=Y(p)-3.5,t=f.terrain[p]
+  let topCol=({林:'#2d6e59',城:'#9498ad',桥:'#d4a266',河:'#2b8fd6',箱:'#d99138'})[t]||green
+  let sideCol=({林:'#1a4236',城:'#525568',桥:'#805832',河:'#16548a',箱:'#80521c'})[t]||greenSide
+  if(t==='河'){
+    box(S,sideCol,x,-.22,z,.98,.18,.98)
+    let wt=part(S,new T.BoxGeometry(.96,.04,.96),topCol,x,-.12,z,{mat:{transparent:true,opacity:.88,emissive:'#1d6ca8',emissiveIntensity:.28}})
+    box(S,'#a5e4ff',x-.14,-.095,z+.08,.44,.012,.04)
+    box(S,'#d4f4ff',x+.16,-.095,z-.12,.28,.012,.035)
+  }else{
+    box(S,sideCol,x,-.18,z,.98,.2,.98)
+    box(S,topCol,x,-.045,z,.95,.075,.95)
+  }
+  if(t==='林'){
+    cone(S,'#5b3a29',x-.26,.09,z,.05,.24,0.04,6)
+    cone(S,'#165445',x-.26,.28,z,.23,.34,0,8,{out:.04})
+    cone(S,'#22755f',x-.26,.47,z,.16,.28,0,8,{out:.04})
+    ball(S,'#1e6452',x+.24,.08,z+.2,.11,{out:.04})
+  }
+  if(t==='城'){
+    box(S,'#bcb89c',x+.24,.18,z,.32,.4,.32,{out:.03})
+    box(S,'#e3dfc3',x+.24,.39,z,.36,.07,.36)
+    box(S,'#2b334f',x+.24,.09,z+.16,.11,.19,.04)
+    cone(S,'#c84b5d',x+.24,.56,z,.025,.28,0.02,6)
+    box(S,'#e85a6f',x+.34,.62,z,.18,.11,.02)
+  }
+  if(t==='桥'){
+    for(let q=-1;q<=1;q++)box(S,'#8e5e33',x+q*.28,.02,z,.05,.1,.88)
+    for(let q of [-.4,.4])box(S,'#f0c482',x,.07,z+q,.92,.06,.05)
+  }
+  if(t==='箱'){
+    blobShadow(group(S,x,0,z),.65,.006)
+    box(S,'#9c5918',x,.12,z,.52,.22,.34,{out:.04})
+    box(S,'#ffc947',x,.22,z,.55,.09,.37,{metal:true})
+    box(S,'#fff2a6',x,.15,z+.18,.12,.11,.05,{metal:true})
+  }
+}
+
+const hair=['#ebedff','#391c58','#cd392b','#f4bf73','#378e91','#283864','#ed7b90','#cedaff','#743927','#ae4226','#99b184','#bc93da','#ece3df','#231836','#efd17c','#2c939c','#914c2f','#ef79af','#241928','#e2e8ef','#905e3e','#b491df','#f4a794','#b43c16']
+
 function model(u,j){
 let g=group(S),i=u.i,monster=u.bad,c=hair[i],gold='#ffca66',skin=i===12?'#bb775a':'#ffd8ba',dark='#201b36',ice='#b9faff',cloth=['#3851a3','#572583','#b01d37','#fff6cf','#086766','#243368','#dc4f78','#4b87cf','#12604c','#b02a34','#458253','#613675','#bc5833','#942641','#4875ac','#1179a2','#326041','#c44096','#721936','#338c99','#326046','#443479','#b95569','#562718'][i]
 let kind=monster?u.range>1?'orb':'claw':job(i)?['','shield','orb','bow'][job(i)]:[4,16].includes(i)?'bow':types[i]==='疗'?'heal':types[i]==='咒'?'orb':types[i]==='防'?'shield':'sword'
 let body=group(g),arm=group(body,.31,.84,0),head=group(body,0,1.33,0),tail=group(head,0,.15,-.27)
-g.userData={body,arm,head,tail,kind}
-cone(g,'#172339',0,.03,0,.52,.06,.51);ring(g,monster?'#ff3a56':j===f?.sel?gold:ice,.485,.068)
+let heroCon=!monster&&typeof conOf==='function'?conOf(i):0
+g.userData={body,arm,head,tail,kind,conHalo:null,hitMeshes:[]}
+
+blobShadow(g,monster?1.15:1.05,.014)
+cone(g,'#172339',0,.03,0,.53,.06,.52,18,{out:.025})
+ring(g,monster?(u.boss?'#ff2d55':'#ff5a6e'):j===f?.sel?gold:ice,.49,.068,.02)
+
+// C6 Max-Constellation golden rotating star halo on every C6 hero!
+if(!monster&&heroCon>=6){
+  let ch=group(g,0,.075,0);g.userData.conHalo=ch
+  ring(ch,'#fef08a',.62,0,.016);ring(ch,'#f472b6',.7,0,.008)
+  for(let m=0;m<6;m++){
+    let ang=m*Math.PI/3,gm=part(ch,new T.OctahedronGeometry(.055),'#fef08a',Math.cos(ang)*.66,.06,Math.sin(ang)*.66,{mat:{emissive:'#fde047',emissiveIntensity:.9}})
+    gm.scale.y=1.7
+  }
+}
+
+// Upgraded Detailed Monsters (Slime / Bat / Boss & Golem)
 if(monster){
-let hue=['#2e7266','#33304b','#76bbef','#6a499f','#a23580','#4a457c','#82eb55','#803ca5','#e34f29'][i]
-ball(body,hue,0,.65,0,.58).scale.y=i===6?.86:1.16
-if(i===6){ball(body,'#d6ff99',-.21,.95,.4,.09);cone(body,'#4d892a',0,1.22,0,.12,.37).rotation.z=-.57}
-else{ball(head,hue,0,-.11,0,.48)
-for(let q of [-1,1]){cone(head,gold,q*.32,.25,0,.135,.54).rotation.z=-q*.48
-let wing=group(body,q*.43,.83,0);wing.rotation.z=-q*.72
-cone(wing,hue,0,.22,0,.24,.75);ball(wing,'#372749',0,-.22,.12,.18)}
-if(i<6)cone(head,gold,0,.37,0,.23,.24,.31)}
-for(let q of [-1,1]){ball(body,dark,q*.2,i===6?.68:1.23,i===6?.52:.42,.092).scale.y=1.37;ball(body,i===6?'white':'#ff612d',q*.2,i===6?.72:1.23,i===6?.6:.5,.045)}
-return g}
-let rig=group(body);rig.scale.setScalar(show?.426:.37)
+  let hue=['#2e7266','#3e355e','#76bbef','#6a499f','#a23580','#4a457c','#7ee853','#7b3aa3','#e34f29'][i]||'#6a499f'
+  let darkHue=new T.Color(hue).multiplyScalar(.55)
+  let eyeCol=u.boss?'#ffdf66':'#ff5533'
+  if(i===6){
+    // Cute-menacing cel slime with inner crystal core & sprout leaf
+    let sl=part(body,new T.SphereGeometry(.56,16,12),hue,0,.44,0,{out:.045,mat:{transparent:true,opacity:.88}});sl.scale.set(1.08,.78,1.02)
+    let core=part(body,new T.OctahedronGeometry(.21),'#eaffb3',0,.44,.04,{mat:{emissive:'#a3e635',emissiveIntensity:.75}});core.scale.y=1.3
+    cone(body,'#3d7a22',0,.92,0,.04,.24,.03,6)
+    let lf=part(body,new T.SphereGeometry(.14,8,6),'#62c43a',.12,1.03,0,{out:.05});lf.scale.set(1.5,.45,.7);lf.rotation.z=-.4
+    for(let q of [-1,1]){
+      ball(body,'#1a2414',q*.18,.5,.48,.075,{hi:true}).scale.y=1.28
+      ball(body,'#ffffff',q*.16,.54,.54,.032)
+    }
+    ring(body,'#b4f784',.58,.08,.014)
+  }else if(i===7){
+    // Sculpted winged demon bat with multi-ribbed arched wings & glowing eyes
+    let torso=ball(body,hue,0,.78,0,.4,{out:.045,hi:true});torso.scale.set(.95,1.1,.85)
+    let belly=ball(body,darkHue,0,.74,.18,.28);belly.scale.set(.82,1,.55)
+    let hd=ball(head,hue,0,-.15,0,.38,{out:.045,hi:true})
+    for(let q of [-1,1]){
+      cone(head,darkHue,q*.24,.26,0,.1,.38,0,6,{out:.04}).rotation.z=-q*.3
+      cone(head,'#ffe4b5',q*.11,-.38,.3,.04,.16,0,5).rotation.x=.3
+      let wing=group(body,q*.32,.92,-.08);wing.rotation.z=-q*.28
+      for(let m=0;m<3;m++){
+        let wb=part(wing,new T.BoxGeometry(.42-m*.06,.05,.05),darkHue,q*(.22+m*.04),.18-m*.12,0,{out:.05})
+        wb.rotation.z=q*(.35-m*.32)
+        let mem=part(wing,new T.BoxGeometry(.44-m*.05,.24,.025),hue,q*(.26+m*.05),.05-m*.12,-.02,{mat:{emissive:hue,emissiveIntensity:.18}})
+        mem.rotation.z=q*(.28-m*.32)
+      }
+      ball(head,dark,q*.15,-.13,.32,.08).scale.y=1.25
+      part(head,new T.SphereGeometry(.045,8,8),eyeCol,q*.15,-.11,.38,{mat:{emissive:eyeCol,emissiveIntensity:1.1}})
+    }
+    ball(body,hue,0,1.08,.06,.18)
+  }else{
+    // Armored Demon Knight / Golem / Chapter Boss with pauldrons, crown, cape, core & weapon
+    let sB=u.boss?1.16:1
+    body.scale.setScalar(sB)
+    let torso=part(body,new T.CylinderGeometry(.32,.46,.74,10),hue,0,.62,0,{out:.04})
+    let chest=part(body,new T.BoxGeometry(.54,.44,.42),darkHue,0,.84,.04,{out:.04})
+    let core=part(body,new T.OctahedronGeometry(.14),eyeCol,0,.84,.28,{mat:{emissive:eyeCol,emissiveIntensity:.95}});core.scale.y=1.45
+    let cape=part(body,new T.BoxGeometry(.62,.86,.08),darkHue,0,.55,-.28,{out:.03});cape.rotation.x=.22
+    let hd=ball(head,darkHue,0,-.06,0,.35,{out:.045,hi:true})
+    for(let q of [-1,1]){
+      // Curved horns & pauldrons
+      cone(head,u.boss?'#ffcb57':'#d9c5a0',q*.26,.24,.02,.1,.48,0.02,8,{out:.04}).rotation.z=-q*.48
+      let pa=ball(body,darkHue,q*.44,.95,0,.22,{out:.045});pa.scale.set(1.1,.78,1)
+      cone(pa,u.boss?'#ffcb57':'#8f9bb8',q*.1,.14,0,.06,.24,0,6).rotation.z=-q*.5
+      // Glowing slit eyes
+      ball(head,dark,q*.13,-.05,.29,.082).scale.set(1.1,.72,.6)
+      part(head,new T.SphereGeometry(.042,8,8),eyeCol,q*.13,-.05,.34,{mat:{emissive:eyeCol,emissiveIntensity:1.2}})
+    }
+    // Wielded greatsword / warhammer
+    let mw=group(arm,.14,-.18,.12);mw.rotation.z=-.55
+    cone(mw,'#2b2238',0,.34,0,.045,.9,.04,6)
+    part(mw,new T.BoxGeometry(.16,.72,.06),u.boss?'#ff8066':'#a4b0c7',0,.86,0,{metal:true,out:.045})
+    part(mw,new T.BoxGeometry(.36,.07,.12),'#ffcb57',0,.5,0,{metal:true})
+    if(u.boss||i<6){
+      // Dark crown + floating menacing boss halo
+      for(let m=-2;m<=2;m++)cone(head,'#ffcb57',m*.095,.28,.16,.04,.22-.025*Math.abs(m),0,5).rotation.x=-.15
+      let bh=ring(body,'#ff4d6d',.78,1.02,.025);bh.rotation.x=Math.PI/2-.22;bh.position.z=-.38
+    }
+  }
+  return g
+}
+
+// Player Hero Rig (keep rich detail even in tactical board view!)
+let rig=group(body);rig.scale.setScalar(show?.426:.385)
 head.removeFromParent();rig.add(head);head.position.set(0,4.79,.035)
 tail.position.set(0,.12,-.32)
 arm.removeFromParent();rig.add(arm);arm.position.set(.472,3.895,0)
-let ink='#17162d',metal=i===0?'#e7edf8':i===1?'#322146':i===2?'#5b2330':'#dee6f4',gem=tints[i]||['#74e9ef','#f9cc69','#fcaaed'][i%3],hLite=['#ffffff','#81579c','#ff7350'][i]||new T.Color(c).lerp(new T.Color('#fff3dd'),.32),hDeep=new T.Color(c).multiplyScalar(.48)
+let ink='#17162d',metal=i===0?'#e7edf8':i===1?'#322146':i===2?'#5b2330':i===18?'#2a1829':i===19?'#1f5c64':i===20?'#2e5438':i===21?'#35215c':'#dee6f4'
+let gem=tints[i]||['#74e9ef','#f9cc69','#fcaaed'][i%3]
+let hLite=['#ffffff','#81579c','#ff7350'][i]||new T.Color(c).lerp(new T.Color('#fff3dd'),.34)
+let hDeep=new T.Color(c).multiplyScalar(.5)
 if(i===0){cloth='#223058';c='#d6d8f3'}
 if(i===1){cloth='#32154e';c='#2b193e'}
 if(i===2){cloth='#93202a';c='#b61e21'}
-gold='#eeb566'
+if(i===18){cloth='#721936';c='#241928'}
+if(i===19){cloth='#1d7a84';c='#e2e8ef'}
+if(i===20){cloth='#2e6446';c='#905e3e'}
+if(i===21){cloth='#3b246e';c='#b491df'}
+gold='#f0bc68'
+
 let skirt=group(rig,0,2.98,0),locks=[],cloaks=[],eyes=[]
 g.userData.finery={skirt,locks,cloaks,eyes}
 const P=Math.PI
-function shell(parent,tint,rows,seg=show?20:10,face=false){
+function shell(parent,tint,rows,seg=show?20:14,face=false,outAmt=0){
 let pos=[],uv=[],idx=[]
 for(let j=0;j<rows.length;j++){
 let [y,rx,rz,x=0,z=0]=rows[j]
@@ -10681,30 +10847,30 @@ if(j&&m)idx.push(l-seg-2,l-seg-1,l,l-seg-2,l,l-1)
 }}
 let geo=new T.BufferGeometry()
 geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals()
-let o=part(parent,geo,tint,0,0,0)
-o.material.flatShading=false;o.material.side=T.DoubleSide
-if(tint===metal||tint===gold){o.material.roughness=.34;o.material.metalness=.19}
+let isMet=(tint===metal||tint===gold)
+let o=part(parent,geo,tint,0,0,0,{metal:isMet,mat:{side:T.DoubleSide},out:outAmt})
 return o
 }
-function orb(p,col,x,y,z,a,b=a,d=a){
-let o=part(p,new T.SphereGeometry(1,show?24:10,show?15:7),col,x,y,z)
-o.scale.set(a,b,d);o.material.flatShading=false;return o}
+function orb(p,col,x,y,z,a,b=a,d=a,outAmt=0){
+let o=part(p,new T.SphereGeometry(1,show?24:14,show?15:9),col,x,y,z,{metal:col===gold||col===metal,out:outAmt})
+o.scale.set(a,b,d);return o}
 function line(p,col,r,...coords){
-let geo=new T.TubeGeometry(new T.CatmullRomCurve3(coords.map(a=>new T.Vector3(...a))),show?18:6,r,show?7:4,false)
-return part(p,geo,col,0,0,0)}
+let geo=new T.TubeGeometry(new T.CatmullRomCurve3(coords.map(a=>new T.Vector3(...a))),show?18:8,r,show?7:5,false)
+return part(p,geo,col,0,0,0,{metal:col===gold})}
 function jewel(p,x,y,z,a,col=gem){
-let o=part(p,new T.OctahedronGeometry(a),col,x,y,z);o.scale.y=1.65;o.material.emissive.set(col);o.material.emissiveIntensity=.44;return o}
+let o=part(p,new T.OctahedronGeometry(a),col,x,y,z,{mat:{emissive:col,emissiveIntensity:.65}});o.scale.y=1.65;return o}
 function rod(p,col,r0,r1,a,b){
 let v=new T.Vector3(...a),w=new T.Vector3(...b),h=w.clone().sub(v),mid=v.lerp(w,.5)
-let o=cone(p,col,mid.x,mid.y,mid.z,r0,h.length(),r1)
+let o=cone(p,col,mid.x,mid.y,mid.z,r0,h.length(),r1,10,{metal:col===gold||col===metal})
 o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),h.normalize());return o}
 function blade(p,col,x,y,z,length,width,theta){
 let a=group(p,x,y,z);a.rotation.z=theta
 shell(a,col,[[0,.008,.01],[length*.17,width,width*.4],[length*.48,width*.76,width*.32],[length,.002,.002]],4)
 return a}
-// Head with a continuous profile and hand-drawn facial details on the curved surface
-let face=shell(head,'#ffffff',[[-.56,.005,.004,0,.225],[-.51,.145,.138,0,.154],[-.42,.277,.244,0,.123],[-.29,.388,.356,0,.078],[-.13,.444,.413,0,.048],[.04,.456,.43,0,.035],[.19,.46,.43,0,.02],[.37,.424,.393],[.52,.303,.28],[.62,.01,.01]],show?52:20,true)
-let tex=document.createElement('canvas');tex.width=show?768:256;tex.height=tex.width
+
+// Crisp anime curved face (higher res even in board mode: 512 vs 768)
+let face=shell(head,'#ffffff',[[-.56,.005,.004,0,.225],[-.51,.145,.138,0,.154],[-.42,.277,.244,0,.123],[-.29,.388,.356,0,.078],[-.13,.444,.413,0,.048],[.04,.456,.43,0,.035],[.19,.46,.43,0,.02],[.37,.424,.393],[.52,.303,.28],[.62,.01,.01]],show?52:26,true,.028)
+let tex=document.createElement('canvas');tex.width=show?768:512;tex.height=tex.width
 let ctx=tex.getContext('2d');ctx.scale(tex.width/600,tex.width/600)
 let grad=ctx.createLinearGradient(0,150,0,590)
 grad.addColorStop(0,i===12?'#9c5a43':'#e89987');grad.addColorStop(.5,i===12?'#df9868':'#fff0df');grad.addColorStop(1,i===12?'#bb7557':'#ffddc6');ctx.fillStyle=grad;ctx.fillRect(0,0,600,600)
@@ -10714,11 +10880,11 @@ function ellipse(x,y,a,b,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,a,b,
 for(let q of [1,-1]){
 ctx.save();if(q<0){ctx.translate(600,0);ctx.scale(-1,1)}
 ctx.translate(0,i===2?-7:i===1?4:0)
-let bl=ctx.createRadialGradient(410,424,0,410,424,60);bl.addColorStop(0,'#f966744c');bl.addColorStop(1,'#fe677000');ellipse(410,424,64,35,bl)
+let bl=ctx.createRadialGradient(410,424,0,410,424,60);bl.addColorStop(0,'#f9667452');bl.addColorStop(1,'#fe677000');ellipse(410,424,64,35,bl)
 path('M329 338 Q375 287 439 306 Q419 378 363 377 Q334 365 329 338','#fffaf6')
 ctx.save();ctx.clip(new Path2D('M329 337 Q375 287 439 306 Q419 378 363 377 Q334 365 329 337'))
 let ir=ctx.createLinearGradient(0,304,0,378);ir.addColorStop(0,'#150d25');ir.addColorStop(.64,iris);ir.addColorStop(1,'#fff4b2')
-ellipse(376,335,35,47,'#321c31');ellipse(376,335,31,44,ir);ellipse(375,332,16,29,'#24142f');ellipse(363,321,9,9,'#fff');ellipse(391,353,4,4,'#fff');ctx.restore()
+ellipse(376,335,35,47,'#321c31');ellipse(376,335,31,44,ir);ellipse(375,332,16,29,'#24142f');ellipse(363,321,9,9,'#fff');ellipse(391,353,4.5,4.5,'#fff');ctx.restore()
 path('M325 343 Q363 282 433 296 L457 282 L441 308 L459 305 L421 326 L427 311 Q369 300 325 343','#201028')
 path('M433 308 Q414 375 365 377 Q411 373 425 318','#34162f')
 path(i===1?'M325 292 Q386 241 448 261 Q393 254 337 294':'M324 287 Q392 246 445 259 Q403 260 339 294','#51233b')
@@ -10729,16 +10895,18 @@ path(i===2?'M253 458 Q303 470 355 439 Q306 489 253 458':'M261 461 Q294 457 308 4
 ellipse(303,472,17,2,'#ffada6')
 let texture=new T.CanvasTexture(tex);texture.colorSpace=T.SRGBColorSpace
 face.material.dispose();face.material=new T.MeshBasicMaterial({map:texture})
-orb(head,hDeep,0,.086,-.142,.548,.595,.498)
-orb(head,c,0,.292,-.072,.542,.421,.532)
+
+orb(head,hDeep,0,.086,-.142,.548,.595,.498,.03)
+orb(head,c,0,.292,-.072,.542,.421,.532,.03)
+
 function strand(parent,tone,points,width,thick=.6,shine=false){
 let curve=new T.CatmullRomCurve3(points.map(a=>new T.Vector3(...a))),r=[],hl=[]
-let N=show?11:6
+let N=show?11:8
 for(let t=0;t<=N;t++){
 let b=t/N,v=curve.getPoint(b),w=width*(.025+Math.pow(Math.sin((.17+.83*b)*P),.77)*(1-.34*b))
 r.push([v.y,w,w*thick,v.x,v.z]);if(t>1&&t<N-2)hl.push([v.x-.17*w,v.y,v.z+w*thick+.002])}
-shell(parent,tone,r.reverse(),show?10:6)
-if(show&&shine)line(parent,hLite,.0065,...hl)
+shell(parent,tone,r.reverse(),show?10:8,false,.025)
+if(shine)line(parent,hLite,.007,...hl)
 }
 for(let q of [-1,1]){
 let long=group(head,0,.17,-.14);locks.push(long)
@@ -10750,8 +10918,8 @@ strand(head,c,[[q*.06,.67,.028],[q*.33,.52,.233],[q*.403,.249,.31],[q*.408,-.16,
 orb(head,gold,q*.432,-.242,.192,.05)
 jewel(head,q*.449,-.375,.196,.059)
 let wing=group(head,q*.445,.125,.105)
-for(let m=0;m<(i<3?4:2);m++){
-blade(wing,m===0?gold:metal,q*m*.031,.042-m*.054,-m*.04,(i<3?.46:.3)-m*.033,.064,-q*(.59+.29*m))}
+for(let m=0;m<(i<3||i>=18?4:2);m++){
+blade(wing,m===0?gold:metal,q*m*.031,.042-m*.054,-m*.04,(i<3||i>=18?.46:.3)-m*.033,.064,-q*(.59+.29*m))}
 jewel(wing,0,0,.1,.069)
 }
 let fringe=i===2?-.18:i===0?.19:.035
@@ -10763,51 +10931,103 @@ let pony=group(head,0,.535,-.356);locks.push(pony)
 orb(pony,gold,0,0,0,.143)
 for(let m=-2;m<=2;m++)strand(pony,m%2?c:hDeep,[[0,0,0],[m*.055,.18,-.32],[m*.123,-.25,-.64],[.27+m*.12,-1.13,-.94],[.87+m*.13,-1.93+m*.187,-.88]],.167,.77,true)
 }
-if(i===1||kind==='orb'){
+
+// Exclusive Headgear per archetype & Poetry Society 5-stars
+if(i===1||kind==='orb'&&i!==21){
 for(let q of [-1,1]){let horn=group(head,q*.313,.441,.005);horn.rotation.z=-q*.36
-shell(horn,dark,[[0,.106,.11],[.191,.094,.071,q*.056],[.421,.047,.05,q*.12],[.615,.002,.002,q*.065]],7)
+shell(horn,dark,[[0,.106,.11],[.191,.094,.071,q*.056],[.421,.047,.05,q*.12],[.615,.002,.002,q*.065]],7,false,.03)
 line(horn,gold,.018,[0,0,.113],[q*.07,.23,.068],[q*.122,.435,.041])}
 jewel(head,0,.344,.566,.092)
+}else if(i===20){
+// Wordsworth: golden daffodil halo crown with 6 glowing petals
+ring(head,'#ffe066',.52,.78,.024)
+for(let m=0;m<6;m++){
+  let ang=m*Math.PI/3,fl=group(head,Math.cos(ang)*.48,.58,Math.sin(ang)*.48)
+  part(fl,new T.OctahedronGeometry(.08),'#ffe066',0,0,0,{mat:{emissive:'#f59e0b',emissiveIntensity:.5}})
+  blade(fl,'#fff9db',0,.04,.02,.2,.055,0)
+}
+}else if(i===21){
+// Coleridge: midnight dream-scholar crescent witch/wizard hat & floating star
+let hat=group(head,0,.58,-.04);hat.rotation.x=-.14
+cone(hat,'#2e1a58',0,.02,0,.78,.06,.74,20,{out:.025})
+ring(hat,'#c084fc',.76,.03,.022)
+cone(hat,'#3b246e',0,.48,-.04,.4,.86,.04,14,{out:.03}).rotation.x=-.18
+jewel(hat,0,.22,.4,.11,'#e9d5ff')
+}else if(i===18){
+// Byron: sharp dark-gold duel crown & crimson rose ornament
+for(let q of [-1,1])line(head,gold,.022,[0,.34,.55],[q*.28,.48,.42],[q*.48,.28,.18])
+jewel(head,0,.36,.56,.1,'#ff4d6d')
+}else if(i===19){
+// Shelley: West Wind feathered diadem
+for(let q of [-1,1])for(let m=0;m<3;m++)blade(head,m===0?'#5efce8':'#e2e8ef',q*.38,.44+m*.04,-.06,.52-m*.08,.075,-q*(.45+.32*m))
+jewel(head,0,.36,.52,.085,'#5efce8')
 }else if(kind==='heal')ring(head,gold,.48,.804)
 else if(i===0)for(let q of [-1,1])line(head,gold,.018,[0,.24,.563],[q*.26,.351,.443],[q*.47,.182,.201])
 if(i===0)jewel(head,0,.24,.563,.069)
-// cuirass, scalloped waist plates, asymmetrical greaves and long split cape
-shell(rig,dark,[[2.36,.365,.218],[2.73,.435,.263],[3.13,.288,.197],[3.5,.414,.261],[3.91,.483,.241],[4.03,.27,.178]])
-shell(rig,skin,[[3.92,.156,.146],[4.45,.146,.145]])
-shell(rig,ink,[[3.91,.288,.238],[4.164,.185,.17]])
-shell(rig,metal,[[3.165,.308,.216],[3.48,.409,.28],[3.694,.479,.334,0,.028],[3.904,.495,.242],[4.007,.284,.201]],12)
+
+// Cuirass, waist plates, greaves, cape & pauldrons (with clean cel outlines!)
+shell(rig,dark,[[2.36,.365,.218],[2.73,.435,.263],[3.13,.288,.197],[3.5,.414,.261],[3.91,.483,.241],[4.03,.27,.178]],show?20:12,false,.024)
+shell(rig,skin,[[3.92,.156,.146],[4.45,.146,.145]],12)
+shell(rig,ink,[[3.91,.288,.238],[4.164,.185,.17]],12)
+shell(rig,metal,[[3.165,.308,.216],[3.48,.409,.28],[3.694,.479,.334,0,.028],[3.904,.495,.242],[4.007,.284,.201]],12,false,.022)
 for(let q of [-1,1]){
 line(rig,gold,.025,[0,3.21,.226],[q*.175,3.524,.31],[q*.357,3.715,.281],[q*.48,3.924,.084])
 line(rig,cloth,.055,[0,3.786,.36],[q*.212,3.895,.262],[q*.323,4.03,.11])
 let leg=group(rig,q*.23,2.59,q===1?-.105:.12)
 leg.rotation.z=q===1?.237:-.12
-shell(leg,dark,[[-2.42,.108,.121],[-1.85,.164,.164],[-1.36,.146,.142],[-.52,.203,.221],[.1,.194,.192]])
+shell(leg,dark,[[-2.42,.108,.121],[-1.85,.164,.164],[-1.36,.146,.142],[-.52,.203,.221],[.1,.194,.192]],10,false,.026)
 shell(leg,metal,[[-2.32,.13,.134],[-2.06,.143,.174],[-1.71,.176,.176],[-1.44,.165,.174]],9)
-orb(leg,ink,0,-2.354,.096,.159,.128,.3)
+orb(leg,ink,0,-2.354,.096,.159,.128,.3,.025)
 line(leg,gold,.019,[0,-2.29,.171],[q*.07,-1.832,.173],[0,-1.422,.171])
 jewel(leg,0,-1.374,.148,.111,metal)
 let tab=group(skirt,q*.347,-.064,-.183)
 tab.rotation.z=q*.267;tab.rotation.x=.34
-shell(tab,cloth,[[-1.997,.01,.02,q*.34],[-1.664,.31,.052,q*.18],[-.96,.296,.096],[0,.116,.117]])
+shell(tab,cloth,[[-1.997,.01,.02,q*.34],[-1.664,.31,.052,q*.18],[-.96,.296,.096],[0,.116,.117]],8,false,.02)
 line(tab,gold,.022,[q*.04,0,.105],[q*.236,-.862,.087],[q*.458,-1.67,.026],[q*.334,-1.97,.02])
 let cape=group(rig,q*.365,3.893,-.134);cloaks.push(cape)
-cape.rotation.z=q*(i===1?.3:.225)
-shell(cape,i===0?'#42639f':cloth,[[-3,.006,.007,q*.398],[-2.49,.448,.086,q*.068],[-1.373,.351,.116],[-.52,.251,.111],[0,.166,.078]])
+cape.rotation.z=q*(i===1?.3:i===18?.34:.225)
+shell(cape,i===0?'#42639f':cloth,[[-3,.006,.007,q*.398],[-2.49,.448,.086,q*.068],[-1.373,.351,.116],[-.52,.251,.111],[0,.166,.078]],10,false,.02)
 line(cape,gold,.021,[q*.103,-.032,.067],[q*.344,-1.44,.047],[q*.482,-2.469,.04],[q*.399,-2.979,.01])
 let pa=group(rig,q*.512,3.931,0);pa.rotation.z=-q*.25
-shell(pa,metal,[[-.188,.287,.26],[.052,.25,.252],[.189,.072,.105]],9)
+shell(pa,metal,[[-.188,.287,.26],[.052,.25,.252],[.189,.072,.105]],9,false,.025)
 cone(pa,gold,0,-.159,0,.304,.043,.288)
-for(let m=0;m<(i===2?4:2);m++)blade(pa,m%2?gold:metal,q*.135,-m*.072,-.07,(i===2?.727:.429)-m*.055,.099,-q*(.86+m*.24))
-if(i===2){let wing=group(rig,q*.37,3.79,-.31)
-for(let a=0;a<3;a++)blade(wing,a===0?gold:'#a12030',0,-.04*a,0,1.41,.158,-q*(.91+.38*a))}
+for(let m=0;m<(i===2||i===18?4:2);m++)blade(pa,m%2?gold:metal,q*.135,-m*.072,-.07,(i===2||i===18?.727:.429)-m*.055,.099,-q*(.86+m*.24))
+if(i===2||i===19){
+  // Crimson dragon wings (Evelyn) / Luminous West Wind feathered wings (Shelley)
+  let wing=group(rig,q*.37,3.79,-.31)
+  for(let a=0;a<3;a++)blade(wing,i===19?(a===0?'#5efce8':'#e2f7f7'):(a===0?gold:'#a12030'),0,-.04*a,0,1.45,.165,-q*(.91+.38*a))
 }
-shell(skirt,cloth,[[-.888,.812,.448],[-.56,.658,.348],[0,.343,.237]],14)
+}
+shell(skirt,cloth,[[-.888,.812,.448],[-.56,.658,.348],[0,.343,.237]],14,false,.022)
 shell(skirt,gold,[[-.904,.826,.457],[-.861,.812,.449]],14)
 for(let a=-3;a<=3;a++){
 let t=group(skirt);t.rotation.y=a*.473
 let b=blade(t,a%2?metal:ink,0,-.095,.3,.84,.156,P);b.rotation.x=-.535}
-shell(rig,gold,[[2.895,.409,.283],[2.988,.378,.249]])
+shell(rig,gold,[[2.895,.409,.283],[2.988,.378,.249]],12)
 jewel(rig,0,2.951,.3,.11);jewel(rig,0,3.821,.371,.122)
+
+// Poetry Society Back Accessories (visible in both gallery & battle!)
+if(i===18){
+  // Byron: crimson-gold asymmetrical duelist shoulder scarf
+  let scarf=group(rig,0,3.96,-.22);cloaks.push(scarf)
+  blade(scarf,'#ff4d6d',-.42,-.12,.08,2.1,.28,.42)
+  blade(scarf,gold,-.42,-.14,.09,1.9,.08,.42)
+}else if(i===20){
+  // Wordsworth: luminous floating golden lake halo behind back
+  let halo=group(rig,0,3.95,-.52)
+  part(halo,new T.TorusGeometry(.92,.038,8,48),'#ffe066',0,0,0,{mat:{emissive:'#fbbf24',emissiveIntensity:.65}})
+  for(let m=0;m<8;m++){
+    let a=m*Math.PI/4
+    blade(halo,m%2?'#fffbeb':'#fde047',Math.cos(a)*.92,Math.sin(a)*.92,0,.34,.08,a-Math.PI/2)
+  }
+}else if(i===21){
+  // Coleridge: floating dream astrolabe rings & grimoire
+  let astro=group(rig,-.75,3.8,-.2)
+  let r1=part(astro,new T.TorusGeometry(.42,.024,6,32),'#c084fc',0,0,0,{mat:{emissive:'#a855f7',emissiveIntensity:.7}});r1.rotation.x=.6
+  let r2=part(astro,new T.TorusGeometry(.28,.02,6,28),'#fef08a',0,0,0,{mat:{emissive:'#fde047',emissiveIntensity:.7}});r2.rotation.y=.8
+  jewel(astro,0,0,0,.14,'#e9d5ff')
+}
+
 let left=group(rig,-.47,3.9,0)
 for(let l of [left,arm]){
 let q=l===arm?1:-1
@@ -10817,16 +11037,16 @@ rod(l,metal,.154,.096,[q*.228,-.59,.04],[q*.346,-1.055,.399])
 orb(l,dark,q*.346,-1.055,.406,.115,.144,.123)
 }
 left.rotation.z=i===1?-1.211:i===2?-.268:-.114
-if(i===1){jewel(left,-.602,-1.26,.52,.182);ring(left,gem,.269,-1.26).position.set(-.602,-1.26,.52)}
+if(i===1||i===21){jewel(left,-.602,-1.26,.52,.182);ring(left,gem,.269,-1.26).position.set(-.602,-1.26,.52)}
 if(kind==='shield'){
 let shield=group(left,-.343,-.961,.506);shield.rotation.z=-.189
 for(let [col,k] of [[gold,1],[ink,.9],[metal,.72]]){
 let layer=group(shield,0,0,(1-k)*.25);layer.scale.setScalar(k)
-shell(layer,col,[[-.868,.004,.01],[-.24,.448,.122],[.421,.54,.135],[.588,.01,.01]],7)}
+shell(layer,col,[[-.868,.004,.01],[-.24,.448,.122],[.421,.54,.135],[.588,.01,.01]],7,false,k===1?.03:0)}
 jewel(shield,0,0,.212,.153);for(let q of [-1,1])blade(shield,gold,0,0,.21,.484,.042,-q*.825)
 }
 let w=group(arm,.346,-1.055,.41)
-w.rotation.z=kind==='bow'?-.31:kind==='orb'||kind==='heal'?-.54:i===2?-1.26:-1.104
+w.rotation.z=kind==='bow'?-.31:kind==='orb'||kind==='heal'?-.54:i===2||i===18?-1.26:-1.104
 g.userData.weapon=w
 if(kind==='bow'){
 for(let q of [-1,1]){
@@ -10835,19 +11055,19 @@ line(w,gem,.012,[-.042,q*1.52,0],[-.244,q*.851,0],[-.34,0,0])
 blade(w,metal,.124,.62*q,0,.526,.087,q>0?.6:P-.6)}
 }else if(kind==='heal'||kind==='orb'){
 rod(w,gold,.052,.045,[0,-2.02,0],[0,1.83,0])
-jewel(w,0,1.966,0,.211)
+jewel(w,0,1.966,0,i===19?.26:.211,gem)
 for(let q of [1,-1]){
-let cir=part(w,new T.TorusGeometry(.438,.036,6,32,2.59),gold,0,1.966,0);cir.rotation.z=q>0?-1.57:3.14
+let cir=part(w,new T.TorusGeometry(i===19?.56:.438,.038,6,32,2.59),i===19?'#5efce8':gold,0,1.966,0,{metal:true});cir.rotation.z=q>0?-1.57:3.14
 blade(w,metal,q*.158,1.46,0,.912,.109,-q*.4)}
 }else{
 rod(w,ink,.05,.061,[0,-.406,0],[0,.234,0])
 jewel(w,0,-.401,0,.074)
-for(let q of [-1,1])blade(w,gold,0,.233,0,.469,.088,q*1.125)
-let steel=i===2?'#fe7850':'#dbf4ff'
-shell(w,steel,[[.25,.106,.047],[.556,.176,.075],[2.365,.098,.03],[2.888,.001,.001]],4)
-blade(w,i===2?ink:'#477aa9',0,.319,.072,2.211,.063,0)
-jewel(w,0,.294,.091,.104)
-if(i===2)for(let a=0;a<3;a++)blade(w,ink,-.089,.506+a*.36,.014,.47,.082,.414)
+for(let q of [-1,1])blade(w,gold,0,.233,0,i===18?.62:.469,i===18?.12:.088,q*1.125)
+let steel=i===2?'#fe7850':i===18?'#ff5c77':'#dbf4ff'
+shell(w,steel,[[.25,i===18?.14:.106,.05],[.556,i===18?.24:.176,.08],[2.365,i===18?.14:.098,.035],[i===18?3.25:2.888,.001,.001]],4,false,.03)
+blade(w,i===2||i===18?ink:'#477aa9',0,.319,.072,i===18?2.55:2.211,.063,0)
+jewel(w,0,.294,.091,.104,i===18?'#ff4d6d':gem)
+if(i===2||i===18)for(let a=0;a<3;a++)blade(w,ink,-.089,.506+a*.38,.014,.49,.088,.414)
 }
 if(show){
 for(let q of [-1,1]){
@@ -10868,7 +11088,7 @@ if(i===1){
 let collar=group(rig,0,3.98,-.26)
 for(let a=-3;a<=3;a++)blade(collar,a%2?metal:gold,a*.11,0,0,.425,.136,-a*.31)
 for(let q of [-1,1]){let fan=group(rig,q*.176,2.94,-.225);fan.rotation.x=.165;fan.rotation.z=q*.16
-shell(fan,cloth,[[-2.67,.013,.02,q*.615],[-2.31,.477,.18,q*.247],[-1.574,.428,.199,q*.219],[0,.15,.19]])
+shell(fan,cloth,[[-2.67,.013,.02,q*.615],[-2.31,.477,.18,q*.247],[-1.574,.428,.199,q*.219],[0,.15,.19]],10,false,.022)
 line(fan,gold,.014,[q*.096,0,.18],[q*.343,-1.833,.2],[q*.592,-2.644,.037])}
 }
 if(i===2){
@@ -10878,40 +11098,63 @@ for(let q of [-1,1])strand(horn,c,[[0,0,0],[q*.24,.339,-.227],[q*.579,.221,-.497
 }
 return g
 }
+
 if(!show){
 for(let u of live()){let g=model(u,f.team.indexOf(u));g.position.set(X(u.p)-4.5,0,Y(u.p)-3.21);g.rotation.x=-.52;g.scale.setScalar(u.bad?.53:.319)}
 renderer.render(S,C);dispose();return
 }
-function dispose(){for(let o of objs){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}}
-let {u,v,n,k}=show,A=model(u,-1),B=v?model(v,-1):null,{arm,body,head,tail,kind}=A.userData,arrow=kind==='bow',ranged=['bow','heal','orb'].includes(kind),color=k===2?'#ffd657':kind==='heal'?'#7fffd3':'#85ebff'
+
+let {u,v,n,k}=show,A=model(u,-1),B=v?model(v,-1):null,{arm,body,head,tail,kind}=A.userData,arrow=kind==='bow',ranged=['bow','heal','orb'].includes(kind),color=k===2?'#ffd657':kind==='heal'?'#7fffd3':tints[u.i]||'#85ebff'
 C=new T.OrthographicCamera(-3.35,3.35,1.61,-1.61,.1,70)
 C.position.set(0,3.2,10);C.lookAt(0,1.16,0)
-for(let x of (show.idle?[0]:[-1.82,1.82])){cone(S,'#334369',x,-.127,0,1.29,.232,1.19);let r=ring(S,x===0?(tints[u.i]||'#ffca80'):x<0?color:'#ff8176',1.14,.004);r.position.x=x}
+for(let x of (show.idle?[0]:[-1.82,1.82])){
+  cone(S,'#2d3c62',x,-.135,0,1.32,.24,1.22,24,{out:.018})
+  let r=ring(S,x===0?(tints[u.i]||'#ffca80'):x<0?color:'#ff8176',1.16,.004,.022);r.position.x=x
+}
 if(show.idle){
 let tint=tints[u.i]||'#fadb98'
 let disc=group(S,0,1.33,-2.47)
 function stroke7(geo,color,alpha){
 let mat=new T.MeshBasicMaterial({color,transparent:true,opacity:alpha,depthWrite:false})
 let o=new T.Mesh(geo,mat);disc.add(o);objs.push(o);return o}
-for(let r of [1.045,1.091,1.36,1.39,1.8,2.35])stroke7(new T.TorusGeometry(r,r===1.36?.008:.003,5,128),tint,.4)
+for(let r of [1.045,1.091,1.36,1.39,1.8,2.35])stroke7(new T.TorusGeometry(r,r===1.36?.008:.003,5,128),tint,.42)
 for(let k=0;k<64;k++){
 let a=k*Math.PI/32,big=k%8===0
 let p=stroke7(new T.OctahedronGeometry(big?.05:.016),tint,big?.97:.5);p.position.set(Math.cos(a)*1.22,Math.sin(a)*1.22,0);p.rotation.z=a;p.scale.x=big?3.1:1.72
 }
 for(let j=0;j<100;j++){
 let x=Math.sin(j*938.41)*3.38,y=Math.sin(j*339.6)*1.9
-let o=stroke7(new T.OctahedronGeometry(.004+.008*(j%5)/5),j%4?tint:'white',.68)
+let o=stroke7(new T.OctahedronGeometry(.004+.008*(j%5)/5),j%4?tint:'white',.72)
 o.position.set(x,y,.28);o.scale.y=j%7?1:3
 }
 }
-else for(let j=-5;j<=5;j++){let height=j===0?.44:.95+Math.cos(j*31)*.58;cone(S,'#202c55',j*.83,height/2-.34,-3,.385,height,.38);cone(S,'#414375',j*.83,height-.08,-3,.49,.66)}
-let gold='#ffca66',ice='#beffff',bolt=group(S),slash=part(S,new T.TorusGeometry(.76,.052,6,32,2.48),color,1.77,1,.53)
+else{
+  for(let j=-5;j<=5;j++){
+    let height=j===0?.44:.95+Math.cos(j*31)*.58
+    cone(S,'#1f2b52',j*.83,height/2-.34,-3,.385,height,.38,8)
+    cone(S,'#3e4275',j*.83,height-.08,-3,.49,.66,0,8)
+  }
+  // Moonlit battlefield halo behind the combatants
+  let moonRing=part(S,new T.TorusGeometry(1.75,.025,6,64),'#9ce8ff',0,1.6,-3.6,{mat:{transparent:true,opacity:.32}})
+  moonRing.position.y=1.6
+}
+
+let gold='#ffca66',ice='#beffff',bolt=group(S)
+// Dual-layer glowing slash arc (outer accent + crisp white inner core)
+let slash=group(S,1.77,1,.53)
+part(slash,new T.TorusGeometry(.82,.06,6,36,2.55),color,0,0,0,{mat:{emissive:color,emissiveIntensity:.85,transparent:true,opacity:.92}})
+part(slash,new T.TorusGeometry(.78,.026,6,36,2.35),'#ffffff',0,0,.02,{mat:{emissive:'#ffffff',emissiveIntensity:1}})
+// Expanding impact shockwave ring
+let shockRing=part(S,new T.TorusGeometry(.36,.032,6,32),color,1.82,.95,.42,{mat:{emissive:color,emissiveIntensity:.95,transparent:true,opacity:0}})
+
 if(arrow){box(bolt,gold,0,0,0,.84,.043,.04);cone(bolt,ice,.46,0,0,.091,.24).rotation.z=-Math.PI/2}
-else ball(bolt,color,0,0,0,.19)
-let sparks=Array.from({length:12},()=>ball(S,color,0,0,0,.054))
-const special=k===2&&!u.bad&&u.i<3,accent=special?tints[u.i]:color
+else ball(bolt,color,0,0,0,.19,{mat:{emissive:color,emissiveIntensity:.85}})
+let sparks=Array.from({length:14},(_,j)=>part(S,new T.OctahedronGeometry(j%2?.055:.042),j%3?'#ffffff':color,0,0,0,{mat:{emissive:color,emissiveIntensity:.95}}))
+
+const special=k===2&&!u.bad&&[0,1,2,18,19,20,21].includes(u.i),accent=special?(tints[u.i]||color):color
 function drift(g,time,speed){
-let {finery:w,head,tail,body}=g.userData
+let {finery:w,head,tail,body,conHalo}=g.userData
+if(conHalo)conHalo.rotation.y=time*1.3
 if(!w)return
 body.position.y=.015*Math.sin(time*2.8)
 head.rotation.z=.028*Math.cos(time*2.8)
@@ -10920,26 +11163,30 @@ for(let [j,o] of w.locks.entries()){o.rotation.x=.11+.1*Math.sin(time*2.6+j)+spe
 w.cloaks.forEach((o,j)=>{o.rotation.x=.32+.11*Math.cos(time*3+j)+.69*speed})
 w.skirt.rotation.y=.06*Math.sin(time*2.5)+speed*.23;w.skirt.rotation.x=.06*Math.sin(time*2)+speed*.28
 }
-function glow(o,c){o.material.emissive.set(c);o.material.emissiveIntensity=.98;return o}
+function glow(o,c){o.material.emissive?.set(c);if(o.material.emissiveIntensity!=null)o.material.emissiveIntensity=.98;return o}
 let aura6=group(S),trail6=group(S),embers=[]
 if(special){
 for(let j=0;j<2;j++){let halo=ring(aura6,accent,.84+j*.21,.065);glow(halo,accent)}
 for(let a=0;a<10;a++){
-let h=a*Math.PI/5,gem=part(aura6,new T.OctahedronGeometry(.072),accent,.935*Math.cos(h),.11,.935*Math.sin(h))
-glow(gem,accent);gem.scale.y=1.75}
-if(u.i===0){
-for(let j=0;j<3;j++){let moon=part(trail6,new T.TorusGeometry(.69+j*.104,.039-j*.009,7,42,2.82),j?accent:'#ffffff',0,0,0);moon.rotation.z=-1.43;glow(moon,accent)}
-}else if(u.i===1){
+let h=a*Math.PI/5,gem=part(aura6,new T.OctahedronGeometry(.072),accent,.935*Math.cos(h),.11,.935*Math.sin(h),{mat:{emissive:accent,emissiveIntensity:.98}})
+gem.scale.y=1.75}
+if(u.i===0||u.i===18){
+for(let j=0;j<3;j++){let moon=part(trail6,new T.TorusGeometry(.69+j*.104,.041-j*.009,7,42,2.82),j?accent:'#ffffff',0,0,0,{mat:{emissive:j?accent:'#ffffff',emissiveIntensity:1}});moon.rotation.z=-1.43}
+}else if(u.i===1||u.i===21){
 ball(trail6,'#150932',0,0,0,.364)
-for(let j=0;j<3;j++){let orbit=part(trail6,new T.TorusGeometry(.56,.027,6,42),accent,0,0,0);orbit.rotation.x=.9;orbit.rotation.y=j*1.04;glow(orbit,accent)}
+for(let j=0;j<3;j++){let orbit=part(trail6,new T.TorusGeometry(.56,.028,6,42),accent,0,0,0,{mat:{emissive:accent,emissiveIntensity:1}});orbit.rotation.x=.9;orbit.rotation.y=j*1.04}
+}else if(u.i===19){
+for(let j=0;j<4;j++){let wR=part(trail6,new T.TorusGeometry(.32+j*.16,.028,6,36),'#5efce8',-j*.16,0,0,{mat:{emissive:'#5efce8',emissiveIntensity:.95}});wR.rotation.y=Math.PI/2;embers.push(wR)}
+}else if(u.i===20){
+for(let j=0;j<8;j++){let a=j*Math.PI/4,pet=part(trail6,new T.OctahedronGeometry(.11),j%2?'#ffe066':'#ffffff',Math.cos(a)*.52,Math.sin(a)*.52,0,{mat:{emissive:'#fde047',emissiveIntensity:1}});pet.scale.y=2;pet.rotation.z=a-Math.PI/2;embers.push(pet)}
 }else{
-for(let j=0;j<14;j++){let flame=ball(trail6,j%2?accent:'#ffcb40',-j*.108,0,0,.32-j*.017);glow(flame,j%2?accent:'#ff9900');embers.push(flame)}
+for(let j=0;j<14;j++){let flame=part(trail6,new T.IcosahedronGeometry(.32-j*.017,1),j%2?accent:'#ffcb40',-j*.108,0,0,{mat:{emissive:j%2?accent:'#ff9900',emissiveIntensity:1}});embers.push(flame)}
 }
 }
 let sceneTicket=show,begin,fast=!!timer2,span=fast?790:special?2550:1510
 if(show.idle){
 B.visible=false;A.scale.setScalar(u.i===1?1.065:1.104);C.position.set(0,2.16,10);C.lookAt(0,1.33,0);if(zoom7){C.position.set(0,2.25,10);C.lookAt(0,2.029,0);C.zoom=2.05;C.updateProjectionMatrix()}
-bolt.visible=slash.visible=trail6.visible=false;sparks.forEach(o=>o.visible=false)
+bolt.visible=slash.visible=trail6.visible=shockRing.visible=false;sparks.forEach(o=>o.visible=false)
 d.parentElement.querySelector('.number5').style.opacity=0
 let last=0
 function idle(t){
@@ -10948,6 +11195,10 @@ if(t-last>40||!last){last=t;drift(A,t/1000,0);body.rotation.y=u.i===2?-.57:u.i==
 requestAnimationFrame(idle)}
 requestAnimationFrame(idle);return
 }
+
+// Collect defender meshes for impact hit-flash
+let flashMats=[],seenFM=new Set()
+if(B)B.traverse(o=>{if(o.isMesh&&o.material&&o.material!==outlineMat&&o.material!==shadowMat&&o.material.emissive&&!seenFM.has(o.material)){seenFM.add(o.material);flashMats.push([o.material,o.material.emissive.getHex(),o.material.emissiveIntensity||0])}})
 
 function drawFrame(ms){
 if(!canvas.isConnected||sceneTicket!==show||canvas.parentNode!==d){dispose();return}
@@ -10961,17 +11212,24 @@ body.rotation.z=.12*wind-.24*strike;tail.rotation.x=.38*strike
 head.rotation.y=.108-.13*wind
 B.position.x=1.82+.31*kick;B.rotation.y=v.bad?-.67:-.26;B.rotation.z=-kick*.32
 if(n<0){B.rotation.z=0;B.position.x=1.82}if(!v.h)B.scale.setScalar(1-impact*.91)
+// Impact hit-flash on defender
+let hitFlash=n>0&&impact>0&&impact<.38?Math.sin(impact/.38*Math.PI):0
+for(let [mt,eh,ei] of flashMats){
+  if(hitFlash>0){mt.emissive.setHex(0xffffff);mt.emissiveIntensity=hitFlash*.72}
+  else{mt.emissive.setHex(eh);mt.emissiveIntensity=ei}
+}
 bolt.visible=ranged&&fly>0&&fly<1;bolt.position.set(-1.21+3*fly,1.06+.35*Math.sin(fly*Math.PI),.38)
-slash.visible=!ranged&&p>.46&&p<.72;slash.rotation.z=3.9-10*(p-.46)
-sparks.forEach((o,j)=>{o.visible=impact>0;o.position.set(1.82+Math.cos(j*2.4)*impact*1.65,1+Math.sin(j*2.4)*impact*1.65,.57);o.scale.setScalar(kick*(k===2?2.2:1.25))})
+slash.visible=!ranged&&p>.44&&p<.73;slash.rotation.z=3.9-10.5*(p-.44)
+shockRing.visible=impact>0;shockRing.scale.setScalar(1+impact*(k===2?4.2:2.8));shockRing.material.opacity=Math.max(0,(1-impact)*.88)
+sparks.forEach((o,j)=>{o.visible=impact>0;o.position.set(1.82+Math.cos(j*2.4)*impact*1.75,1+Math.sin(j*2.4)*impact*1.75,.57);o.scale.setScalar(kick*(k===2?2.3:1.3));o.rotation.z=p*12})
 d.parentElement.querySelector('.number5').style.opacity=impact>0?1:0
 drift(A,ms/1000,strike);drift(B,ms/1000,kick*.3)
 if(special){
 aura6.position.x=A.position.x;aura6.rotation.y=p*8
 trail6.visible=p>.27&&p<.79;trail6.position.set(-1.52+3.39*fly,1.05+.29*Math.sin(fly*Math.PI),.69)
 trail6.scale.setScalar(Math.min(1,Math.max(0,(p-.27)*11),Math.max(0,(.79-p)*6)))
-trail6.rotation.z=u.i===1?p*10:.22*Math.sin(7*p)
-embers.forEach((o,j)=>o.position.y=.19*Math.sin(22*p-j*.46))
+trail6.rotation.z=u.i===1||u.i===20||u.i===21?p*10:.22*Math.sin(7*p)
+embers.forEach((o,j)=>{if(u.i===19)o.scale.setScalar(1+.25*Math.sin(24*p-j));else if(u.i!==20)o.position.y=.19*Math.sin(22*p-j*.46)})
 bolt.visible=slash.visible=false
 C.zoom=1+.09*strike;C.updateProjectionMatrix()
 }

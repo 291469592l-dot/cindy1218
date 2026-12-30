@@ -726,21 +726,95 @@ body.zen-mode .sidebar { display: none; }
   margin-bottom: 9px;
 }
 
-/* Collapsible Mini Scratchpad (Typing + Pen Canvas) */
+/* Collapsible Vector Scratchpad v2 (Notes + HiDPI Pen Canvas + Undo/Redo + Papers) */
 .pad-wrap {
-  display: none; margin-top: 11px; border: 1px solid #CBD5E1; border-radius: 10px;
-  background: #FAF9F6; padding: 10px 12px;
+  display: none; margin-top: 11px; border: 1px solid #CBD5E1; border-radius: 12px;
+  background: #F8FAFC; padding: 10px 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
 }
 .pad-wrap.open { display: block; animation: fadeUp .14s ease; }
 .pad-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.pad-status { font-size: 11px; font-family: var(--mono); color: var(--muted); font-weight: 600; }
+.pad-status.saved { color: #059669; }
 .pad-textarea {
-  width: 100%; min-height: 82px; border: 1px solid var(--border); border-radius: 8px;
+  width: 100%; min-height: 70px; border: 1px solid var(--border); border-radius: 8px;
   padding: 8px 10px; font-family: var(--mono); font-size: 13px; resize: vertical; background: #fff;
 }
-.pad-canvas {
-  width: 100%; height: 155px; background: #fff; border: 1px solid var(--border);
-  border-radius: 8px; cursor: crosshair; touch-action: none; display: block;
+.pad-toolbar {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  margin-top: 8px; padding: 6px 8px; background: #fff;
+  border: 1px solid var(--border); border-radius: 9px;
 }
+.pad-grp { display: inline-flex; align-items: center; gap: 4px; padding-right: 7px; border-right: 1px solid #E2E8F0; }
+.pad-grp:last-child { border-right: 0; padding-right: 0; margin-left: auto; }
+.pad-tbtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  height: 28px; min-width: 28px; padding: 0 7px; border-radius: 7px;
+  border: 1px solid transparent; background: #F1F5F9; color: var(--navy);
+  font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all .12s ease;
+  user-select: none; white-space: nowrap;
+}
+.pad-tbtn:hover:not(:disabled) { background: #E2E8F0; }
+.pad-tbtn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.pad-tbtn.danger:hover:not(:disabled) { background: #FEE2E2; color: #B91C1C; border-color: #FCA5A5; }
+.pad-tbtn:disabled { opacity: .36; cursor: not-allowed; }
+.pad-swatch {
+  width: 24px; height: 24px; border-radius: 999px; border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #CBD5E1; cursor: pointer; padding: 0; transition: transform .12s ease;
+}
+.pad-swatch.active { box-shadow: 0 0 0 2px var(--cobalt); transform: scale(1.12); }
+.pad-dot-btn { width: 26px; height: 26px; padding: 0; }
+.pad-dot { border-radius: 999px; background: currentColor; display: inline-block; }
+.pad-stage {
+  position: relative; margin-top: 7px; border: 1.5px solid #CBD5E1; border-radius: 10px;
+  overflow: hidden; background-color: #fff;
+}
+.pad-stage.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(148,163,184,.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148,163,184,.24) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pad-stage.paper-ruled {
+  background-image: linear-gradient(to bottom, transparent 27px, rgba(148,163,184,.34) 28px);
+  background-size: 100% 28px;
+}
+.pad-stage.paper-axes {
+  background-image:
+    linear-gradient(to right, rgba(148,163,184,.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148,163,184,.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pad-axes-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none;
+}
+.pad-stage.paper-axes .pad-axes-svg { display: block; }
+.pad-canvas {
+  position: relative; z-index: 1; width: 100%; height: 190px;
+  background: transparent; cursor: crosshair; touch-action: none; display: block;
+}
+.pad-canvas.eraser-cur { cursor: cell; }
+.pad-btn-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 999px;
+  background: #2563EB; margin-left: 3px; vertical-align: middle;
+}
+.pad-modal {
+  position: fixed; inset: 0; z-index: 10050; background: rgba(15,23,42,.62);
+  backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.pad-modal.open { display: flex; }
+.pad-modal-card {
+  width: min(1140px, 100%); max-height: 94vh; display: flex; flex-direction: column;
+  background: #F8FAFC; border-radius: 14px; padding: 12px 14px;
+  box-shadow: 0 24px 64px rgba(15,23,42,.38); border: 1px solid #CBD5E1;
+}
+.pad-modal-card .pad-stage { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 60vh; }
+.pad-modal-card .pad-canvas { flex: 1 1 auto; height: 66vh !important; }
+@media (max-width: 640px) {
+  .pad-grp { padding-right: 4px; border-right: 0; }
+  .pad-grp:last-child { margin-left: 0; }
+  .pad-tbtn { height: 30px; font-size: 11px; padding: 0 6px; }
+}
+@media print { .pad-modal { display: none !important; } }
 
 /* Sync Row in Sidebar */
 .sync-row { display: flex; gap: 6px; margin-top: 9px; }
@@ -4285,7 +4359,8 @@ window.MICRO_TIPS = {
   'T9-L2-1': ['Write 10×stem + leaf (30+b, NOT 33b!) & note leaf bounds.', '写 10×干+叶（30+b 非 33b！）并写明范围。']
 };
 </script>
-  <script>(function () {
+  <script>
+(function () {
   'use strict';
 
   const TOPICS = [...(window.TOPICS_PART_1 || []), ...(window.TOPICS_PART_2 || []), ...(window.TOPIC_10 ? [window.TOPIC_10] : [])];
@@ -5206,6 +5281,496 @@ window.MICRO_TIPS = {
     renderMath(el);
   }
 
+  // ===== VECTOR SCRATCHPAD V2 (Undo/Redo · Colors · Eraser · Papers · Height · Fullscreen · Palm-Reject · Auto-Save · PNG) =====
+  const PAD_INK_KEY = 'cindy.pad.ink.v1';
+  const PAD_PREF_KEY = 'cindy.pad.prefs.v1';
+  const PAD_LOG_W = 640;
+  const PAD_COLORS = ['#0F223D', '#DC2626', '#2563EB'];
+  const PAD_PEN_W = [1.8, 3.0, 5.2];
+  const PAD_ERASE_W = [14, 24, 38];
+  const PAD_HEIGHTS = [190, 340, 520];
+  const PAD_PAPERS = ['blank', 'grid', 'ruled', 'axes'];
+  const PAD_MAX_HIST = 80;
+
+  let padInkStore = {};
+  try { padInkStore = JSON.parse(localStorage.getItem(PAD_INK_KEY) || '{}') || {}; } catch (e) { padInkStore = {}; }
+  let padPrefs = { c: 0, w: 1, penOnly: false };
+  try {
+    const pp = JSON.parse(localStorage.getItem(PAD_PREF_KEY) || '{}');
+    if (pp && typeof pp === 'object') padPrefs = Object.assign(padPrefs, pp);
+  } catch (e) {}
+
+  const padRuntime = {}; // qid -> { undo: [], redo: [], tool: 'pen'|'eraser' }
+  let activePadCtx = null; // currently focused pad controller for keyboard shortcuts
+  let padModalState = null; // { qid, onSync }
+
+  function savePadInk() {
+    try { localStorage.setItem(PAD_INK_KEY, JSON.stringify(padInkStore)); }
+    catch (e) { showToast('⚠ 草稿存储空间已满，可先导出 PNG 后清空旧草稿'); }
+  }
+  function savePadPrefs() {
+    try { localStorage.setItem(PAD_PREF_KEY, JSON.stringify(padPrefs)); } catch (e) {}
+  }
+  function getPadRec(qid) {
+    let r = padInkStore[qid];
+    if (!r || typeof r !== 'object') {
+      r = { bg: 'grid', h: 190, s: [] };
+    } else {
+      if (!Array.isArray(r.s)) r.s = [];
+      if (!PAD_PAPERS.includes(r.bg)) r.bg = 'grid';
+      if (!PAD_HEIGHTS.includes(r.h)) r.h = 190;
+    }
+    return r;
+  }
+  function ensurePadRec(qid) {
+    const r = getPadRec(qid);
+    padInkStore[qid] = r;
+    return r;
+  }
+  function getPadRt(qid) {
+    if (!padRuntime[qid]) padRuntime[qid] = { undo: [], redo: [], tool: 'pen' };
+    return padRuntime[qid];
+  }
+  function syncPadBtnDot(qid) {
+    const rec = padInkStore[qid];
+    const has = (rec && Array.isArray(rec.s) && rec.s.length > 0) || !!String(state.notes[qid] || '').trim();
+    document.querySelectorAll(`[data-pad-btn="${qid}"]`).forEach(btn => {
+      let dot = btn.querySelector('.pad-btn-dot');
+      if (has && !dot) {
+        dot = document.createElement('span');
+        dot.className = 'pad-btn-dot';
+        dot.title = 'Saved';
+        btn.appendChild(dot);
+      } else if (!has && dot) {
+        dot.remove();
+      }
+    });
+  }
+  function buildPadAxesSvg() {
+    return `<svg class="pad-axes-svg" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <line x1="16" y1="160" x2="620" y2="160" stroke="#64748B" stroke-width="1.4" opacity="0.55"/>
+      <polygon points="624,160 614,155 614,165" fill="#64748B" opacity="0.6"/>
+      <line x1="320" y1="308" x2="320" y2="16" stroke="#64748B" stroke-width="1.4" opacity="0.55"/>
+      <polygon points="320,10 315,20 325,20" fill="#64748B" opacity="0.6"/>
+      <text x="616" y="178" font-size="13" font-style="italic" font-family="serif" fill="#475569" opacity="0.75">x</text>
+      <text x="330" y="22" font-size="13" font-style="italic" font-family="serif" fill="#475569" opacity="0.75">y</text>
+      <text x="307" y="176" font-size="12" font-style="italic" font-family="serif" fill="#475569" opacity="0.75">O</text>
+    </svg>`;
+  }
+  function buildPadInnerHtml(qid, domId, rec, isModal) {
+    const rt = getPadRt(qid);
+    const paperLabels = {
+      blank: LP('Blank', '空白'),
+      grid: LP('Grid', '方格'),
+      ruled: LP('Lines', '横线'),
+      axes: LP('Axes', '坐标')
+    };
+    const nextH = PAD_HEIGHTS[(PAD_HEIGHTS.indexOf(rec.h) + 1) % PAD_HEIGHTS.length];
+    return `
+      <div class="pad-toolbar">
+        <div class="pad-grp">
+          <button type="button" class="pad-tbtn" data-pt="undo" title="${LP('Undo (Ctrl+Z)','撤回 (Ctrl+Z)')}" ${rt.undo.length ? '' : 'disabled'}>↶ ${LP('Undo','撤回')}</button>
+          <button type="button" class="pad-tbtn" data-pt="redo" title="${LP('Redo (Ctrl+Shift+Z)','重做 (Ctrl+Shift+Z)')}" ${rt.redo.length ? '' : 'disabled'}>↷ ${LP('Redo','重做')}</button>
+        </div>
+        <div class="pad-grp">
+          ${PAD_COLORS.map((col, idx) => `<button type="button" class="pad-swatch ${rt.tool==='pen' && padPrefs.c===idx ? 'active' : ''}" data-pcol="${idx}" style="background:${col};" title="${idx===0?LP('Black pen','黑笔（主算式）'):idx===1?LP('Red pen (signs/traps)','红笔（标负号/避坑）'):LP('Blue pen (aux lines)','蓝笔（辅助线）')}"></button>`).join('')}
+          <button type="button" class="pad-tbtn ${rt.tool==='eraser'?'active':''}" data-pt="eraser" title="${LP('Eraser','橡皮擦')}">⌫ ${LP('Erase','橡皮')}</button>
+        </div>
+        <div class="pad-grp">
+          ${[4,7,11].map((px, idx) => `<button type="button" class="pad-tbtn pad-dot-btn ${padPrefs.w===idx?'active':''}" data-psize="${idx}" title="${idx===0?LP('Fine','细'):idx===1?LP('Medium','中'):LP('Thick','粗')}"><span class="pad-dot" style="width:${px}px;height:${px}px;"></span></button>`).join('')}
+        </div>
+        <div class="pad-grp">
+          ${PAD_PAPERS.map(p => `<button type="button" class="pad-tbtn ${rec.bg===p?'active':''}" data-pbg="${p}">${paperLabels[p]}</button>`).join('')}
+        </div>
+        <div class="pad-grp">
+          <button type="button" class="pad-tbtn ${padPrefs.penOnly?'active':''}" data-pt="penonly" title="${LP('Ignore finger/palm touch (for Apple Pencil)','开启后忽略手指/手掌误触（适合 Apple Pencil）')}">✎ ${LP('Stylus','仅笔迹')}</button>
+          ${isModal ? '' : `<button type="button" class="pad-tbtn" data-pt="height" title="${LP('Cycle height','切换高度')}">↕ ${nextH}</button>`}
+          <button type="button" class="pad-tbtn" data-pt="export" title="${LP('Download draft as PNG','导出草稿图片 (PNG)')}">⬇ PNG</button>
+          <button type="button" class="pad-tbtn danger" data-pt="clear" title="${LP('Clear ink (can Undo)','清空笔迹（误删可撤回）')}">${LP('Clear','清空')}</button>
+          ${isModal
+            ? `<button type="button" class="pad-tbtn active" data-pt="close">✓ ${LP('Done','完成')}</button>`
+            : `<button type="button" class="pad-tbtn" data-pt="expand" title="${LP('Fullscreen pad','放大全屏书写')}">⤢ ${LP('Expand','放大')}</button>`}
+        </div>
+      </div>
+      <div class="pad-stage paper-${rec.bg}" data-pad-stage>
+        ${buildPadAxesSvg()}
+        <canvas class="pad-canvas ${rt.tool==='eraser'?'eraser-cur':''}" id="${isModal ? 'cv-modal' : 'cv-'+domId}" style="height:${isModal ? '66vh' : rec.h+'px'};"></canvas>
+      </div>`;
+  }
+  function buildPadMarkup(qid, domId, savedNote, rec) {
+    const cnt = rec.s.length;
+    return `<div class="pad-wrap" id="pad-${domId}" data-pad-qid="${qid}" data-pad-dom="${domId}">
+      <div class="pad-head">
+        <span style="font-size:12px;font-weight:700;color:var(--navy);">✎ ${LP('Scratchpad (Auto-saved Notes + Ink)','草稿板（文字 + 手写均自动保存）')}</span>
+        <span class="pad-status ${cnt ? 'saved' : ''}" data-pad-status>${cnt ? LP(`Saved · ${cnt} strokes`, `已自动保存 · ${cnt} 笔`) : LP('Ready · Ctrl+Z to Undo', '就绪 · 支持撤回与自动保存')}</span>
+      </div>
+      <textarea class="pad-textarea" data-note-qid="${qid}" placeholder="${LP('Jot steps or check values here...','在这里随手写关键步骤或验算值…')}">${savedNote}</textarea>
+      <div data-pad-body>${buildPadInnerHtml(qid, domId, rec, false)}</div>
+    </div>`;
+  }
+  function drawStrokeOnCtx(ctx, st) {
+    const p = st.p;
+    if (!p || p.length < 2) return;
+    const isErase = st.t === 'e';
+    const lw = isErase ? (PAD_ERASE_W[st.w] || 24) : (PAD_PEN_W[st.w] || 3.0);
+    ctx.save();
+    ctx.globalCompositeOperation = isErase ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = isErase ? '#000' : (PAD_COLORS[st.c] || PAD_COLORS[0]);
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (p.length === 2) {
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], lw * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (p.length === 4) {
+      ctx.beginPath();
+      ctx.moveTo(p[0], p[1]);
+      ctx.lineTo(p[2], p[3]);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(p[0], p[1]);
+      for (let i = 2; i < p.length - 2; i += 2) {
+        const mx = (p[i] + p[i + 2]) * 0.5;
+        const my = (p[i + 1] + p[i + 3]) * 0.5;
+        ctx.quadraticCurveTo(p[i], p[i + 1], mx, my);
+      }
+      ctx.lineTo(p[p.length - 2], p[p.length - 1]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function exportPadPng(qid, rec) {
+    const expW = 1280;
+    const scale = expW / PAD_LOG_W;
+    let maxY = Math.max(rec.h, 300);
+    for (const st of rec.s) {
+      for (let i = 1; i < st.p.length; i += 2) {
+        if (st.p[i] + 30 > maxY) maxY = st.p[i] + 30;
+      }
+    }
+    maxY = Math.min(Math.ceil(maxY), 1200);
+    const expH = Math.round(maxY * scale);
+    const out = document.createElement('canvas');
+    out.width = expW; out.height = expH;
+    const ctx = out.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, expW, expH);
+    // Paper lines
+    if (rec.bg === 'grid' || rec.bg === 'axes') {
+      ctx.strokeStyle = rec.bg === 'axes' ? 'rgba(148,163,184,0.22)' : 'rgba(148,163,184,0.32)';
+      ctx.lineWidth = 1;
+      const step = 48;
+      ctx.beginPath();
+      for (let x = step; x < expW; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, expH); }
+      for (let y = step; y < expH; y += step) { ctx.moveTo(0, y); ctx.lineTo(expW, y); }
+      ctx.stroke();
+    } else if (rec.bg === 'ruled') {
+      ctx.strokeStyle = 'rgba(148,163,184,0.42)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let y = 56; y < expH; y += 56) { ctx.moveTo(0, y); ctx.lineTo(expW, y); }
+      ctx.stroke();
+    }
+    if (rec.bg === 'axes') {
+      const cx = expW / 2, cy = expH / 2;
+      ctx.strokeStyle = '#64748B'; ctx.fillStyle = '#64748B'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(28, cy); ctx.lineTo(expW - 28, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, expH - 22); ctx.lineTo(cx, 26); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(expW - 18, cy); ctx.lineTo(expW - 36, cy - 9); ctx.lineTo(expW - 36, cy + 9); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(cx, 16); ctx.lineTo(cx - 9, 34); ctx.lineTo(cx + 9, 34); ctx.closePath(); ctx.fill();
+      ctx.font = 'italic 24px serif'; ctx.fillText('x', expW - 32, cy + 32); ctx.fillText('y', cx + 16, 36); ctx.fillText('O', cx - 24, cy + 28);
+    }
+    // Strokes on transparent layer so eraser doesn't erase paper
+    const ink = document.createElement('canvas');
+    ink.width = expW; ink.height = expH;
+    const ictx = ink.getContext('2d');
+    ictx.scale(scale, scale);
+    for (const st of rec.s) drawStrokeOnCtx(ictx, st);
+    ctx.drawImage(ink, 0, 0);
+    // Subtle corner watermark
+    ctx.fillStyle = 'rgba(15,34,61,0.45)';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(`Cindy · ${qid}`, 22, 32);
+    const a = document.createElement('a');
+    a.download = `cindy-scratch-${qid}.png`;
+    a.href = out.toDataURL('image/png');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast(`⬇ ${LP('Draft PNG downloaded!','已导出高清手写草稿 PNG！')}`);
+  }
+  function attachPadController(container, qid, domId, isModal, onExternalSync) {
+    const rt = getPadRt(qid);
+    const getStatusEl = () => container.querySelector('[data-pad-status]') || (isModal ? document.getElementById('pad-modal-status') : null);
+    let cv = null, ctx = null, scale = 1, drawing = false, curStroke = null, palmWarned = false;
+
+    const updateStatus = (customMsg) => {
+      const rec = getPadRec(qid);
+      const stEl = getStatusEl();
+      if (stEl) {
+        if (customMsg) {
+          stEl.textContent = customMsg;
+          stEl.classList.add('saved');
+        } else if (rec.s.length) {
+          stEl.textContent = LP(`Saved · ${rec.s.length} strokes`, `已自动保存 · ${rec.s.length} 笔`);
+          stEl.classList.add('saved');
+        } else {
+          stEl.textContent = LP('Ready · Ctrl+Z to Undo', '就绪 · 支持撤回与自动保存');
+          stEl.classList.remove('saved');
+        }
+      }
+      const uBtn = container.querySelector('[data-pt="undo"]');
+      const rBtn = container.querySelector('[data-pt="redo"]');
+      if (uBtn) uBtn.disabled = rt.undo.length === 0;
+      if (rBtn) rBtn.disabled = rt.redo.length === 0;
+      syncPadBtnDot(qid);
+    };
+
+    const redraw = () => {
+      cv = container.querySelector('.pad-canvas');
+      if (!cv) return;
+      const r = cv.getBoundingClientRect();
+      if (r.width < 10 || r.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      scale = r.width / PAD_LOG_W;
+      const tw = Math.round(r.width * dpr);
+      const th = Math.round(r.height * dpr);
+      if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+      ctx = cv.getContext('2d');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, tw, th);
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+      const rec = getPadRec(qid);
+      for (const st of rec.s) drawStrokeOnCtx(ctx, st);
+    };
+
+    const syncToolbarVisuals = () => {
+      const rec = getPadRec(qid);
+      container.querySelectorAll('[data-pcol]').forEach(b => b.classList.toggle('active', rt.tool === 'pen' && Number(b.dataset.pcol) === padPrefs.c));
+      const eb = container.querySelector('[data-pt="eraser"]');
+      if (eb) eb.classList.toggle('active', rt.tool === 'eraser');
+      container.querySelectorAll('[data-psize]').forEach(b => b.classList.toggle('active', Number(b.dataset.psize) === padPrefs.w));
+      container.querySelectorAll('[data-pbg]').forEach(b => b.classList.toggle('active', b.dataset.pbg === rec.bg));
+      const po = container.querySelector('[data-pt="penonly"]');
+      if (po) po.classList.toggle('active', !!padPrefs.penOnly);
+      const stage = container.querySelector('[data-pad-stage]');
+      if (stage) stage.className = `pad-stage paper-${rec.bg}`;
+      const canvas = container.querySelector('.pad-canvas');
+      if (canvas) {
+        canvas.classList.toggle('eraser-cur', rt.tool === 'eraser');
+        if (!isModal) canvas.style.height = `${rec.h}px`;
+      }
+      const hb = container.querySelector('[data-pt="height"]');
+      if (hb) {
+        const nextH = PAD_HEIGHTS[(PAD_HEIGHTS.indexOf(rec.h) + 1) % PAD_HEIGHTS.length];
+        hb.textContent = `↕ ${nextH}`;
+      }
+      updateStatus();
+    };
+
+    const pushHistory = (rec) => {
+      rt.undo.push(rec.s.slice());
+      if (rt.undo.length > PAD_MAX_HIST) rt.undo.shift();
+      rt.redo = [];
+    };
+
+    const doUndo = () => {
+      if (!rt.undo.length) return;
+      const rec = ensurePadRec(qid);
+      rt.redo.push(rec.s.slice());
+      rec.s = rt.undo.pop();
+      savePadInk(); redraw(); updateStatus();
+      if (onExternalSync) onExternalSync();
+    };
+    const doRedo = () => {
+      if (!rt.redo.length) return;
+      const rec = ensurePadRec(qid);
+      rt.undo.push(rec.s.slice());
+      rec.s = rt.redo.pop();
+      savePadInk(); redraw(); updateStatus();
+      if (onExternalSync) onExternalSync();
+    };
+    const doClear = () => {
+      const rec = ensurePadRec(qid);
+      if (!rec.s.length) return;
+      pushHistory(rec);
+      rec.s = [];
+      savePadInk(); redraw();
+      updateStatus(LP('Cleared · Click Undo to restore', '已清空 · 点「撤回」可恢复'));
+      if (onExternalSync) onExternalSync();
+    };
+
+    const ctrl = { qid, redraw, syncToolbarVisuals, doUndo, doRedo, updateStatus };
+
+    const bindCanvasEvents = () => {
+      cv = container.querySelector('.pad-canvas');
+      if (!cv) return;
+      const pt = (e) => {
+        const r = cv.getBoundingClientRect();
+        const s = (r.width || 1) / PAD_LOG_W;
+        return [
+          Math.round(((e.clientX - r.left) / s) * 10) / 10,
+          Math.round(((e.clientY - r.top) / s) * 10) / 10
+        ];
+      };
+      cv.addEventListener('pointerdown', (e) => {
+        activePadCtx = ctrl;
+        if (padPrefs.penOnly && e.pointerType === 'touch') {
+          if (!palmWarned) { palmWarned = true; showToast(`✎ ${LP('Stylus-only mode ON (palm ignored)','已开启「仅笔迹」模式，手掌/手指触控已忽略')}`); }
+          return;
+        }
+        e.preventDefault();
+        const rec = ensurePadRec(qid);
+        pushHistory(rec);
+        const [x, y] = pt(e);
+        curStroke = { t: rt.tool === 'eraser' ? 'e' : 'p', c: padPrefs.c, w: padPrefs.w, p: [x, y] };
+        rec.s.push(curStroke);
+        drawing = true;
+        try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+        if (!ctx) redraw();
+        if (ctx) drawStrokeOnCtx(ctx, curStroke);
+        updateStatus();
+      });
+      cv.addEventListener('pointermove', (e) => {
+        if (!drawing || !curStroke) return;
+        const [x, y] = pt(e);
+        const p = curStroke.p;
+        const lx = p[p.length - 2], ly = p[p.length - 1];
+        if ((x - lx) * (x - lx) + (y - ly) * (y - ly) < 1.3) return;
+        p.push(x, y);
+        redraw();
+      });
+      const finish = () => {
+        if (!drawing) return;
+        drawing = false;
+        curStroke = null;
+        savePadInk();
+        updateStatus();
+        if (onExternalSync) onExternalSync();
+      };
+      cv.addEventListener('pointerup', finish);
+      cv.addEventListener('pointercancel', finish);
+      cv.addEventListener('lostpointercapture', finish);
+    };
+
+    const bindToolbar = () => {
+      container.querySelectorAll('[data-pcol]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePadCtx = ctrl;
+          padPrefs.c = Number(btn.dataset.pcol); savePadPrefs();
+          rt.tool = 'pen'; syncToolbarVisuals();
+        });
+      });
+      container.querySelectorAll('[data-psize]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePadCtx = ctrl;
+          padPrefs.w = Number(btn.dataset.psize); savePadPrefs();
+          syncToolbarVisuals();
+        });
+      });
+      container.querySelectorAll('[data-pbg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePadCtx = ctrl;
+          const rec = ensurePadRec(qid);
+          rec.bg = btn.dataset.pbg; savePadInk();
+          syncToolbarVisuals();
+          if (onExternalSync) onExternalSync();
+        });
+      });
+      const bindAct = (name, fn) => {
+        const b = container.querySelector(`[data-pt="${name}"]`);
+        if (b) b.addEventListener('click', () => { activePadCtx = ctrl; fn(); });
+      };
+      bindAct('undo', doUndo);
+      bindAct('redo', doRedo);
+      bindAct('eraser', () => { rt.tool = rt.tool === 'eraser' ? 'pen' : 'eraser'; syncToolbarVisuals(); });
+      bindAct('penonly', () => { padPrefs.penOnly = !padPrefs.penOnly; palmWarned = false; savePadPrefs(); syncToolbarVisuals(); showToast(padPrefs.penOnly ? `✎ ${LP('Stylus-only ON (palm rejection)','已开启仅笔迹模式（防手掌误触）')}` : `✎ ${LP('Touch/mouse drawing ON','已恢复手指/鼠标书写')}`); });
+      bindAct('height', () => {
+        const rec = ensurePadRec(qid);
+        rec.h = PAD_HEIGHTS[(PAD_HEIGHTS.indexOf(rec.h) + 1) % PAD_HEIGHTS.length];
+        savePadInk(); syncToolbarVisuals();
+        requestAnimationFrame(() => redraw());
+      });
+      bindAct('export', () => exportPadPng(qid, getPadRec(qid)));
+      bindAct('clear', doClear);
+      bindAct('expand', () => openPadModal(qid, () => { syncToolbarVisuals(); redraw(); }));
+      bindAct('close', () => closePadModal());
+    };
+
+    bindToolbar();
+    bindCanvasEvents();
+    syncToolbarVisuals();
+    requestAnimationFrame(() => redraw());
+    return ctrl;
+  }
+  function initPadWidget(wrap) {
+    const qid = wrap.dataset.padQid;
+    const domId = wrap.dataset.padDom;
+    const body = wrap.querySelector('[data-pad-body]');
+    if (!qid || !body) return;
+    const ctrl = attachPadController(wrap, qid, domId, false, null);
+    wrap.__padRefresh = () => { activePadCtx = ctrl; ctrl.syncToolbarVisuals(); ctrl.redraw(); };
+  }
+  function ensurePadModal() {
+    let m = document.getElementById('pad-modal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'pad-modal';
+    m.className = 'pad-modal';
+    m.innerHTML = `<div class="pad-modal-card">
+      <div class="pad-head" style="margin-bottom:4px;">
+        <span style="font-size:13.5px;font-weight:800;color:var(--navy);" id="pad-modal-title"></span>
+        <span class="pad-status" id="pad-modal-status"></span>
+      </div>
+      <div id="pad-modal-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;"></div>
+    </div>`;
+    m.addEventListener('click', (e) => { if (e.target === m) closePadModal(); });
+    document.body.appendChild(m);
+    return m;
+  }
+  function openPadModal(qid, onSync) {
+    const m = ensurePadModal();
+    const rec = ensurePadRec(qid);
+    m.querySelector('#pad-modal-title').textContent = `✎ ${LP('Fullscreen Scratchpad','全屏草稿板')} · ${qid}`;
+    const body = m.querySelector('#pad-modal-body');
+    body.innerHTML = buildPadInnerHtml(qid, 'modal', rec, true);
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    const ctrl = attachPadController(body, qid, 'modal', true, onSync);
+    activePadCtx = ctrl;
+    padModalState = { qid, onSync, ctrl };
+    requestAnimationFrame(() => ctrl.redraw());
+  }
+  function closePadModal() {
+    const m = document.getElementById('pad-modal');
+    if (!m || !m.classList.contains('open')) return;
+    m.classList.remove('open');
+    document.body.style.overflow = '';
+    if (padModalState && padModalState.onSync) padModalState.onSync();
+    padModalState = null;
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && padModalState) { closePadModal(); return; }
+    if (!activePadCtx) return;
+    const isMod = e.ctrlKey || e.metaKey;
+    if (!isMod) return;
+    const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
+    if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+    if (e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); activePadCtx.doUndo(); }
+    else if ((e.key.toLowerCase() === 'z' && e.shiftKey) || e.key.toLowerCase() === 'y') { e.preventDefault(); activePadCtx.doRedo(); }
+  });
+  let padResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(padResizeTimer);
+    padResizeTimer = setTimeout(() => {
+      document.querySelectorAll('.pad-wrap.open').forEach(w => { if (w.__padRefresh) w.__padRefresh(); });
+      if (padModalState && padModalState.ctrl) padModalState.ctrl.redraw();
+    }, 120);
+  });
+
   // ===== PROBLEM CARD (SVG + VOCAB + NON-SPOIL MC + CHECKPOINTS + ERROR TAGS) =====
   function renderProblemCard(q, prefix = '') {
     const qz = q.stemZh ? { stem: q.stemZh, hint: q.hintZh, note: q.noteZh } : (Q_ZH[q.id] || {});
@@ -5300,14 +5865,9 @@ window.MICRO_TIPS = {
       </div>
     </div>` : '';
     const savedNote = String(state.notes[q.id] || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    const padHtml = `<div class="pad-wrap" id="pad-${domId}">
-      <div class="pad-head">
-        <span style="font-size:12px;font-weight:700;color:var(--navy);">✎ ${LP('Mini Scratchpad (Auto-saved Notes + Pen Canvas)','迷你草稿板（打字自动保存 + 手写画布）')}</span>
-        <button class="btn" style="padding:3px 9px;font-size:11px;" data-pad-clear="cv-${domId}">${LP('Clear Ink','清空笔迹')}</button>
-      </div>
-      <textarea class="pad-textarea" data-note-qid="${q.id}" placeholder="${LP('Jot steps or check values here...','在这里随手写关键步骤或验算值…')}">${savedNote}</textarea>
-      <canvas class="pad-canvas" id="cv-${domId}" width="640" height="160" style="margin-top:7px;"></canvas>
-    </div>`;
+    const padRec = getPadRec(q.id);
+    const padHasData = (padRec.s.length > 0) || !!savedNote.trim();
+    const padHtml = buildPadMarkup(q.id, domId, savedNote, padRec);
 
     return `
       <article class="qcard tier-${q.tier}" id="card-${domId}">
@@ -5335,7 +5895,7 @@ window.MICRO_TIPS = {
             <button class="btn" data-toggle="hint-${domId}" data-aux-auto="${hasAux ? `fig-${domId}` : ''}">${LP('① Strategy Hint', UI_ZH.hintBtn)}</button>
             ${wt ? `<button class="btn btn-gold" data-toggle="wt-${domId}">🎬 ${LP('Step-by-Step Coach', '手把手拆解')}</button>` : ''}
             <button class="btn btn-primary" data-toggle="ms-${domId}" data-reveal-mc="${q.type === 'MC' && !isMock ? q.id : ''}">${LP('② HKDSE M/A Scheme', UI_ZH.msBtn)}</button>
-            <button class="btn" data-toggle="pad-${domId}">✎ ${LP('Scratchpad','草稿板')}</button>
+            <button class="btn" data-toggle="pad-${domId}" data-pad-btn="${q.id}">✎ ${LP('Scratchpad','草稿板')}${padHasData ? '<span class="pad-btn-dot" title="Saved"></span>' : ''}</button>
             ${isMock ? '' : `<button class="btn btn-mistake ${isMistake ? 'active' : ''}" data-mistake="${q.id}">${isMistake ? LP('★ In Mistake Log', UI_ZH.mistakeIn) : LP('+ Mistake Log', UI_ZH.mistakeAdd)}</button>`}
           </div>
           ${selfScoreHtml}
@@ -5368,28 +5928,10 @@ window.MICRO_TIPS = {
     });
     // Scratchpad notes auto-save
     root.querySelectorAll('[data-note-qid]').forEach(ta => {
-      ta.addEventListener('input', () => { state.notes[ta.dataset.noteQid] = ta.value; save(); });
+      ta.addEventListener('input', () => { state.notes[ta.dataset.noteQid] = ta.value; save(); syncPadBtnDot(ta.dataset.noteQid); });
     });
-    // Scratchpad drawing canvas (pointer events for Apple Pencil / touch / mouse)
-    root.querySelectorAll('.pad-canvas').forEach(cv => {
-      const ctx = cv.getContext('2d');
-      ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.strokeStyle = '#0F223D';
-      let drawing = false;
-      const pt = (e) => {
-        const r = cv.getBoundingClientRect();
-        return [(e.clientX - r.left) * (cv.width / r.width), (e.clientY - r.top) * (cv.height / r.height)];
-      };
-      cv.addEventListener('pointerdown', (e) => { drawing = true; const [x,y]=pt(e); ctx.beginPath(); ctx.moveTo(x,y); cv.setPointerCapture(e.pointerId); });
-      cv.addEventListener('pointermove', (e) => { if (!drawing) return; const [x,y]=pt(e); ctx.lineTo(x,y); ctx.stroke(); });
-      cv.addEventListener('pointerup', () => { drawing = false; });
-      cv.addEventListener('pointercancel', () => { drawing = false; });
-    });
-    root.querySelectorAll('[data-pad-clear]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cv = document.getElementById(btn.dataset.padClear);
-        if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
-      });
-    });
+    // Scratchpad v2 (Vector strokes + HiDPI + Undo/Redo + Colors + Eraser + Papers + Height + Fullscreen + Palm Reject + Auto-save + PNG Export)
+    root.querySelectorAll('.pad-wrap[data-pad-qid]').forEach(wrap => initPadWidget(wrap));
     // Step-by-Step Coach Walkthrough controls (Topic 10 Q19 Boss questions)
     const renderWtStep = (domId, count) => {
       const panel = root.querySelector(`#wt-${domId}`); if (!panel) return;
@@ -5442,7 +5984,14 @@ window.MICRO_TIPS = {
     root.querySelectorAll('[data-toggle]').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = document.getElementById(btn.dataset.toggle);
-        if (target) { target.classList.toggle('open'); renderMath(target); }
+        if (target) {
+          const wasOpen = target.classList.contains('open');
+          target.classList.toggle('open');
+          renderMath(target);
+          if (!wasOpen && target.classList.contains('pad-wrap') && target.__padRefresh) {
+            requestAnimationFrame(() => target.__padRefresh());
+          }
+        }
         if (btn.dataset.auxAuto) {
           const fig = document.getElementById(btn.dataset.auxAuto);
           if (fig) {
@@ -5967,6 +6516,7 @@ window.MICRO_TIPS = {
   window.addEventListener('pageshow', refreshMoonPill);
   window.addEventListener('storage', refreshMoonPill);
 })();
+
 </script>
 </body>
 </html>

@@ -11171,6 +11171,7 @@ let r=s.r;sky.innerHTML=`<header><b>✦ 月冠战棋 8.2</b><span>◆ ${s.cash}�
 ${poets8()}
 累计 ${s.n} 抽 · 最多再抽 <b>${80-s.pity}</b> 次必得五星<progress value="${s.pity}" max="80"></progress>
 <button id="single" ${s.cash<160?'disabled':''}>单抽 · 160</button> <button class="gold" id="multi" ${s.cash<1600?'disabled':''}>十连 · 1600</button>
+${(() => { let used = diary().entries.some(x => x.key === 'code-10pull-bug') || !!localStorage.getItem('cindy.code.bug10.v1'); return `<form id="redeemForm91" autocomplete="off" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 6px;padding:8px 10px;border-radius:12px;background:#1c2947;border:1px dashed ${used?'#52b78866':'#f2ca8066'}"><span style="font-size:13px;color:#ffe1a0;font-weight:700">🎁 兑换码</span>${used?'<small style="color:#9ef0c2;font-size:12px">✓ Bug 排查谢礼（+1600 积分 / 十连）已领取</small>':'<input id="redeemIn91" type="text" placeholder="输入老师给的兑换码" maxlength="40" style="width:170px;padding:5px 9px;border-radius:8px;border:1px solid #f2ca8055;background:#0e172c;color:#fff;font-size:13px"><button type="submit" style="padding:5px 12px;font-size:13px">兑换</button>'}<span id="redeemMsg91" role="status" style="font-size:12px;color:#ffe1a0"></span></form>`; })()}
 ${result.length?'<div class="deck">'+result.map(a=>card(...a)).join('')+'</div>':''}
 <details><summary>召唤试映 · 免费，不计保底</summary>${[9,11,18,21,20,19,0,1,2].map(i=>`<button data-film="${i}" style="color:${five8(i)?'#ffda81':four8(i)?'#ce96ff':'#72cbff'}">${five8(i)?'金':four8(i)?'紫':'蓝'} · ${names[i]}</button>`).join('')}<small>五星默认仅显示中文字幕。演出右上角可开启设备日语合成旁白，需安装日语语音。</small></details>${report61()}<div class="banner"><div><small>CINDY　 /　 01　 月冠骑士团</small><strong>${l?names[p]+' · Lv.'+l:'银月骑士 · 艾莉西亚'}</strong><small>${l?roles[p]+"　「"+lines[p]+"」":"五星伙伴预览"}</small>${l?['初识','相伴','默契','挚友','永恒'][Math.min(4,Math.floor(l/2))]+'　<button id="up" '+(l>=60||s.dust<cost?'disabled':'')+'>'+(l>=60?'已满级':'升级 · '+cost+' 星尘')+'</button>':'首次掌握一题，即可召唤一次'}<small>${msg||'点击已招募的卡片，选择同行伙伴'}</small></div><div style="width:38%;max-width:280px;filter:drop-shadow(0 0 ${(l||1)*2}px #ffdf99)">${art(p)}</div></div>
 <small>需巩固先得 40，掌握补至 160。首次掌握、+2 星尘。每组全部领过奖励后再送 960 积分，重置打卡不重复发放。</small>
@@ -11178,11 +11179,37 @@ ${Object.keys(groups).map(g=>{let a=ids.filter(x=>x.startsWith(g+'-'));return gr
 <details><summary>召唤概率与养成规则</summary>基础概率为五星 2%、四星 13%、三星 85%，常驻同星级等概率。限定池五星有 50% 为当期 UP，另 50% 均分给常驻五星，未中后下个限定五星必为当期 UP。限定池四星中济慈、布莱克各占 25%，余下 50% 均分给常驻四星。三星与常驻相同。连续 9 抽未得四星或以上，第 10 抽五星 2%、四星 98%。连续 79 抽未出五星，第 80 抽必出五星。获得对应星级或以上即重置该计数，单抽十连共用。重复卡转为 5 星尘及 1 突破石，升级增强光晕并解锁称号，最高 60 级。仅保存在当前浏览器。</details>
 <b>骑士团图鉴　${Object.keys(s.cards).length} / 24</b><div class="deck">${names.map((_,i)=>card(i)).join('')}</div>`}</article>`;if(tab===6)preview63();if(f&&tab===2||tab===5)paint();if(sky.querySelector(".win71"))sky.scrollTop=0}
 gate.onclick=()=>{result=[];msg='';render();sky.showModal();sky.scrollTop=0}
-sky.onclick=e=>{let b=e.target.closest('button');if(!b||b.disabled||b.closest("#form62"))return
+sky.onclick=e=>{let b=e.target.closest('button');if(!b||b.disabled||b.closest("#form62")||b.closest("#redeemForm91"))return
 if(b.dataset.film)return cinema81([[+b.dataset.film,'']],true);if(['limited8','normal8'].includes(b.id)){limited8=b.id==='limited8';result=[];render();return}
 if(b.dataset.act)return action(b.dataset.act);if(b.id==='leave'){stop();sky.close()}
 else if(b.id==='single'||b.id==='multi')draw(b.id==='single'?1:10)
 else{if(b.id==='up'){let l=s.cards[s.pet];if(l>=60||s.dust<5*l)return;s.dust-=5*l;s.cards[s.pet]++;msg='✦ 升级成功'}else{s.pet=+b.dataset.i;talk="";if(tab!==4)tab=1;msg='已切换同行伙伴'}result=[];save();render();sky.scrollTop=0}}
+sky.addEventListener('submit', e => {
+  if (e.target.id !== 'redeemForm91') return;
+  e.preventDefault();
+  const inp = sky.querySelector('#redeemIn91');
+  const out = sky.querySelector('#redeemMsg91');
+  const code = (inp ? inp.value : '').trim().toLowerCase();
+  if (!code) { if (out) out.textContent = '请输入兑换码'; return; }
+  const ck1 = str => { let h = 0x811c9dc5; const x = 'mc82::' + str; for (let i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };
+  const ck2 = str => { let h = 0x9e3779b9; const x = str + '::cindy1218'; for (let i = 0; i < x.length; i++) { h = Math.imul(h ^ x.charCodeAt(i), 0x85ebca6b); h = (h << 13) | (h >>> 19); } return (h >>> 0).toString(16).padStart(8, '0'); };
+  if (ck1(code) !== 'f364c563' || ck2(code) !== '02fcf4f5') { if (out) out.textContent = '兑换码无效，请核对拼写。'; return; }
+  if (diary().entries.some(x => x.key === 'code-10pull-bug') || localStorage.getItem('cindy.code.bug10.v1')) {
+    if (out) out.textContent = '该兑换码已经领取过啦（仅限一次）。';
+    return;
+  }
+  const gained = add62('code-10pull-bug', 1600, '🎁 兑换码 · 感谢排查 Bug 十连奖励');
+  try { localStorage.setItem('cindy.code.bug10.v1', '1'); } catch (_) {}
+  if (gained > 0) {
+    save();
+    try { bell([523, 659, 784, 1047]); } catch (_) {}
+    flash('🎉 兑换成功！+1600 积分（足够一次十连抽！）感谢 Cindy 帮忙抓 Bug！');
+    msg = '🎉 感谢排查 Bug！已领取十连奖励 +1600 积分';
+    render();
+  } else if (out) {
+    out.textContent = '该兑换码已经领取过啦（仅限一次）。';
+  }
+});
 })()
 </script>
 </body>

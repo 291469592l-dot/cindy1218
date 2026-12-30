@@ -808,17 +808,54 @@ body.zen-mode .sidebar { display: none; }
   background: #2563EB; margin-left: 3px; vertical-align: middle;
 }
 .pad-modal {
-  position: fixed; inset: 0; z-index: 10050; background: rgba(15,23,42,.62);
-  backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px;
+  position: fixed; inset: 0; z-index: 10050; background: rgba(15,23,42,.66);
+  backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 10px;
 }
 .pad-modal.open { display: flex; }
 .pad-modal-card {
-  width: min(1140px, 100%); max-height: 94vh; display: flex; flex-direction: column;
-  background: #F8FAFC; border-radius: 14px; padding: 12px 14px;
-  box-shadow: 0 24px 64px rgba(15,23,42,.38); border: 1px solid #CBD5E1;
+  width: min(1380px, 98vw); height: 93vh; max-height: 93vh; display: flex; flex-direction: column;
+  background: #F8FAFC; border-radius: 14px; padding: 10px 12px;
+  box-shadow: 0 24px 64px rgba(15,23,42,.4); border: 1px solid #CBD5E1;
 }
-.pad-modal-card .pad-stage { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 60vh; }
-.pad-modal-card .pad-canvas { flex: 1 1 auto; height: 66vh !important; }
+.pad-split {
+  display: grid; grid-template-columns: minmax(290px, 37%) minmax(0, 1fr);
+  gap: 12px; flex: 1 1 auto; min-height: 0; margin-top: 6px;
+}
+.pad-split.hide-q { grid-template-columns: minmax(0, 1fr); }
+.pad-split.hide-q .pad-qref { display: none; }
+.pad-qref {
+  overflow-y: auto; background: #fff; border: 1px solid #CBD5E1; border-radius: 11px;
+  padding: 12px 14px; font-size: 13.8px; line-height: 1.62; color: var(--ink);
+  -webkit-overflow-scrolling: touch;
+}
+.pad-qref .qcard-meta { margin-bottom: 8px; }
+.pad-qref .qstem { margin: 6px 0 10px; font-size: 14px; }
+.pad-qref .prob-fig { margin: 8px 0; padding: 8px; background: #F8FAFC; border-radius: 9px; border: 1px solid #E2E8F0; }
+.pad-qref .prob-fig svg { max-width: 100%; height: auto; max-height: 240px; }
+.pad-qref .mc-opts { grid-template-columns: 1fr; gap: 6px; margin-top: 8px; }
+.pad-qref .mc-opt-wrap { pointer-events: none; }
+.pad-qref .mc-opt { padding: 7px 10px; font-size: 13px; cursor: default; }
+.pad-qref .mc-strike-btn { display: none; }
+.pad-qref-fold {
+  margin-top: 10px; border: 1px dashed #CBD5E1; border-radius: 8px;
+  padding: 6px 10px; background: #F8FAFC; font-size: 12.8px;
+}
+.pad-qref-fold summary { cursor: pointer; font-weight: 700; color: var(--cobalt); user-select: none; }
+.pad-qref-fold[open] summary { margin-bottom: 6px; }
+.pad-canvas-col { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.pad-canvas-col .pad-toolbar { margin-top: 0; flex: 0 0 auto; }
+.pad-canvas-col .pad-stage { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: 7px; }
+.pad-canvas-col .pad-canvas { flex: 1 1 auto; width: 100%; height: 100% !important; min-height: 240px; }
+@media (max-width: 860px) {
+  .pad-modal { padding: 6px; }
+  .pad-modal-card { width: 100vw; height: 96vh; max-height: 96vh; padding: 8px 10px; }
+  .pad-split { display: flex; flex-direction: column; gap: 8px; }
+  .pad-qref { max-height: 32vh; flex: 0 0 auto; padding: 9px 11px; font-size: 13px; }
+  .pad-qref .prob-fig svg { max-height: 150px; }
+  .pad-qref .mc-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pad-canvas-col { flex: 1 1 auto; min-height: 0; }
+  .pad-canvas-col .pad-canvas { min-height: 180px; }
+}
 @media (max-width: 640px) {
   .pad-grp { padding-right: 4px; border-right: 0; }
   .pad-grp:last-child { margin-left: 0; }
@@ -5706,7 +5743,7 @@ window.MICRO_TIPS = {
       });
       bindAct('export', () => exportPadPng(qid, getPadRec(qid)));
       bindAct('clear', doClear);
-      bindAct('expand', () => openPadModal(qid, () => { syncToolbarVisuals(); redraw(); }));
+      bindAct('expand', () => openPadModal(qid, domId, () => { syncToolbarVisuals(); redraw(); }));
       bindAct('close', () => closePadModal());
     };
 
@@ -5731,20 +5768,91 @@ window.MICRO_TIPS = {
     m.id = 'pad-modal';
     m.className = 'pad-modal';
     m.innerHTML = `<div class="pad-modal-card">
-      <div class="pad-head" style="margin-bottom:4px;">
+      <div class="pad-head" style="margin-bottom:2px;flex:0 0 auto;">
         <span style="font-size:13.5px;font-weight:800;color:var(--navy);" id="pad-modal-title"></span>
-        <span class="pad-status" id="pad-modal-status"></span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="pad-status" id="pad-modal-status"></span>
+          <button type="button" class="pad-tbtn active" id="pad-modal-toggleq">◫ ${LP('Hide Question','收起题目')}</button>
+        </div>
       </div>
-      <div id="pad-modal-body" style="display:flex;flex-direction:column;flex:1 1 auto;min-height:0;"></div>
+      <div class="pad-split" id="pad-modal-split">
+        <aside class="pad-qref" id="pad-modal-qref"></aside>
+        <div class="pad-canvas-col" id="pad-modal-body"></div>
+      </div>
     </div>`;
     m.addEventListener('click', (e) => { if (e.target === m) closePadModal(); });
+    m.querySelector('#pad-modal-toggleq').addEventListener('click', () => {
+      const split = m.querySelector('#pad-modal-split');
+      const btn = m.querySelector('#pad-modal-toggleq');
+      const hide = split.classList.toggle('hide-q');
+      btn.classList.toggle('active', !hide);
+      btn.textContent = hide ? `◫ ${LP('Show Question','显示题目')}` : `◫ ${LP('Hide Question','收起题目')}`;
+      if (padModalState && padModalState.ctrl) requestAnimationFrame(() => padModalState.ctrl.redraw());
+    });
     document.body.appendChild(m);
     return m;
   }
-  function openPadModal(qid, onSync) {
+  function populatePadQuestionRef(qref, domId) {
+    qref.innerHTML = '';
+    const card = document.getElementById('card-' + domId);
+    if (!card) { qref.textContent = domId; return; }
+    const meta = card.querySelector('.qcard-meta');
+    if (meta) qref.appendChild(meta.cloneNode(true));
+    const stem = card.querySelector('.qstem');
+    if (stem) qref.appendChild(stem.cloneNode(true));
+    const fig = card.querySelector('.prob-fig');
+    if (fig) {
+      const figClone = fig.cloneNode(true);
+      figClone.removeAttribute('id');
+      const auxBtn = figClone.querySelector('.aux-btn');
+      if (auxBtn) {
+        auxBtn.removeAttribute('data-aux');
+        auxBtn.addEventListener('click', () => {
+          const on = figClone.classList.toggle('show-aux');
+          auxBtn.classList.toggle('active', on);
+          auxBtn.textContent = on ? `✦ ${LP('Hide Aux Line', '隐藏辅助线')}` : `✦ ${LP('Show Aux Line', '显示辅助线')}`;
+        });
+      }
+      qref.appendChild(figClone);
+    }
+    const opts = card.querySelector('.mc-opts');
+    if (opts) {
+      const oc = opts.cloneNode(true);
+      oc.removeAttribute('data-q');
+      qref.appendChild(oc);
+    }
+    const clue = card.querySelector('.clue-strip');
+    if (clue) {
+      const d = document.createElement('details');
+      d.className = 'pad-qref-fold';
+      d.innerHTML = `<summary>🔑 ${LP('Spot Key Clues','抓本题题眼')}</summary>`;
+      const cc = clue.cloneNode(true);
+      cc.style.display = 'flex';
+      cc.removeAttribute('id');
+      d.appendChild(cc);
+      qref.appendChild(d);
+    }
+    const hint = card.querySelector('.q-hint');
+    if (hint) {
+      const d = document.createElement('details');
+      d.className = 'pad-qref-fold';
+      d.innerHTML = `<summary>💡 ${LP('Strategy Hint','查看思路提示')}</summary>`;
+      const hc = document.createElement('div');
+      hc.innerHTML = hint.innerHTML;
+      d.appendChild(hc);
+      qref.appendChild(d);
+    }
+  }
+  function openPadModal(qid, domId, onSync) {
     const m = ensurePadModal();
     const rec = ensurePadRec(qid);
-    m.querySelector('#pad-modal-title').textContent = `✎ ${LP('Fullscreen Scratchpad','全屏草稿板')} · ${qid}`;
+    const split = m.querySelector('#pad-modal-split');
+    const tq = m.querySelector('#pad-modal-toggleq');
+    split.classList.remove('hide-q');
+    tq.classList.add('active');
+    tq.textContent = `◫ ${LP('Hide Question','收起题目')}`;
+    m.querySelector('#pad-modal-title').textContent = `✎ ${LP('Split-Screen Scratchpad','分屏做题草稿板')} · ${qid}`;
+    populatePadQuestionRef(m.querySelector('#pad-modal-qref'), domId);
     const body = m.querySelector('#pad-modal-body');
     body.innerHTML = buildPadInnerHtml(qid, 'modal', rec, true);
     m.classList.add('open');

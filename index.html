@@ -10055,6 +10055,57 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 @keyframes pulse90{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 #sky .land90{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#1e3a5f;color:#bae6fd;border:1px solid #38bdf866;margin-left:4px}
 #sky .tip90{margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(255,235,170,.09);border:1px solid #ffdb8344;color:#fde68a;font-size:12.5px}
+#sky button.unit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:24px 6px 9px;overflow:hidden}
+#sky button.unit b{font-size:14px;color:#f8fafc;line-height:1.25}
+#sky button.unit small{line-height:1.3;font-size:11.5px;max-width:100%;word-break:break-word}
+#sky button.unit .unit-stars{font-size:12px;letter-spacing:1px;line-height:1;margin-bottom:2px}
+#sky .unit-badges{position:absolute;top:5px;left:5px;right:5px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2;gap:3px}
+#sky .con-badge,#sky .rk-badge{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;letter-spacing:.3px;white-space:nowrap;border:1px solid transparent}
+#sky .con-badge.c0{background:#1e293b;color:#94a3b8;border-color:#47556988}
+#sky .con-badge.c1{background:linear-gradient(135deg,#0c4a6e,#1d4ed8);color:#e0f2fe;border-color:#38bdf8}
+#sky .con-badge.c2{background:linear-gradient(135deg,#064e3b,#059669);color:#d1fae5;border-color:#34d399}
+#sky .con-badge.c3{background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#f3e8ff;border-color:#c084fc}
+#sky .con-badge.c4{background:linear-gradient(135deg,#831843,#db2777);color:#fce7f3;border-color:#f472b6}
+#sky .con-badge.c5{background:linear-gradient(135deg,#78350f,#d97706);color:#fef3c7;border-color:#fbbf24;box-shadow:0 0 8px #fbbf2466}
+#sky .con-badge.c6{background:linear-gradient(90deg,#f59e0b,#fef08a,#f472b6,#a78bfa,#38bdf8,#f59e0b);background-size:260% 100%;color:#1e1b4b;border-color:#fff8dc;box-shadow:0 0 12px #fde047aa;animation:c6Flow 4s linear infinite}
+@keyframes c6Flow{0%{background-position:0% 50%}100%{background-position:260% 50%}}
+#sky .rk-badge{background:#0f172acc;color:#e2e8f0;border-color:#94a3b866}
+#sky .rk-badge.r1,#sky .rk-badge.r2{background:#0f2942;color:#7dd3fc;border-color:#38bdf888}
+#sky .rk-badge.r3,#sky .rk-badge.r4{background:#2e1065;color:#e9d5ff;border-color:#c084fc99}
+#sky .rk-badge.r5{background:#451a03;color:#fde68a;border-color:#fbbf24bb}
+#sky .rk-badge.r6{background:linear-gradient(135deg,#b45309,#f59e0b);color:#fffbeb;border-color:#fef08a;box-shadow:0 0 8px #fbbf2488}
+#sky .con-dots{font-size:10px;letter-spacing:1.5px;line-height:1.1;margin:2px 0 1px}
+#sky .con-dots.c0{color:#64748b}
+#sky .con-dots.c1{color:#7dd3fc}
+#sky .con-dots.c2{color:#6ee7b7}
+#sky .con-dots.c3{color:#d8b4fe}
+#sky .con-dots.c4{color:#f9a8d4}
+#sky .con-dots.c5{color:#fcd34d;text-shadow:0 0 6px #f59e0b99}
+#sky .con-dots.c6{color:#fef08a;text-shadow:0 0 8px #fde047cc,0 0 14px #f472b688}
+#sky button.unit.con-1{box-shadow:inset 0 0 0 1px #38bdf855}
+#sky button.unit.con-2{box-shadow:inset 0 0 0 1px #34d39977,0 0 10px #10b98126}
+#sky button.unit.con-3{box-shadow:inset 0 0 0 1.5px #c084fc88,0 0 12px #a855f738}
+#sky button.unit.con-4{box-shadow:inset 0 0 0 1.5px #f472b699,0 0 14px #ec489944}
+#sky button.unit.con-5{box-shadow:inset 0 0 0 2px #fbbf24bb,0 0 16px #f59e0b55}
+#sky button.unit.con-6{border-color:#fef08a!important;box-shadow:inset 0 0 0 2px #fef08acc,0 0 20px #fde04766,0 0 32px #c084fc44;animation:c6Pulse 2.6s ease-in-out infinite}
+@keyframes c6Pulse{0%,100%{box-shadow:inset 0 0 0 2px #fef08acc,0 0 16px #fde04755,0 0 24px #c084fc38}50%{box-shadow:inset 0 0 0 2px #fff8dcff,0 0 24px #fde04799,0 0 36px #f472b666}}
+#sky .con-panel{margin:10px 0;padding:11px 13px;border-radius:13px;background:rgba(15,23,42,.58);border:1px solid #ffdb8344}
+#sky .con-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:8px}
+#sky .con-head b{color:#ffdf97;font-size:13px}
+#sky .con-head small{display:inline!important;color:#cbd5e1;font-size:12px}
+#sky .con-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,46%),1fr));gap:6px}
+#sky .con-node{padding:7px 9px;border-radius:10px;border:1px dashed #64748b66;background:rgba(255,255,255,.03);color:#94a3b8;font-size:11.5px;line-height:1.35}
+#sky .con-node strong{display:block;font-size:12px!important;color:#cbd5e1!important;margin-bottom:2px}
+#sky .con-node.on{border-style:solid;color:#f8fafc}
+#sky .con-node.on.n1{border-color:#38bdf8;background:linear-gradient(135deg,#0c4a6e88,#1e293b88)}
+#sky .con-node.on.n2{border-color:#34d399;background:linear-gradient(135deg,#064e3b88,#1e293b88)}
+#sky .con-node.on.n3{border-color:#c084fc;background:linear-gradient(135deg,#4c1d9588,#1e293b88)}
+#sky .con-node.on.n4{border-color:#f472b6;background:linear-gradient(135deg,#83184388,#1e293b88)}
+#sky .con-node.on.n5{border-color:#fbbf24;background:linear-gradient(135deg,#78350f88,#1e293b88)}
+#sky .con-node.on.n6{border-color:#fef08a;background:linear-gradient(135deg,#78350fcc,#581c87aa,#0c4a6eaa);box-shadow:0 0 12px #fde04744}
+#sky .con-node.on strong{color:#ffefb3!important}
+#sky .hero-tier-row{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;vertical-align:middle;margin-left:6px}
+@media(prefers-reduced-motion:reduce){#sky .con-badge.c6,#sky button.unit.con-6{animation:none!important}}
 #sky .sweep90{margin-top:4px;font-size:11px!important;padding:4px 8px!important;background:#78350f!important;color:#fde68a!important;border:1px solid #f59e0b!important;border-radius:8px!important}
 @keyframes shake90{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 #grid4.shake90{animation:shake90 .26s ease}
@@ -10376,7 +10427,7 @@ ${r.log71.map(x=>'<small>第 '+(x.n+1)+' 关 '+(x.first?'首通':'重温')+'　'
 function init(){
 s.r??={gold:0,books:0,stones:0,clear:0,team:own().slice(0,3),bag:[0,0,0,0,0,0],eq:{},rank:{},bond:{},reviews:[],count:0,flags:[]}
 let r=s.r
-init71(r);r.jobs??={};if(!s.cards[9])s.cards[9]=1;if(!s.cards[s.pet])s.pet=9
+init71(r);r.jobs??={};r.con??={};if(!s.cards[9])s.cards[9]=1;if(!s.cards[s.pet])s.pet=9
 if(!r.team.length)r.team=[s.pet]
 region=Math.min(5,Math.floor(done()/10),Math.floor(r.clear/5))
 }
@@ -10386,25 +10437,41 @@ if(d>0){r.books+=2*d;r.bond[s.pet]=(r.bond[s.pet]||0)+d;r.stones+=Math.floor(don
 for(let x of s.paid)if((x.startsWith('drill-')||groups[x])&&!r.flags.includes(x)){r.flags.push(x);if(groups[x])r.stones+=2;else r.gold+=500}
 }
 window.moonAward=k=>{let r=s.r;if(r.flags.includes(k))return;r.flags.push(k);if(k==='mock')r.bag[5]++;else r.stones+=3;save();flash(k==='mock'?'获得五星圣冠':'获得突破石 ×3')}
+const conNames92=['初星觉醒','星辉共鸣','星轨涌动','月冠护佑','天穹谐律','煌星降临'];
+function conOf(i){return Math.min(6,(s.r&&s.r.con&&s.r.con[i])||0)}
+function conStep92(i){return five8(i)?6:four8(i)?5:4}
+function conCrit92(i){let c=conOf(i),f5=five8(i),f4=four8(i);return (c>=2?(f5?10:f4?7:5):0)+(c>=6?(f5?10:6):0)}
+function conBadge92(i,long=false){let c=conOf(i);return '<span class="con-badge c'+c+'">'+(c===6?'✦ '+(long?'C6 满命':'满命'):long?'C'+c+' · '+c+'命':c+'命')+'</span>'}
+function rkBadge92(a,long=false){return '<span class="rk-badge r'+a+'">'+(long?a+'/6 阶':a+'阶')+'</span>'}
+function conPanel92(i){
+  let c=conOf(i),step=conStep92(i),f5=five8(i),f4=four8(i);
+  let eff=['基础属性 +'+step+'%','基础再 +'+step+'% · 暴击 +'+(f5?10:f4?7:5)+'%','基础再 +'+step+'% · 战技/治疗 +20%','基础再 +'+step+'% · 防御 +15% · 开局能量 1','基础再 +'+step+'% · 终结技 +25%','满命 +'+step+'% · 暴击再 +'+(f5?10:6)+'% · 终结技再 +20%'];
+  let sum=['基础 +'+c*step+'%'];
+  if(conCrit92(i))sum.push('暴击 +'+conCrit92(i)+'%');
+  if(c>=3)sum.push('战技 +20%');
+  if(c>=4)sum.push('防御 +15% / 开局+1能量');
+  if(c>=5)sum.push('终结技 +'+(c>=6?'45%':'25%'));
+  return '<div class="con-panel"><div class="con-head"><b>✦ 命座星轨</b>'+conBadge92(i,true)+'<small>'+(c?'已激活：'+sum.join(' · '):'重复抽到该角色自动升阶（最高 C6 满命），并按星级赠送星尘与突破石')+'</small></div><div class="con-grid">'+conNames92.map((nm,k)=>{let lv=k+1,on=c>=lv;return '<div class="con-node '+(on?'on n'+lv:'')+'"><strong>'+(on?'✦ ':'◇ ')+'C'+lv+' · '+nm+'</strong>'+eff[k]+'</div>'}).join('')+'</div></div>';
+}
 function stats(i){
-let r=s.r,l=s.cards[i]||1,a=r.rank[i]||0,w=r.eq[i]||0,v=1+.065*(l-1)+.15*a+.12*w+(five8(i)?.18:four8(i)?.09:0)
+let r=s.r,l=s.cards[i]||1,a=r.rank[i]||0,w=r.eq[i]||0,c=conOf(i),v=1+.065*(l-1)+.15*a+.12*w+c*conStep92(i)/100+(five8(i)?.18:four8(i)?.09:0)
 let max=Math.round((types[i]==='防'?480:340+i%4*15)*v)
-return {i,max,h:max,atk:Math.round((72+i%5*4+(types[i]==='攻'?15:0))*v),def:Math.round((types[i]==='防'?25:12)*v),cd:0,en:0}
+return {i,max,h:max,atk:Math.round((72+i%5*4+(types[i]==='攻'?15:0))*v),def:Math.round((types[i]==='防'?25:12)*v*(c>=4?1.15:1)),cd:0,en:c>=4?1:0}
 }
 const btn=(k,t,off=false,g=false)=>`<button data-act="${k}" ${off?'disabled':''} class="${g?'gold':''}">${t}</button>`,pic=i=>`<span class="portrait monster" style="background-position:${i%3*50}% ${Math.floor(i/3)*50}%"></span>`
 function camp(){
 let r=s.r,i=s.pet,l=s.cards[i]||1,a=r.rank[i]||0,b=r.bond[i]||0,z=stats(i),w=r.eq[i]||0,team=r.team.includes(i)
-return `<div class="banner"><div><small>${roles[i]} · ${el[i]} · ${types[i]}　Lv.${l}/60 · ${xp71(i)}</small><strong>${names[i]}</strong><br>生命 ${z.max}　攻击 ${z.atk}　防御 ${z.def}<br>${skill[i]} · ${({攻:'强力打击',防:'全队减伤',疗:'全队回血',咒:'削弱敌方攻击'})[types[i]]}<small>羁绊 ${b>=50?'SS':b>=30?'S':b>=15?'A':b>=5?'B':'C'} · 好感 Lv.${Math.min(10,1+Math.floor(b/5))} · ${b} 点</small>「${lines[i]}」<small>${b>=5?'我记得你第一次陪我出征的那天。':''}${b>=15?'那时我把一张写满错题的纸折成护符，至今还带在身边。':''}${b>=30?'月冠誓约已点亮。':''}${b>=50?'获得称号「永夜同行者」。':''}</small></div><div style="width:34%;box-shadow:0 0 ${a===6||b>=30?35:5}px gold">${art(i)}</div></div>
-${duoPanel90()}${btn('book','经验书升级',!r.books||l>=60,true)}${btn('bulk','升最多 5 级',!r.books||l>=60)}${btn('rank','突破 '+a+'/6 · 3 石',r.stones<3||a>=6)}${btn('join',team?'离队':r.team.length===5?'替换队首':'入队',team&&r.team.length===1)}
+return `<div class="banner"><div><small>${roles[i]} · ${el[i]} · ${types[i]}　Lv.${l}/60 · ${xp71(i)}</small><strong>${names[i]}</strong><span class="hero-tier-row">${conBadge92(i,true)}${rkBadge92(a,true)}</span><br>生命 ${z.max}　攻击 ${z.atk}　防御 ${z.def}<br>${skill[i]} · ${({攻:'强力打击',防:'全队减伤',疗:'全队回血',咒:'削弱敌方攻击'})[types[i]]}<small>羁绊 ${b>=50?'SS':b>=30?'S':b>=15?'A':b>=5?'B':'C'} · 好感 Lv.${Math.min(10,1+Math.floor(b/5))} · ${b} 点</small>「${lines[i]}」<small>${b>=5?'我记得你第一次陪我出征的那天。':''}${b>=15?'那时我把一张写满错题的纸折成护符，至今还带在身边。':''}${b>=30?'月冠誓约已点亮。':''}${b>=50?'获得称号「永夜同行者」。':''}</small></div><div style="width:34%;box-shadow:0 0 ${conOf(i)===6||a===6||b>=30?35:conOf(i)>=4?22:conOf(i)>=2?12:5}px ${conOf(i)===6?'#fde047':'gold'}">${art(i)}</div></div>
+${conPanel92(i)}${duoPanel90()}${btn('book','经验书升级',!r.books||l>=60,true)}${btn('bulk','升最多 5 级',!r.books||l>=60)}${btn('rank','突破 '+a+'/6 · 3 石',r.stones<3||a>=6)}${btn('join',team?'离队':r.team.length===5?'替换队首':'入队',team&&r.team.length===1)}
 <p>装备 · ${gear[w]}　每星提升基础属性 12%</p>${gear.map((x,j)=>j?btn('equip'+j,'★'+j+x+' ×'+r.bag[j],!r.bag[j]):btn('equip0','卸下',!w)).join('')}
 <br>${btn('forge','锻造随机装备 · 300 金',r.gold<300)}
-<p>出战　${r.team.map(j=>names[j]).join(' / ')}</p>选择同行伙伴，首次掌握题目增加她的羁绊。每阶突破增加 15% 基础属性。
+<p>出战　${r.team.map(j=>names[j]+'·C'+conOf(j)+(r.rank[j]?'/'+r.rank[j]+'阶':'')).join(' / ')}</p>选择同行伙伴，首次掌握题目增加她的羁绊。每阶突破增加 15% 基础属性，重复抽卡自动提升命座（最高 C6）。
 <div class="deck">${own().map(j=>card(j)).join('')}</div>`
 }
 const enemy=n=>n%5===4?Math.floor(n/5):6+(n%5)%3
 function world(){
 let r=s.r
-return `${history71()}<p>远征进度　${r.clear} / 30　·　${r.team.map(i=>names[i]).join(' / ')}</p>${lands.map((x,j)=>btn('map'+j,x,false,j===region)).join('')}
+return `${history71()}<p>远征进度　${r.clear} / 30　·　${r.team.map(i=>names[i]+'·C'+conOf(i)).join(' / ')}</p>${lands.map((x,j)=>btn('map'+j,x,false,j===region)).join('')}
 <div class="banner"><div><small>CHAPTER 0${region+1}　·　${lands[region]}</small><strong>${mobs[region]}</strong><br>每三回合强化攻击<small>掌握 ${region*10} 题开启本章，按顺序通关。<br>当前进度 ${progDone()} 题（12.18：${done()}${csDone()?' + Core 折算 +'+Math.floor(csDone()/2):''}）。</small></div><div style="width:32%">${pic(region)}</div></div>
 <div class="deck">${Array.from({length:5},(_,j)=>{let n=region*5+j,st=r.best71[n]||0,canSweep=n<r.clear&&st>=3;return '<div style="display:flex;flex-direction:column">'+btn('go'+n,pic(enemy(n))+(n+1)+' · '+mobs[enemy(n)]+'<br>'+(n<r.clear?('★'.repeat(st)+' 重温'):n>r.clear||progDone()<region*10?'未开放':energy71()?'挑战':'体力不足'),!energy71()||n>r.clear||progDone()<region*10,n===r.clear)+(canSweep?'<button class="sweep90" data-act="sweep'+n+'" '+(energy71()?'':'disabled')+'>⚡ 一键扫荡 · 体力−1</button>':'')+'</div>'}).join('')}</div>
 <small>组队上限 5 人。第 3、6、9 等回合 Boss 强击。首通获得积分、金币、经验书、突破石与随机装备。</small>`
@@ -10438,8 +10505,9 @@ function move4(u,p){u.p=p;u.moved=true
 if(!u.bad&&f.terrain[p]==='箱'){f.terrain[p]='地';f.loot+=50;log4('找到宝箱，首胜结算 +50 金')}}
 function aura(u){return !u.bad&&f.team.some(v=>v.h&&dist(u.p,v.p)===1&&(s.r.bond[u.i]||s.r.bond[v.i]))}
 function forecast(u,v,k){
-let land=f.terrain[v.p],crit=u.bad?5:12+(duo8(18,19)?15:0),hit=(u.bad?90:100)-(land==='林'?20:0)
-let dmg=Math.max(4,Math.round(u.atk*(!u.bad&&k&&duo8(18,19,22)?1.25:1)*(k===2?3.2:k===1?1.6:1)*(aura(u)?1.2:1)*(u.boss&&f.round%3===0?1.6:1)-v.def-(land==='城'?18:0)))
+let land=f.terrain[v.p],cu=u.bad?0:conOf(u.i),crit=u.bad?5:12+(duo8(18,19)?15:0)+conCrit92(u.i),hit=(u.bad?90:100)-(land==='林'?20:0)
+let cMul=u.bad?1:(k===1&&cu>=3?1.2:k===2?(cu>=6?1.45:cu>=5?1.25:1):1)
+let dmg=Math.max(4,Math.round(u.atk*cMul*(!u.bad&&k&&duo8(18,19,22)?1.25:1)*(k===2?3.2:k===1?1.6:1)*(aura(u)?1.2:1)*(u.boss&&f.round%3===0?1.6:1)-v.def-(land==='城'?18:0)))
 return {hit,crit,dmg}
 }
 function strike(u,v,k){
@@ -10449,7 +10517,7 @@ if(!u.bad)u.points=(u.points||0)+Math.min(n,v.h);v.h=Math.max(0,v.h-n);if(cinema
 log4(u.name+' → '+v.name+' '+(n?(isCrit?'暴击 −':'−')+n:'闪避')+(v.h?'':' · 击败'))
 try{startSound();if(!n)bell([220]);else if(!v.h)bell([523,659,784,1047]);else if(isCrit)bell([587,880,1175]);else bell([392,494])}catch{}
 if(isCrit||!v.h){flash((!v.h?'⚔ 击败 '+v.name+'！':'')+(isCrit?' ✦ 暴击 −'+n+'！':''));setTimeout(()=>{let g=sky.querySelector('#grid4');if(g){g.classList.remove('shake90');void g.offsetWidth;g.classList.add('shake90')}},20)}
-if(k===1){u.cd=3;if(types[u.i]==='疗')for(let a of f.team)if(a.h&&dist(u.p,a.p)<=3){u.points=(u.points||0)+Math.min(a.max-a.h,u.atk);a.h=Math.min(a.max,a.h+u.atk)}}
+if(k===1){u.cd=3;if(types[u.i]==='疗'){let hl=Math.round(u.atk*(conOf(u.i)>=3?1.2:1));for(let a of f.team)if(a.h&&dist(u.p,a.p)<=3){u.points=(u.points||0)+Math.min(a.max-a.h,hl);a.h=Math.min(a.max,a.h+hl)}}}
 u.en=k===2?0:Math.min(3,(u.en||0)+1)
 }
 function finish4(){
@@ -10520,7 +10588,7 @@ function stop(){clearInterval(timer2);timer2=null}
 let talk=''
 function lodge(){
 let i=s.pet,r=s.r,b=r.bond[i]||0
-return `<div class="banner"><div><small>MOONCREST　/　月下营地</small><strong>${names[i]}</strong><br>羁绊 ${b}　·　${jobs[job(i)]}<br>「${talk||lines[i]}」<p>${btn('tea','一起喝茶 · 50 金',r.gold<50)}${btn('cake','分享甜品 · 100 金',r.gold<100)}</p>${btn('promise',r.flags.includes('oath'+i)?'已誓约':'月下誓约 · 羁绊 50',b<50||r.flags.includes('oath'+i))}</div><div style="width:34%">${art(i)}</div></div>
+return `<div class="banner"><div><small>MOONCREST　/　月下营地</small><strong>${names[i]}</strong><span class="hero-tier-row">${conBadge92(i,true)}${rkBadge92(r.rank[i]||0,true)}</span><br>羁绊 ${b}　·　${jobs[job(i)]}<br>「${talk||lines[i]}」<p>${btn('tea','一起喝茶 · 50 金',r.gold<50)}${btn('cake','分享甜品 · 100 金',r.gold<100)}</p>${btn('promise',r.flags.includes('oath'+i)?'已誓约':'月下誓约 · 羁绊 50',b<50||r.flags.includes('oath'+i))}</div><div style="width:34%">${art(i)}</div></div>
 <p>首次掌握每题为同行伙伴 +1 羁绊，每 5 点升一级好感，最高 Lv.10。茶会 +1 羁绊，甜品 +2。有羁绊的队员相邻时双方攻击提升 20%。</p>
 <b>诗社羁绊 · 同时在场且存活</b><p>拜伦和雪莱·西风全队暴击率 +15 个百分点，再加入济慈，技能与终结伤害 +25%。华兹华斯和柯勒律治每回合为全队恢复 8% 生命。</p><b>自由转职 · Lv.5 解锁</b><small>转职后攻击 +18%。骑士防御 +28，术士射程 4，游侠可飞越河流。可免费切换。</small>
 ${jobs.map((t,j)=>btn('job'+j,t,s.cards[i]<5,j===job(i))).join('')}
@@ -10920,7 +10988,7 @@ ${done()===56&&!s.r.pick?[0,1,2].map(j=>btn('pick'+j,'自选 '+names[j])).join('
 }
 function restore(data){
 let {state:x,study:y}=data,r=x.r,num=v=>Number.isSafeInteger(v)&&v>=0,idx=j=>num(j)&&j<names.length,dict=o=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.entries(o).every(([k,v])=>String(+k)===k&&idx(+k)&&num(v))
-if((x.guarantee8!==undefined&&typeof x.guarantee8!=="boolean")||x.pity>79||x.ten>9||(r.jobs&&(!dict(r.jobs)||Object.values(r.jobs).some(v=>v>3)))||data.version!==2||![x.cash,x.n,x.ten,x.pity,x.dust,r.clear,r.gold,r.stones,r.books,r.count].every(num)||r.clear>30||![x.cards,r.rank,r.eq,r.bond].every(dict)||!idx(x.pet)||!x.cards[x.pet]||!Array.isArray(r.team)||!r.team.length||r.team.length>5||!r.team.every(j=>idx(j)&&x.cards[j])||!Array.isArray(r.bag)||r.bag.length!==6||!r.bag.every(num)||![r.flags,r.reviews,x.paid].every(a=>Array.isArray(a)&&a.every(v=>typeof v==='string'))||!y||!Object.entries(y).every(([k,v])=>ids.includes(k)&&['todo','review','done'].includes(v)))throw Error()
+if((x.guarantee8!==undefined&&typeof x.guarantee8!=="boolean")||x.pity>79||x.ten>9||(r.jobs&&(!dict(r.jobs)||Object.values(r.jobs).some(v=>v>3)))||(r.con&&(!dict(r.con)||Object.values(r.con).some(v=>v>6)))||data.version!==2||![x.cash,x.n,x.ten,x.pity,x.dust,r.clear,r.gold,r.stones,r.books,r.count].every(num)||r.clear>30||![x.cards,r.rank,r.eq,r.bond].every(dict)||!idx(x.pet)||!x.cards[x.pet]||!Array.isArray(r.team)||!r.team.length||r.team.length>5||!r.team.every(j=>idx(j)&&x.cards[j])||!Array.isArray(r.bag)||r.bag.length!==6||!r.bag.every(num)||![r.flags,r.reviews,x.paid].every(a=>Array.isArray(a)&&a.every(v=>typeof v==='string'))||!y||!Object.entries(y).every(([k,v])=>ids.includes(k)&&['todo','review','done'].includes(v)))throw Error()
 if(r.spent71!=null&&(!num(r.spent71)||!dict(r.xp71)||!r.best71||Object.values(r.best71).some(z=>!num(z)||z>3)||!Array.isArray(r.log71)||!r.log71.every(z=>z&&[z.n,z.pts,z.gold,z.books,z.stones,z.stars].every(num)&&z.stars<=3&&Array.isArray(z.items)&&z.items.every(v=>num(v)&&v<=5))||(r.catch71!=null&&!num(r.catch71))))throw Error()
 if(x.archive72&& (Array.isArray(x.archive72)||typeof x.archive72!=='object'||!Object.values(x.archive72).every(v=>['review','done'].includes(v))))throw Error()
 if(x.journal){let a=x.journal;if(!Array.isArray(a.days)||!a.days.every(num)||!Array.isArray(a.entries)||!a.entries.every(z=>z&&num(z.n)&&num(z.d)&&typeof z.key==='string'&&typeof z.label==='string')||!a.pending||typeof a.pending!=='object'||Array.isArray(a.pending)||!Object.values(a.pending).every(num))throw Error()}
@@ -11168,13 +11236,22 @@ s.cash-=n*160;result=[];msg=''
 for(let k=0;k<n;k++){
 let i=roll8(period)
 s.n++;s.pity=five8(i)?0:s.pity+1;s.ten=four8(i)?0:s.ten+1
-let fresh=!s.cards[i]
-if(fresh){s.cards[i]=1;if(Object.keys(s.cards).length===1)s.pet=i}else {s.dust+=5;s.r.stones++}
-result.push([i,fresh?'NEW':'星尘 +5 · 石 +1'])
+let fresh=!s.cards[i],r=s.r,is5=five8(i),is4=four8(i),tag
+r.con??={}
+if(fresh){s.cards[i]=1;r.con[i]=0;if(Object.keys(s.cards).length===1)s.pet=i;tag='NEW'}
+else{
+  let cur=Math.min(6,r.con[i]||0)
+  if(cur<6){r.con[i]=cur+1;let d=is5?12:is4?8:5,st=is5?2:1;s.dust+=d;r.stones+=st;tag='C'+cur+'→C'+(cur+1)+' · 星尘+'+d+' · 石+'+st}
+  else{let d=is5?25:is4?15:10,st=is5?4:is4?2:1;s.dust+=d;r.stones+=st;tag='满命溢满 · 星尘+'+d+' · 石+'+st}
+}
+result.push([i,tag])
 }save();render();sky.scrollTop=0;cinema81(result)}
 function card(i,label){
+let own=!!s.cards[i],c=own?conOf(i):0,rk=own?(s.r.rank[i]||0):0
 let b=five8(i)?'#ffdb83':four8(i)?'#dab3ff':'#94dcff'
-return `<button class="unit ${label?'fresh':''}" style="--a:hsl(${(i*137+38)%360} 45% 45%);--b:${b}" data-i="${i}" ${s.cards[i]?'':'disabled'}><span style="color:${b}">${'★'.repeat(five8(i)?5:four8(i)?4:3)}</span>${art(i)}<small>${roles[i]}</small>${names[i]}<small>${label||(s.cards[i]?(s.pet===i?'同行 · ':'')+'Lv.'+s.cards[i]:'未招募')}</small></button>`}
+let badges=own?'<span class="unit-badges">'+conBadge92(i)+(rk>0?rkBadge92(rk):'')+'</span>':''
+let dots=own?'<div class="con-dots c'+c+'" title="命座 '+c+'/6">'+'◆'.repeat(c)+'◇'.repeat(6-c)+'</div>':''
+return `<button class="unit ${own?'con-'+c:''} ${label?'fresh':''}" style="--a:hsl(${(i*137+38)%360} 45% 45%);--b:${b}" data-i="${i}" ${own?'':'disabled'}>${badges}<span class="unit-stars" style="color:${b}">${'★'.repeat(five8(i)?5:four8(i)?4:3)}</span>${art(i)}<small>${roles[i]}</small><b>${names[i]}</b>${dots}<small>${label||(own?(s.pet===i?'同行 · ':'')+'Lv.'+s.cards[i]:'未招募')}</small></button>`}
 function render(){
 let p=s.pet,l=s.cards[p],cost=5*l
 let r=s.r;sky.innerHTML=`<header><b>✦ 月冠战棋 8.2</b><span>◆ ${s.cash}　✧ ${s.dust} 星尘</span><button id="leave">返回学习</button></header><article><div class="bar2">${['星愿阁','编队养成','深渊远征','任务与奖励','营地转职','角色试演','老师奖励'].map((x,j)=>btn('tab'+j,x,false,tab===j)).join('')}<small>金币 ${r.gold}　经验书 ${r.books}　突破石 ${r.stones}　·　⚡ 体力 ${energy71()}</small></div>${tab===1?camp():tab===2?(f?battle5():world()):tab===6?teacher():tab===5?gallery():tab===4?lodge():tab===3?records():`
@@ -11183,10 +11260,10 @@ ${poets8()}
 <button id="single" ${s.cash<160?'disabled':''}>单抽 · 160</button> <button class="gold" id="multi" ${s.cash<1600?'disabled':''}>十连 · 1600</button>
 ${(() => { let used = diary().entries.some(x => x.key === 'code-10pull-bug') || !!localStorage.getItem('cindy.code.bug10.v1'); return `<form id="redeemForm91" autocomplete="off" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 6px;padding:8px 10px;border-radius:12px;background:#1c2947;border:1px dashed ${used?'#52b78866':'#f2ca8066'}"><span style="font-size:13px;color:#ffe1a0;font-weight:700">🎁 兑换码</span>${used?'<small style="color:#9ef0c2;font-size:12px">✓ Bug 排查谢礼（+1600 积分 / 十连）已领取</small>':'<input id="redeemIn91" type="text" placeholder="输入老师给的兑换码" maxlength="40" style="width:170px;padding:5px 9px;border-radius:8px;border:1px solid #f2ca8055;background:#0e172c;color:#fff;font-size:13px"><button type="submit" style="padding:5px 12px;font-size:13px">兑换</button>'}<span id="redeemMsg91" role="status" style="font-size:12px;color:#ffe1a0"></span></form>`; })()}
 ${result.length?'<div class="deck">'+result.map(a=>card(...a)).join('')+'</div>':''}
-<details><summary>召唤试映 · 免费，不计保底</summary>${[9,11,18,21,20,19,0,1,2].map(i=>`<button data-film="${i}" style="color:${five8(i)?'#ffda81':four8(i)?'#ce96ff':'#72cbff'}">${five8(i)?'金':four8(i)?'紫':'蓝'} · ${names[i]}</button>`).join('')}<small>五星默认仅显示中文字幕。演出右上角可开启设备日语合成旁白，需安装日语语音。</small></details>${report61()}<div class="banner"><div><small>CINDY　 /　 01　 月冠骑士团</small><strong>${l?names[p]+' · Lv.'+l:'银月骑士 · 艾莉西亚'}</strong><small>${l?roles[p]+"　「"+lines[p]+"」":"五星伙伴预览"}</small>${l?['初识','相伴','默契','挚友','永恒'][Math.min(4,Math.floor(l/2))]+'　<button id="up" '+(l>=60||s.dust<cost?'disabled':'')+'>'+(l>=60?'已满级':'升级 · '+cost+' 星尘')+'</button>':'首次掌握一题，即可召唤一次'}<small>${msg||'点击已招募的卡片，选择同行伙伴'}</small></div><div style="width:38%;max-width:280px;filter:drop-shadow(0 0 ${(l||1)*2}px #ffdf99)">${art(p)}</div></div>
+<details><summary>召唤试映 · 免费，不计保底</summary>${[9,11,18,21,20,19,0,1,2].map(i=>`<button data-film="${i}" style="color:${five8(i)?'#ffda81':four8(i)?'#ce96ff':'#72cbff'}">${five8(i)?'金':four8(i)?'紫':'蓝'} · ${names[i]}</button>`).join('')}<small>五星默认仅显示中文字幕。演出右上角可开启设备日语合成旁白，需安装日语语音。</small></details>${report61()}<div class="banner"><div><small>CINDY　 /　 01　 月冠骑士团</small><strong>${l?names[p]+' · Lv.'+l:'银月骑士 · 艾莉西亚'}</strong>${l?'<span class="hero-tier-row">'+conBadge92(p,true)+((r.rank[p]||0)>0?rkBadge92(r.rank[p],true):'')+'</span>':''}<small>${l?roles[p]+"　「"+lines[p]+"」":"五星伙伴预览"}</small>${l?['初识','相伴','默契','挚友','永恒'][Math.min(4,Math.floor(l/2))]+'　<button id="up" '+(l>=60||s.dust<cost?'disabled':'')+'>'+(l>=60?'已满级':'升级 · '+cost+' 星尘')+'</button>':'首次掌握一题，即可召唤一次'}<small>${msg||'点击已招募的卡片，选择同行伙伴'}</small></div><div style="width:38%;max-width:280px;filter:drop-shadow(0 0 ${(l||1)*2}px #ffdf99)">${art(p)}</div></div>
 <small>需巩固先得 40，掌握补至 160。首次掌握、+2 星尘。每组全部领过奖励后再送 960 积分，重置打卡不重复发放。</small>
 ${Object.keys(groups).map(g=>{let a=ids.filter(x=>x.startsWith(g+'-'));return groups[g]+' '+a.filter(x=>s.paid.includes(x)).length+'/'+a.length+(s.paid.includes(g)?' ✓':'')}).join('　')}
-<details><summary>召唤概率与养成规则</summary>基础概率为五星 2%、四星 13%、三星 85%，常驻同星级等概率。限定池五星有 50% 为当期 UP，另 50% 均分给常驻五星，未中后下个限定五星必为当期 UP。限定池四星中济慈、布莱克各占 25%，余下 50% 均分给常驻四星。三星与常驻相同。连续 9 抽未得四星或以上，第 10 抽五星 2%、四星 98%。连续 79 抽未出五星，第 80 抽必出五星。获得对应星级或以上即重置该计数，单抽十连共用。重复卡转为 5 星尘及 1 突破石，升级增强光晕并解锁称号，最高 60 级。仅保存在当前浏览器。</details>
+<details><summary>召唤概率与养成规则</summary>基础概率为五星 2%、四星 13%、三星 85%，常驻同星级等概率。限定池五星有 50% 为当期 UP，另 50% 均分给常驻五星，未中后下个限定五星必为当期 UP。限定池四星中济慈、布莱克各占 25%，余下 50% 均分给常驻四星。三星与常驻相同。连续 9 抽未得四星或以上，第 10 抽五星 2%、四星 98%。连续 79 抽未出五星，第 80 抽必出五星。获得对应星级或以上即重置该计数，单抽十连共用。重复卡自动提升命座（最高 C6 满命）并按星级返还材料：5★ 返 12 星尘+2 突破石、4★ 返 8 星尘+1 石、3★ 返 5 星尘+1 石；满命溢满返还翻倍（5★ 25 星尘+4 石 / 4★ 15+2 / 3★ 10+1）。每阶命座提升基础属性（5★ +6% / 4★ +5% / 3★ +4%），C2 暴击提升、C3 战技/治疗 +20%、C4 防御 +15% 且开局+1能量、C5 终结技 +25%、C6 暴击与终结技再大幅强化并解锁流光满命卡面。仅保存在当前浏览器。</details>
 <b>骑士团图鉴　${Object.keys(s.cards).length} / 24</b><div class="deck">${names.map((_,i)=>card(i)).join('')}</div>`}</article>`;if(tab===6)preview63();if(f&&tab===2||tab===5)paint();if(sky.querySelector(".win71"))sky.scrollTop=0}
 gate.onclick=()=>{result=[];msg='';render();sky.showModal();sky.scrollTop=0}
 sky.onclick=e=>{let b=e.target.closest('button');if(!b||b.disabled||b.closest("#form62")||b.closest("#redeemForm91"))return

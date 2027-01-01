@@ -10048,8 +10048,24 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 #sky .red i{background:#ff636b}
 #sky #grid4 .ally{border:2px solid #74caff}
 #sky #grid4 .hot{box-shadow:inset 0 0 14px #f23;background:#ff35252b}
+#sky #grid4 .barrel-hot{box-shadow:inset 0 0 16px #ff9100;background:#ff6b0040;border:2px solid #ffb74d}
 #sky #grid4 .selected{border:3px solid gold}
 #sky #grid4 .can{background:#148cff88;border-color:#96e3ff}
+#sky #grid4 .t-high{box-shadow:inset 0 0 0 1px #fde68a55}
+#sky #grid4 .t-spring{box-shadow:inset 0 0 10px #38bdf866}
+#sky #grid4 .t-lava{box-shadow:inset 0 0 10px #f9731688}
+#sky #grid4 .t-warp{box-shadow:inset 0 0 12px #c084fc99}
+#sky #grid4 .t-wall{background:#0f172a66}
+#sky .obj95{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#1e293b;border:1px solid #f5c45188;color:#fde68a;margin-left:6px}
+#sky .obj95.boss{background:#450a0a;border-color:#fb7185;color:#fecdd3}
+#sky .obj95.hold{background:#064e3b;border-color:#34d399;color:#a7f3d0}
+#sky .obj95.tower{background:#312e81;border-color:#a78bfa;color:#e0e7ff}
+#sky .tower95{margin:14px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#171a3b 0%,#281d4d 55%,#132f3d 100%);border:1.5px solid #a78bfa88;box-shadow:0 10px 28px rgba(15,23,42,.45)}
+#sky .tower95-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#sky .tower95-tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+#sky .tower95-tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff26;color:#e2e8f0}
+#sky .tlegend95{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;font-size:11.2px;color:#cbd5e1}
+#sky .tlegend95 span{background:#0f172a88;border:1px solid #ffffff1c;border-radius:6px;padding:2px 6px}
 #sky #grid4 .square:enabled:hover{background:#ffd26366}
 #sky #grid4:has(canvas) .flat{display:none}
 @media(max-width:750px){#sky .war{grid-template-columns:1fr}#sky:has(.war) button[data-act]:not(.square){padding:6px;font-size:12px;margin:2px}#sky .panel4{font-size:13px}}
@@ -10401,9 +10417,9 @@ for(let g of bonuses){s.paid.push(g);s.cash+=960}
 reward();if(s.cash>old)flash('✦ +'+(s.cash-old)+' 积分 '+bonuses.map(g=>groups[g]+'集齐 +6 抽已计入').join(' '))
 save()}
 let tab=0,f=null,timer2,region=0,note=''
-const lands='初始森林 失落王城 极寒雪域 星辰高塔 深渊魔域 永夜神殿'.split(' '),mobs='荆棘狼王 堕落骑士 冰霜巨龙 星界魔导师 深渊女皇 永夜之神 花露史莱姆 暗翼蝠 熔岩巨像'.split(' '),curse='荆刺反击 裂甲斩 冰息 星陨 汲魂 日蚀'.split(' '),skill='银月守护 幽影诅咒 龙焰突击 晨曦祷告 破风箭 潮汐炮 花舞曲 极寒封印 猎鹰俯冲 红枫连斩 森之息 秘典结界 流沙缚 月下祈愿 天羽盾 深海咒 追踪箭 爆裂药剂 唐璜 西风颂 水仙花 忽必烈汗 夜莺颂 火焰之虎 无声呐喊'.split(' '),el='光暗火光风水光水风火风暗火暗光水风火暗风风暗光火风',types='防咒攻疗攻攻疗咒攻攻疗防咒疗防咒攻攻攻咒疗咒疗攻攻',gear=['无','铁剑','月弓','星杖','龙牙','圣冠'],own=()=>Object.keys(s.cards).map(Number),done=()=>ids.filter(x=>s.paid.includes(x)).length
+const lands='初始森林 失落王城 极寒雪域 星辰高塔 深渊魔域 永夜神殿 风蚀峡谷 熔火锻炉 星轨迷城 齿轮时钟殿'.split(' '),mobs='荆棘狼王 堕落骑士 冰霜巨龙 星界魔导师 深渊女皇 永夜之神 花露史莱姆 暗翼蝠 熔岩巨像 苍穹风龙 熔核巨神 星穹裁决者 时计主宰'.split(' '),curse='荆刺反击 裂甲斩 冰息 星陨 汲魂 日蚀 飓风俯冲 熔核震击 星穹宣判 齿轮归零'.split(' '),skill='银月守护 幽影诅咒 龙焰突击 晨曦祷告 破风箭 潮汐炮 花舞曲 极寒封印 猎鹰俯冲 红枫连斩 森之息 秘典结界 流沙缚 月下祈愿 天羽盾 深海咒 追踪箭 爆裂药剂 唐璜 西风颂 水仙花 忽必烈汗 夜莺颂 火焰之虎 无声呐喊'.split(' '),el='光暗火光风水光水风火风暗火暗光水风火暗风风暗光火风',types='防咒攻疗攻攻疗咒攻攻疗防咒疗防咒攻攻攻咒疗咒疗攻攻',gear=['无','铁剑','月弓','星杖','龙牙','圣冠'],own=()=>Object.keys(s.cards).map(Number),done=()=>ids.filter(x=>s.paid.includes(x)).length
 const words71=['全员归队。今晚我来守夜。','看清最后一步，胜负就定了。','我的龙还没飞够呢！','光照到了每一位归来的伙伴。','这一箭，风向刚好。','航线已打开，下一站由你决定。','让我把这一战写进副歌！','冰雪散了，路就在脚下。','鹰已经替我们看过下一座山。','最后一剑，送给不肯放弃的你。','大家都辛苦了，来喝碗热汤。','这一页，值得夹一枚金书签。','沙海再大，也留下了我们的足迹。','今夜的月光会记住你。','长枪收起，我们凯旋。','听见了吗？潮水在为你喝彩。','宝箱找到了，敌人也没逃掉。','这次的胜利配方，我记下了！']
-words71.push('这就是我改写的结局。','西风带来了胜利。','湖光又照亮了归途。','梦醒了，胜利还在。','夜莺在为你歌唱。','把这一刻画下来吧。')
+words71.push('这就是我改写的结局。','西风带来了胜利。','湖光又照亮了归途。','梦醒了，胜利还在。','夜莺在为你歌唱。','把这一刻画下来吧。','别指望我按套路出牌——齿轮已经咬合了。')
 function csDone(){return Array.isArray(s.csPaid)?s.csPaid.filter(x=>x.startsWith('done:')).length:0}
 function progDone(){return done()+Math.floor(csDone()/2)}
 const tips90=['慢一点，冰面下还有一个解——别忘了 (rej.) 增根与 k≠0。','遇到因式分解，合上前用 n=2, m=1 三秒验一遍符号吧。','见到 AH = BH = CH，立刻把它翻译成：H 就是外心。','等腰三角形的对称轴，是四心一起排队的星光大道。','遇面积比先停五秒——双垂直就是相似 △，别硬算坐标！','330 + b 不是 33b；把单位和负号带好，这一步值得写进副歌。']
@@ -10432,8 +10448,43 @@ if(total)r.catch71=total
 }
 }
 function xp71(i){return s.cards[i]>=60?'满级':(s.r.xp71[i]||0)+'/100 EXP'}
+const TOTAL_STAGES95=50;
+function chapNeed95(reg){return reg<6?reg*10:50+(reg-6)*4}
+function isBossMob95(i){return i<6||i>=9}
+function towerState95(){
+  let r=s.r,d=day62();
+  r.tower95??={floor:1,best:0,dailyDay:d,dailyDone:0};
+  if(r.tower95.dailyDay!==d){r.tower95.dailyDay=d;r.tower95.dailyDone=0}
+  return r.tower95;
+}
+function towerFreeLeft95(){return Math.max(0,2-towerState95().dailyDone)}
 function settle71(){
-let r=s.r,n=f.n,first=n===r.clear,boss=f.m<6,pts=first?add62('expedition'+n,boss?320:80,'第 '+(n+1)+' 关首通'):0
+let r=s.r,isT=!!f.tower
+if(isT){
+  let fl=f.tower,tw=towerState95(),first=fl>tw.best,milestone=fl%5===0,freeUsed=tw.dailyDone<2
+  let pts=first&&milestone?add62('tower95_'+fl,160,'无尽星塔第 '+fl+' 层首通'):0
+  let gold=(first?(milestone?650:180):(milestone?220:100))+f.loot
+  let books=first?(milestone?5:2):1
+  let stones=first&&milestone?3:0
+  let dust=first?(milestone?6:2):1
+  let items=[]
+  if(first&&milestone){let tier=Math.min(5,4+Math.floor(Math.random()*2));items.push(tier);r.bag[tier]++}
+  if(first){tw.best=fl;tw.floor=fl+1}
+  if(freeUsed)tw.dailyDone++; else r.spent71++
+  r.gold+=gold;r.books+=books;r.stones+=stones;s.dust=(s.dust||0)+dust
+  let limit=milestone?16:12,fallen=f.team.filter(v=>!v.h).length,stars=1+Number(!fallen)+Number(f.round<=limit)
+  let best=f.team.slice().sort((a,b)=>(b.points||0)-(a.points||0))[0],exp=milestone?120:60
+  let levels=f.team.map(v=>{
+    let i=v.i,before=s.cards[i]
+    if(!before)return names[i]+' · 临时支援'
+    let amount=(r.xp71[i]||0)+exp
+    s.cards[i]=Math.min(60,before+Math.floor(amount/100));r.xp71[i]=s.cards[i]<60?amount%100:0
+    return names[i]+'　'+(before<60?'+'+exp+' EXP　':'')+(s.cards[i]>before?'↑ Lv.'+s.cards[i]:'Lv.'+before)+' · '+xp71(i)
+  })
+  f.prize={tower:fl,first,pts,gold,books,stones,dust,items,stars,limit,fallen,mvp:best.i,levels,round:f.round,freeUsed}
+  save();return
+}
+let n=f.n,first=n===r.clear,boss=isBossMob95(f.m),pts=first?add62('expedition'+n,boss?320:80,'第 '+(n+1)+' 关首通'):0
 let gold=first?(boss?1000:300)+f.loot:boss?120:60,books=first?(boss?8:3):boss?2:1,stones=first?(boss?5:1):0,items=[]
 if(first){
 for(let j=0;j<(boss?2:1);j++){
@@ -10453,7 +10504,7 @@ let amount=(r.xp71[i]||0)+exp
 s.cards[i]=Math.min(60,before+Math.floor(amount/100));r.xp71[i]=s.cards[i]<60?amount%100:0
 return names[i]+'　'+(before<60?'+'+exp+' EXP　':'')+(s.cards[i]>before?'↑ Lv.'+s.cards[i]:'Lv.'+before)+' · '+xp71(i)
 })
-f.prize={n,first,pts,gold,books,stones,items,stars,limit,fallen,mvp:best.i,levels,round:f.round}
+f.prize={n,first,pts,gold,books,stones,dust:0,items,stars,limit,fallen,mvp:best.i,levels,round:f.round}
 r.log71.unshift({n,first,pts,gold,books,stones,items,stars,round:f.round,mvp:best.i})
 r.log71.length=Math.min(20,r.log71.length)
 save()
@@ -10462,16 +10513,30 @@ function chest71(){
 return '<div class="chest71" aria-hidden="true"><div></div><b>✦</b></div>'
 }
 function victory71(){
-let {n,first,pts,gold,books,stones,items,stars,limit,fallen,mvp,levels}=f.prize,next=n+1,need=10*Math.floor(next/5),energy=energy71()
+let p=f.prize,energy=energy71()
+if(p.tower){
+  let {tower:fl,first,pts,gold,books,stones,dust,items,stars,limit,fallen,mvp,levels,freeUsed}=p,canNext=towerFreeLeft95()>0||energy>0
+  let cards=[...(pts?[['◆','抽卡积分','+'+pts]]:[]),['✧','星尘','+'+dust],['◉','金币','+'+gold],['▤','经验书','+'+books],...(stones?[['◇','突破石','+'+stones]]:[]),...items.map(x=>['★'.repeat(x),gear[x],'×1',x])]
+  return `<div class="win71"><small>✦ 无尽星塔　/　第 ${fl} 层 · ${f.stageName||''} · ${first?'首破纪录':'层数重温'}</small>
+<div class="title71">FLOOR ${fl} CLEAR</div><div class="stars71">${'★'.repeat(stars)}<span style="color:#536080">${'★'.repeat(3-stars)}</span></div>
+<small>过关 ★　${fallen?'◇ 倒下 '+fallen+' 人':'★ 全员生还'}　${f.round<=limit?'★':'◇'} 用时 ${f.round} / ${limit} 回合</small>
+<div class="line71"><div class="hero71">${art(mvp)}</div><div style="flex:1"><b>MVP　${names[mvp]}</b><br>「${words71[mvp]||'下一层，我们继续！'}」</div>${chest71()}</div>
+<div class="loot71">${cards.map(([icon,title,val,quality],i)=>`<div class="${quality>=4?'rare71':''}" style="--wait:${.22+i*.11}s"><span>${icon}</span><small>${title}</small><b>${val}</b></div>`).join('')}</div>
+<small>${freeUsed?'✦ 使用今日免费星塔机会（0 体力，今日余 '+towerFreeLeft95()+'/2）':'消耗体力 −1，剩余 '+energy} · 每 5 层首破必得 +160 积分、3 突破石与四/五星装备！</small>
+<div class="xp71">${levels.join('<br>')}</div>
+${btn('towerNext95','攀登第 '+(fl+1)+' 层 →',!canNext,true)}<div class="tip90">✎ ${tip90()}</div>
+${btn('rest','前往营地')}${btn('towerAgain95','重打本层',!canNext)}${btn('back','返回地图')}${btn('study71',canNext?'返回学习':'补充体力 · 去学习',false,!canNext)}</div>`
+}
+let {n,first,pts,gold,books,stones,items,stars,limit,fallen,mvp,levels}=p,next=n+1,need=chapNeed95(Math.floor(next/5))
 let cards=[['◆','抽卡积分','+'+pts],['◉','金币','+'+gold],['▤','经验书','+'+books],...(stones?[['◇','突破石','+'+stones]]:[]),...items.map(x=>['★'.repeat(x),gear[x],'×1',x])]
-return `<div class="win71"><small>${lands[Math.floor(n/5)]}　 /　 第 ${n+1} 关 · ${first?'首次通关':'重温胜利'}</small>
+return `<div class="win71"><small>${lands[Math.floor(n/5)]}　 /　 第 ${n+1} 关${f.stageName?' · '+f.stageName:''} · ${first?'首次通关':'重温胜利'}</small>
 <div class="title71">VICTORY</div><div class="stars71">${'★'.repeat(stars)}<span style="color:#536080">${'★'.repeat(3-stars)}</span></div>
 <small>通关 ★　${fallen?'◇ 倒下 '+fallen+' 人':'★ 全员生还'}　${f.round<=limit?'★':'◇'} 用时 ${f.round} / ${limit} 回合</small>
-<div class="line71"><div class="hero71">${art(mvp)}</div><div style="flex:1"><b>MVP　${names[mvp]}</b><br>「${words71[mvp]}」</div>${chest71()}</div>
+<div class="line71"><div class="hero71">${art(mvp)}</div><div style="flex:1"><b>MVP　${names[mvp]}</b><br>「${words71[mvp]||'下一站，由你决定。'}」</div>${chest71()}</div>
 <div class="loot71">${cards.map(([icon,title,val,quality],i)=>`<div class="${quality>=4?'rare71':''}" style="--wait:${.22+i*.11}s"><span>${icon}</span><small>${title}</small><b>${val}</b></div>`).join('')}</div>
 <small>奖励已自动入账 · 体力 −1，剩余 ${energy}　${first?(f.loot?'金币含地图宝箱 +'+f.loot:''):'积分和装备仅首通发放'}</small>
 <div class="xp71">${levels.join('<br>')}</div>
-${next===30?'<b>永夜神殿已通关</b>':progDone()<need?'<small>下一章还需掌握 '+(need-progDone())+' 题（含 Core 冲星站 2:1 折算！）</small>':btn('next71','下一关 →',!energy,true)}<div class="tip90">✎ ${tip90()}</div>
+${next===TOTAL_STAGES95?'<b>🏆 全 50 关主线已制霸！可前往「无尽星塔」无限冲层！</b>':progDone()<need?'<small>下一章还需掌握 '+(need-progDone())+' 题（含 Core 冲星站 2:1 折算！）</small>':btn('next71','下一关 →',!energy,true)}<div class="tip90">✎ ${tip90()}</div>
 ${btn('rest','前往营地')}${btn('again71','再次挑战',!energy)}${btn('back','地图')}${btn('study71',energy?'返回学习':'补充体力 · 去学习',false,!energy)}
 ${energy?'':'<small>首次掌握新题或首次答对排雷、模拟选择题可恢复体力。</small>'}</div>`
 }
@@ -10488,9 +10553,9 @@ ${r.log71.map(x=>'<small>第 '+(x.n+1)+' 关 '+(x.first?'首通':'重温')+'　'
 function init(){
 s.r??={gold:0,books:0,stones:0,clear:0,team:own().slice(0,3),bag:[0,0,0,0,0,0],eq:{},rank:{},bond:{},reviews:[],count:0,flags:[]}
 let r=s.r
-init71(r);r.jobs??={};r.con??={};r.pulls??=[];r.shopDay93??={d:0,t:0};if(!s.cards[9])s.cards[9]=1;if(!s.cards[s.pet])s.pet=9
+init71(r);r.jobs??={};r.con??={};r.pulls??=[];r.shopDay93??={d:0,t:0};towerState95();if(!s.cards[9])s.cards[9]=1;if(!s.cards[s.pet])s.pet=9
 if(!r.team.length)r.team=[s.pet]
-region=Math.min(5,Math.floor(done()/10),Math.floor(r.clear/5))
+region=Math.min(lands.length-1,Math.floor(r.clear/5));while(region>0&&progDone()<chapNeed95(region))region--
 }
 function reward(){
 let r=s.r,d=done()-r.count
@@ -10561,7 +10626,7 @@ let r=s.r,l=s.cards[i]||1,a=r.rank[i]||0,w=r.eq[i]||0,c=conOf(i),v=1+.065*(l-1)+
 let max=Math.round((types[i]==='防'?480:340+i%4*15)*v)
 return {i,max,h:max,atk:Math.round((72+i%5*4+(types[i]==='攻'?15:0))*v),def:Math.round((types[i]==='防'?25:12)*v*(c>=4?1.15:1)),cd:0,en:c>=4?1:0}
 }
-const btn=(k,t,off=false,g=false)=>`<button data-act="${k}" ${off?'disabled':''} class="${g?'gold':''}">${t}</button>`,pic=i=>`<span class="portrait monster" style="background-position:${i%3*50}% ${Math.floor(i/3)*50}%"></span>`
+const btn=(k,t,off=false,g=false)=>`<button data-act="${k}" ${off?'disabled':''} class="${g?'gold':''}">${t}</button>`,pic=i=>{let p=i<9?i:[2,8,3,5][i-9]??(i%9);return `<span class="portrait monster" style="background-position:${p%3*50}% ${Math.floor(p/3)*50}%${i>=9?';filter:hue-rotate('+([140,-20,45,95][i-9]||0)+'deg) saturate(1.25)':''}"></span>`}
 function camp(){
 let r=s.r,i=s.pet,l=s.cards[i]||1,a=r.rank[i]||0,b=r.bond[i]||0,z=stats(i),w=r.eq[i]||0,team=r.team.includes(i)
 return `<div class="banner"><div><small>${roles[i]} · ${el[i]} · ${types[i]}　Lv.${l}/60 · ${xp71(i)}</small><strong>${names[i]}</strong><span class="hero-tier-row">${conBadge92(i,true)}${rkBadge92(a,true)}</span><br>生命 ${z.max}　攻击 ${z.atk}　防御 ${z.def}<br>${skill[i]} · ${({攻:'强力打击',防:'全队减伤',疗:'全队回血',咒:'削弱敌方攻击'})[types[i]]}<small>羁绊 ${b>=50?'SS':b>=30?'S':b>=15?'A':b>=5?'B':'C'} · 好感 Lv.${Math.min(10,1+Math.floor(b/5))} · ${b} 点</small>「${lines[i]}」<small>${b>=5?'我记得你第一次陪我出征的那天。':''}${b>=15?'那时我把一张写满错题的纸折成护符，至今还带在身边。':''}${b>=30?'月冠誓约已点亮。':''}${b>=50?'获得称号「永夜同行者」。':''}</small></div><div style="width:34%;box-shadow:0 0 ${conOf(i)===6||a===6||b>=30?35:conOf(i)>=4?22:conOf(i)>=2?12:5}px ${conOf(i)===6?'#fde047':'gold'}">${art(i)}</div></div>
@@ -10571,47 +10636,400 @@ ${conPanel92(i)}${duoPanel90()}${btn('book','经验书升级',!r.books||l>=60,tr
 <p>出战　${r.team.map(j=>names[j]+'·C'+conOf(j)+(r.rank[j]?'/'+r.rank[j]+'阶':'')).join(' / ')}</p>选择同行伙伴，首次掌握题目增加她的羁绊。每阶突破增加 15% 基础属性，重复抽卡自动提升命座（最高 C6）。
 <div class="deck">${own().map(j=>card(j)).join('')}</div>`
 }
-const enemy=n=>n%5===4?Math.floor(n/5):6+(n%5)%3
-function world(){
-let r=s.r
-return `${history71()}<p>远征进度　${r.clear} / 30　·　${r.team.map(i=>names[i]+'·C'+conOf(i)).join(' / ')}</p>${lands.map((x,j)=>btn('map'+j,x,false,j===region)).join('')}
-<div class="banner"><div><small>CHAPTER 0${region+1}　·　${lands[region]}</small><strong>${mobs[region]}</strong><br>每三回合强化攻击<small>掌握 ${region*10} 题开启本章，按顺序通关。<br>当前进度 ${progDone()} 题（12.18：${done()}${csDone()?' + Core 折算 +'+Math.floor(csDone()/2):''}）。</small></div><div style="width:32%">${pic(region)}</div></div>
-<div class="deck">${Array.from({length:5},(_,j)=>{let n=region*5+j,st=r.best71[n]||0,canSweep=n<r.clear&&st>=3;return '<div style="display:flex;flex-direction:column">'+btn('go'+n,pic(enemy(n))+(n+1)+' · '+mobs[enemy(n)]+'<br>'+(n<r.clear?('★'.repeat(st)+' 重温'):n>r.clear||progDone()<region*10?'未开放':energy71()?'挑战':'体力不足'),!energy71()||n>r.clear||progDone()<region*10,n===r.clear)+(canSweep?'<button class="sweep90" data-act="sweep'+n+'" '+(energy71()?'':'disabled')+'>⚡ 一键扫荡 · 体力−1</button>':'')+'</div>'}).join('')}</div>
-<small>组队上限 5 人。第 3、6、9 等回合 Boss 强击。首通获得积分、金币、经验书、突破石与随机装备。</small>`
+const enemy=n=>{let ch=Math.floor(n/5);return n%5===4?(ch<6?ch:9+(ch-6)):6+(n%5)%3}
+const chapBoss95=ch=>ch<6?ch:9+(ch-6)
+const chapDesc95=['河道木桥 · 熟悉走位','城垒攻防 · 善用掩体','冰河纵横 · 飞行奇袭','星塔密林 · 闪避博弈','深渊重兵 · 集火突破','永夜终章 · 全军决战','⛰ 山崖卡位 · 高地射程+1 & 攻+20%','🔥 熔岩阻隔 · 魔能炸药桶连锁爆破','✦ 成对传送阵 · 月光圣泉争夺战','⚙ 全地形综合 · 哈兰彩蛋齿轮终战']
+const TERRAIN_INFO95={
+  '地':'平地 · 正常通行',
+  '林':'密林 · 闪避 +20%',
+  '城':'城垒 · 防御 +18',
+  '河':'河流 · 仅飞行可越过',
+  '桥':'木桥 · 跨河通道',
+  '箱':'宝箱 · 踩上首胜 +50 金',
+  '山':'山崖 · 阻挡地面（飞行可飞越）',
+  '高':'高地 · 攻 +20% · 射程 +1',
+  '泉':'圣泉 · 回合初 +15% 血 / +1 能量',
+  '火':'熔岩 · 地面移耗 2 · 回合灼烧 10%',
+  '阵':'传送阵 · 踏入瞬移至另一端',
+  '桶':'炸药桶 · 攻击引爆 2 格巨额真伤（可连锁）'
 }
-const stories=['计算器失踪案｜绯娜：它们偷走了计算器！｜艾琳：追！我可不想手算三角函数。','王城的负号｜守卫：今天只准正数入城。｜绯娜：那我们把你移到等号另一边。','冰湖制动测试｜芙洛拉：谁说摩擦力可以忽略？｜艾琳：刚滑进湖里那位。','星塔的切线｜艾琳：弓箭走的是抛物线。｜绯娜：那我为什么还得求导？','深渊补考日｜女皇：交卷，最后三十秒！｜芙洛拉：先检查单位！','永夜的证明｜绯娜：这回不用计算器了。｜艾琳：因为你终于记住公式了？｜绯娜：因为我把电池装反了。'],jobs=['原职','圣盾骑士','星辉术士','飞翼游侠']
+const TCHAR95={'.':'地','F':'林','C':'城','~':'河','=':'桥','$':'箱','#':'山','^':'高','+':'泉','!':'火','@':'阵','B':'桶'}
+function parseMap95(rows){
+  let out=[]
+  for(let r=0;r<8;r++){let line=rows[r]||'..........';for(let c=0;c<10;c++)out.push(TCHAR95[line[c]]||'地')}
+  return out
+}
+
+// 20 Handcrafted Maps for Chapters 7-10 (Stages 31-50, indices 0..19)
+const maps95=[
+  // === CHAPTER 7: 风蚀峡谷 (Stages 31-35) — Cliffs & High Ground ===
+  {name:'一线天隘口',tip:'占领两侧「高」地获得射程 +1 与攻 +20%，骑士堵住中间山道！',goal:'all',rows:[
+    '....^^....',
+    '.##....##.',
+    '.#..CC..#.',
+    '###=~~=###',
+    '.#^....^#.',
+    '..F....F..',
+    '...$..$...',
+    '..........'
+  ]},
+  {name:'双峰对峙',tip:'左右高地互成掎角，飞行角色可直越河流偷袭敌方高台！',goal:'all',rows:[
+    '.^^....^^.',
+    '.^F....F^.',
+    '~~~=##=~~~',
+    '....##....',
+    '.^C....C^.',
+    '.^..$...^.',
+    '....F.....',
+    '..........'
+  ]},
+  {name:'回字古堡',tip:'城墙切出内外两圈，抢占中央「泉」水可持续回血蓄大招！',goal:'all',rows:[
+    '....^^....',
+    '.###..###.',
+    '.#C....C#.',
+    '.#..++..#.',
+    '.#^.##.^#.',
+    '.#..$...#.',
+    '..........',
+    '..........'
+  ]},
+  {name:'断崖伏击',tip:'【坚守 6 回合】依托高地与城垒守住 6 回合即胜（全灭亦可提前过关）！',goal:'hold',hold:6,rows:[
+    'F........F',
+    '..#....#..',
+    '~.#.^^.#.~',
+    '~=#.++.#=~',
+    '..C....C..',
+    '.^^....^^.',
+    '...$..$...',
+    '..........'
+  ]},
+  {name:'苍穹风龙 · 峡谷决战',tip:'Boss 苍穹风龙可飞越山崖！务必抢占两侧高台集火压制。',goal:'boss',rows:[
+    '...^^^^...',
+    '.##.++.##.',
+    '.#F....F#.',
+    '##..CC..##',
+    '.^..##..^.',
+    '.^.$..$.^.',
+    '..........',
+    '..........'
+  ]},
+
+  // === CHAPTER 8: 熔火锻炉 (Stages 36-40) — Magma & Chain-Reaction Barrels ===
+  {name:'烈焰引信',tip:'点击射程内的「桶」引爆！对 2 格内所有敌军造成巨额真伤并连锁引爆！',goal:'all',rows:[
+    '....CC....',
+    '..B....B..',
+    '.!!.B..!!.',
+    '....!!....',
+    '.^..B...^.',
+    '..F.$..F..',
+    '..........',
+    '..........'
+  ]},
+  {name:'黑曜石桥',tip:'双桥横跨熔岩河，等敌军踏上桥头立刻打爆炸药桶！',goal:'all',rows:[
+    '..^....^..',
+    '.B..CC..B.',
+    '!!=!!!!=!!',
+    '!!=B..B=!!',
+    '..^....^..',
+    '.F..$...F.',
+    '..........',
+    '..........'
+  ]},
+  {name:'铁砧熔池',tip:'中央熔岩池旁堆着三连炸药桶，配合圣泉把敌军引过来一波全炸！',goal:'all',rows:[
+    '....B.....',
+    '.C..!!.C..',
+    '..B!!!!B..',
+    '.+..!!..+.',
+    '..^....^..',
+    '...$..$...',
+    '..........',
+    '..........'
+  ]},
+  {name:'火海突围',tip:'地面单位进熔岩消耗 2 点移动且回合灼烧，用飞行或绕行高地破局！',goal:'all',rows:[
+    '..^....^..',
+    '.!.B..B.!.',
+    '!!.#..#.!!',
+    '..B.++.B..',
+    '.!.^..^.!.',
+    '....$.....',
+    '..........',
+    '..........'
+  ]},
+  {name:'熔核巨神 · 锻炉终战',tip:'【斩首行动】引爆殿前炸药桶重创熔核巨神，击杀 Boss 即刻获胜！',goal:'boss',rows:[
+    '...C^^C...',
+    '..B....B..',
+    '.!!.##.!!.',
+    '.^..BB..^.',
+    '..+....+..',
+    '...$..$...',
+    '..........',
+    '..........'
+  ]},
+
+  // === CHAPTER 9: 星轨迷城 (Stages 41-45) — Teleporters & Moonlight Springs ===
+  {name:'双子折跃门',tip:'踏上发光「阵」可直接瞬移到地图另一端的「阵」，奇袭敌军后排！',goal:'all',rows:[
+    '..@....^..',
+    '.###..###.',
+    '..C....C..',
+    '###....###',
+    '..+....+..',
+    '.F..$...@.',
+    '..........',
+    '..........'
+  ]},
+  {name:'圣泉争夺战',tip:'中央三座月光圣泉每回合回血 +15% 并 +1 能量，抢下来稳赢！',goal:'all',rows:[
+    '....^^....',
+    '.#..CC..#.',
+    '..+.++.+..',
+    '~#......#~',
+    '~=.@..@.=~',
+    '...$..$...',
+    '..........',
+    '..........'
+  ]},
+  {name:'镜像星廊',tip:'宽阔星河隔开南北，既可强渡木桥，也可踩传送阵空降北岸！',goal:'all',rows:[
+    '.^..CC..^.',
+    '..@....+..',
+    '~~=~~~~=~~',
+    '~~=~~~~=~~',
+    '..+....@..',
+    '.^..$...^.',
+    '..........',
+    '..........'
+  ]},
+  {name:'虚空斩首',tip:'【斩首行动】敌方前排密集，善用传送阵直跳高地秒杀主将！',goal:'boss',rows:[
+    '...^CC^...',
+    '.@..++..#.',
+    '.###..###.',
+    '..F....F..',
+    '..^....^..',
+    '....$...@.',
+    '..........',
+    '..........'
+  ]},
+  {name:'星穹裁决者 · 星环圣殿',tip:'星河环绕圣殿，左右双圣泉续航 + 传送阵包抄，击败星穹裁决者！',goal:'boss',rows:[
+    '...^^^^...',
+    '.~..++..~.',
+    '.~@.CC.@~.',
+    '~~=....=~~',
+    '.+..##..+.',
+    '...$..$...',
+    '..........',
+    '..........'
+  ]},
+
+  // === CHAPTER 10: 齿轮时钟殿 (Stages 46-50) — Grand Combined Mechanics & Harlan Easter Egg ===
+  {name:'发条前庭',tip:'齿轮殿首战：高地视野 + 炸药桶开路，体验立体组合技！',goal:'all',rows:[
+    '..^....^..',
+    '.#.B..B.#.',
+    '..C.##.C..',
+    '.^..++..^.',
+    '..B....B..',
+    '...$..$...',
+    '..........',
+    '..........'
+  ]},
+  {name:'摆轮迷宫',tip:'熔岩摆轮封锁中路，利用传送阵与圣泉在两翼拉扯输出！',goal:'all',rows:[
+    '.@..^^..+.',
+    '..!!..!!..',
+    '.#..CC..#.',
+    '..!!..!!..',
+    '.+..$...@.',
+    '..^....^..',
+    '..........',
+    '..........'
+  ]},
+  {name:'青铜要塞',tip:'【坚守 7 回合】依托高台与圣泉固守青铜要塞，适时引爆桶清场！',goal:'hold',hold:7,rows:[
+    'B........B',
+    '.!!.##.!!.',
+    '..B.^^.B..',
+    '.C..++..C.',
+    '.#..^^..#.',
+    '...$..$...',
+    '..........',
+    '..........'
+  ]},
+  {name:'逆时突袭',tip:'【斩首行动】传送阵直达敌阵侧翼炸药桶旁，两回合闪电斩首！',goal:'boss',rows:[
+    '...^CC^...',
+    '.@.B..B.#.',
+    '##.!!!!.##',
+    '..+....+..',
+    '.^..$...@.',
+    '..........',
+    '..........',
+    '..........'
+  ]},
+  {name:'时计主宰 · 终焉零点',tip:'终极全地形大决战：高地、圣泉、熔岩、传送阵、炸药桶齐开，击溃时计主宰！',goal:'boss',rows:[
+    '..^^CC^^..',
+    '.@B.++.B#.',
+    '!!..##..!!',
+    '.^..BB..^.',
+    '.+..$...@.',
+    '..F....F..',
+    '..........',
+    '..........'
+  ]}
+]
+
+// 8 Endless Star Tower Arena Templates + 6 Tactical Affixes
+const towerMaps95=[
+  {name:'高台双壁',rows:['.^^....^^.','.#..CC..#.','.#.B..B.#.','..+....+..','.^..##..^.','...$..$...','..........','..........']},
+  {name:'爆桶熔廊',rows:['...C^^C...','..B.!!.B..','.!!B..B!!.','..+....+..','.^..B...^.','...$..$...','..........','..........']},
+  {name:'星门折跃',rows:['.@..^^..#.','.###..###.','..C.++.C..','~~=~~~~=~~','..+....@..','.^..$...^.','..........','..........']},
+  {name:'圣泉堡垒',rows:['....^^....','.C..++..C.','.#B....B#.','..+.##.+..','.^......^.','...$..$...','..........','..........']},
+  {name:'时钟十字',rows:['..^B..B^..','.!!.##.!!.','.@..++..@.','.!!.##.!!.','..^.$..^..','..........','..........','..........']},
+  {name:'天空断桥',rows:['.^^.CC.^^.','~~~=~~=~~~','..B.++.B..','~~~=~~=~~~','.^..$...^.','..F....F..','..........','..........']},
+  {name:'熔崖要冲',rows:['...^^^^...','.!.B..B.!.', '.###..###.','.+..CC..+.','.!..$...!.','..^....^..','..........','..........']},
+  {name:'终焉棋盘',rows:['.@^.CC.^#.','..B.!!.B..','.#..++..#.','..B.!!.B..','.+..$...@.','..^....^..','..........','..........']}
+]
+const towerAffix95=[
+  {id:'high',name:'高地狙击',desc:'高地攻 +30% 且暴击 +35%'},
+  {id:'barrel',name:'爆桶狂欢',desc:'炸药桶伤害 +40%，地图额外加桶'},
+  {id:'warp',name:'折跃奇袭',desc:'踏入传送阵后不耗移动（每回合 1 次）'},
+  {id:'spring',name:'圣泉涌动',desc:'圣泉回血翻倍至 30% + 2 能量'},
+  {id:'boss',name:'斩首试炼',desc:'增援较多，但击杀 Boss 立刻胜利！'},
+  {id:'swift',name:'疾风破阵',desc:'我方全员移动力 +1，Boss 每 2 回合强击'}
+]
+
+function world(){
+let r=s.r,tw=towerState95(),need=chapNeed95(region),tboss=chapBoss95(region),twOpen=r.clear>=30,twFree=towerFreeLeft95(),twAff=towerAffix95[(tw.floor-1)%towerAffix95.length],twArena=towerMaps95[(tw.floor-1)%towerMaps95.length],twCan=twFree>0||energy71()>0
+return `${history71()}<p>远征进度　${r.clear} / ${TOTAL_STAGES95}　·　${r.team.map(i=>names[i]+'·C'+conOf(i)).join(' / ')}</p>${lands.map((x,j)=>btn('map'+j,(j>=6?'✦ ':'')+x,false,j===region)).join('')}
+<div class="banner"><div><small>CHAPTER ${String(region+1).padStart(2,'0')}　·　${lands[region]}</small><strong>${mobs[tboss]}</strong><br>${chapDesc95[region]||''}<small>掌握 ${need} 题开启本章，按顺序通关。<br>当前进度 ${progDone()} 题（12.18：${done()}${csDone()?' + Core 折算 +'+Math.floor(csDone()/2):''}）。</small></div><div style="width:32%">${pic(tboss)}</div></div>
+<div class="deck">${Array.from({length:5},(_,j)=>{let n=region*5+j,st=r.best71[n]||0,canSweep=n<r.clear&&st>=3,md=n>=30?maps95[n-30]:null,tag=md?(md.goal==='boss'?' · 斩首':md.goal==='hold'?' · 坚守':''):'';return '<div style="display:flex;flex-direction:column">'+btn('go'+n,pic(enemy(n))+(n+1)+' · '+(md?md.name:mobs[enemy(n)])+'<br>'+(n<r.clear?('★'.repeat(st)+' 重温'+tag):n>r.clear||progDone()<need?'未开放'+tag:energy71()?'挑战'+tag:'体力不足'),!energy71()||n>r.clear||progDone()<need,n===r.clear)+(canSweep?'<button class="sweep90" data-act="sweep'+n+'" '+(energy71()?'':'disabled')+'>⚡ 一键扫荡 · 体力−1</button>':'')+'</div>'}).join('')}</div>
+<div class="tower95">
+  <div class="tower95-head">
+    <div><small style="color:#c4b5fd;letter-spacing:.08em">ENDLESS STAR TOWER · 无限地形试炼</small><br><strong style="font-size:18px;color:#fff">✦ 无尽星塔 · 第 ${tw.floor} 层</strong> <span class="obj95 tower">最高纪录 ${tw.best} 层</span></div>
+    <div>${twOpen?btn('towerGo95','⚔ 挑战第 '+tw.floor+' 层'+(twFree?'（今日免费）':' · 体力−1'),!twCan,true)+(tw.best>0?btn('towerReplay95','重温第 '+tw.best+' 层',!twCan):''):'<small style="color:#cbd5e1">通关第 30 关「永夜神殿」后解锁</small>'}</div>
+  </div>
+  <div class="tower95-tags">
+    <span class="tower95-tag">🗺 地形：${twArena.name}</span>
+    <span class="tower95-tag">⚡ 词缀：${twAff.name}（${twAff.desc}）</span>
+    <span class="tower95-tag">🎁 今日免费：${twFree} / 2 次</span>
+    <span class="tower95-tag">🏆 每 5 层首破：+160 积分 · 3 石 · 6 星尘 · 4–5★ 装备</span>
+  </div>
+</div>
+<small>组队上限 5 人。第 7–10 章为 20 张全新手工立体地形图（高地/山崖/圣泉/熔岩/传送阵/炸药桶）。首通获积分、金币、经验书、突破石与随机装备。</small>`
+}
+const stories=[
+  '计算器失踪案｜绯娜：它们偷走了计算器！｜艾琳：追！我可不想手算三角函数。',
+  '王城的负号｜守卫：今天只准正数入城。｜绯娜：那我们把你移到等号另一边。',
+  '冰湖制动测试｜芙洛拉：谁说摩擦力可以忽略？｜艾琳：刚滑进湖里那位。',
+  '星塔的切线｜艾琳：弓箭走的是抛物线。｜绯娜：那我为什么还得求导？',
+  '深渊补考日｜女皇：交卷，最后三十秒！｜芙洛拉：先检查单位！',
+  '永夜的证明｜绯娜：这回不用计算器了。｜艾琳：因为你终于记住公式了？｜绯娜：因为我把电池装反了。',
+  '风蚀峡谷的制高点｜哈兰·埃里森：站上高地射程加一格、攻击加两成——谁先抢到谁说了算。｜拜伦：正合我意，让风替我们量距离。',
+  '熔火锻炉的连锁反应｜布莱克：火药桶旁挤了三个敌人！｜雪莱·西风：一发点燃，帮他们算算 2 格爆炸半径。',
+  '星轨迷城的折跃点｜柯勒律治：踩进发光传送阵，就能绕到山崖背后奇袭！｜华兹华斯：先占住月光圣泉，每回合白嫖回血和能量。',
+  '齿轮时钟殿的零点｜哈兰·埃里森：欢迎来到我的主场——高地、熔岩、传送阵、炸药桶全开。｜艾莉西亚：全员准备，冲向终焉指针！'
+],jobs=['原职','圣盾骑士','星辉术士','飞翼游侠']
 const X=p=>p%10,Y=p=>Math.floor(p/10),dist=(p,q)=>Math.abs(X(p)-X(q))+Math.abs(Y(p)-Y(q)),cells=Array.from({length:80},(_,i)=>i),live=()=>[...f.team,...f.bad].filter(u=>u.h),at=p=>live().find(u=>u.p===p),who=()=>f.team[f.sel],job=i=>s.r.jobs[i]||0
+function effRange95(u){return u.range+(f&&f.terrain&&f.terrain[u.p]==='高'?1:0)}
+function safeTile95(terrain,pref,used,fly){
+  const ok=p=>p>=0&&p<80&&!used.has(p)&&terrain[p]!=='桶'&&terrain[p]!=='火'&&terrain[p]!=='阵'&&(fly||(terrain[p]!=='河'&&terrain[p]!=='山'))
+  if(ok(pref)){used.add(pref);return pref}
+  for(let d=1;d<=14;d++)for(let p of cells)if(dist(p,pref)===d&&ok(p)){used.add(p);return p}
+  for(let p of cells)if(!used.has(p)&&terrain[p]!=='桶'){used.add(p);return p}
+  return pref
+}
 function start(n){
-let m=enemy(n),party=s.r.team.slice()
+let m=enemy(n),party=s.r.team.slice(),md=n>=30?maps95[n-30]:null
 for(let i of [9,10,16])if(party.length<3&&!party.includes(i))party.push(i)
+let terrain=md?parseMap95(md.rows):cells.map(p=>Y(p)===3?([2,7,4+n%2].includes(X(p))?'桥':'河'):[41,58].includes(p)?'城':[46,51].includes(p)?'箱':(p*7+n)%11<2?'林':'地')
+let used=new Set()
+let allyPref=md&&md.allyP?md.allyP:[64,63,65,72,77]
 let team=party.map((i,j)=>{
 let a=stats(i),t=job(i),fly=t===3||[2,8].includes(i)
-return {...a,name:names[i],p:[64,63,65,72,77][j],fly,mov:fly?5:t===1?3:4,range:t===2?4:t===3||[4,16].includes(i)||'咒疗'.includes(types[i])?3:1,def:a.def+(t===1?28:0),atk:Math.round(a.atk*(t?1.18:1))}
+return {...a,name:names[i],p:safeTile95(terrain,allyPref[j]??(70+j),used,fly),fly,mov:fly?5:t===1?3:4,range:t===2?4:t===3||[4,16].includes(i)||'咒疗'.includes(types[i])?3:1,def:a.def+(t===1?28:0),atk:Math.round(a.atk*(t?1.18:1))}
 })
-let bad=Array.from({length:5+Math.floor(n/4)},(_,j)=>{
-let boss=!j&&m<6,i=j?6+(n+j)%3:m,max=Math.round((82+n*12)*(boss?2.3:1))
-return {i,boss,bad:true,name:mobs[i],p:[4,11,18,22,27,15,1,8,20,29,13,16][j],max,h:max,atk:Math.round((29+n*3)*(boss?1.5:1)),def:3+n,mov:i===7?4:2,range:i===7||i===3?2:1,fly:i===7||i===2}
+let foePref=md&&md.foeP?md.foeP:[4,11,18,22,27,15,1,8,20,29,13,16]
+let count=Math.min(12,5+Math.floor(n/4))
+let bad=Array.from({length:count},(_,j)=>{
+let boss=!j&&(isBossMob95(m)||(md&&md.goal==='boss')),i=j?6+(n+j)%3:(boss?chapBoss95(Math.floor(n/5)):m)
+let max=Math.round((82+n*13)*(boss?2.35:1)),fly=i===7||i===2||i===9,rng=i===7||i===3||i===9||i===11||i===12?2:1
+return {i,boss,bad:true,name:mobs[i],p:safeTile95(terrain,foePref[j]??(j+2),used,fly),max,h:max,atk:Math.round((29+n*3.1)*(boss?1.5:1)),def:3+n,mov:fly?4:2,range:rng,fly}
 })
-let terrain=cells.map(p=>Y(p)===3?([2,7,4+n%2].includes(X(p))?'桥':'河'):[41,58].includes(p)?'城':[46,51].includes(p)?'箱':(p*7+n)%11<2?'林':'地')
-f={n,m,team,bad,terrain,sel:0,round:1,log:[],intro:true,loot:0}
+f={n,m,team,bad,terrain,sel:0,round:1,log:[],intro:true,loot:0,goal:md?md.goal:'all',hold:md&&md.hold?md.hold:6,stageName:md?md.name:'',stageTip:md?md.tip:'',tower:0,affix:''}
 }
+function startTower95(floor){
+let fl=Math.max(1,floor),arena=towerMaps95[(fl-1)%towerMaps95.length],aff=towerAffix95[(fl-1)%towerAffix95.length]
+let terrain=parseMap95(arena.rows)
+if(aff.id==='barrel'){for(let p of [24,25,34,35,44,45])if(terrain[p]==='地')terrain[p]='桶'}
+let party=s.r.team.slice()
+for(let i of [9,10,16])if(party.length<3&&!party.includes(i))party.push(i)
+let used=new Set()
+let team=party.map((i,j)=>{
+let a=stats(i),t=job(i),fly=t===3||[2,8].includes(i)
+return {...a,name:names[i],p:safeTile95(terrain,[64,63,65,72,77][j],used,fly),fly,mov:(fly?5:t===1?3:4)+(aff.id==='swift'?1:0),range:t===2?4:t===3||[4,16].includes(i)||'咒疗'.includes(types[i])?3:1,def:a.def+(t===1?28:0),atk:Math.round(a.atk*(t?1.18:1))}
+})
+let bossId=[9,10,11,12,5,4,3,2][(fl-1)%8],milestone=fl%5===0
+let count=Math.min(11,6+Math.floor(fl/3)+(aff.id==='boss'?2:0))
+let scaleN=28+fl*2.4
+let bad=Array.from({length:count},(_,j)=>{
+let boss=!j&&(milestone||aff.id==='boss'||fl%2===0),i=j?6+(fl+j)%3:bossId
+let max=Math.round((88+scaleN*13)*(boss?2.4:1)),fly=i===7||i===2||i===9,rng=i===7||i===3||i===9||i===11||i===12?2:1
+return {i,boss,bad:true,name:mobs[i],p:safeTile95(terrain,[4,11,18,22,27,15,1,8,20,29,13,16][j],used,fly),max,h:max,atk:Math.round((31+scaleN*3.1)*(boss?1.5:1)),def:6+Math.floor(scaleN),mov:fly?4:2,range:rng,fly}
+})
+f={n:49,m:bossId,team,bad,terrain,sel:0,round:1,log:[],intro:true,loot:0,goal:aff.id==='boss'?'boss':'all',hold:6,stageName:arena.name,stageTip:'词缀【'+aff.name+'】：'+aff.desc,tower:fl,affix:aff.id,affixObj:aff}
+}
+function stepCost95(u,v){return !u.fly&&f.terrain[v]==='火'?2:1}
 function walk(u){
-let q=[u.p],ds=new Map([[u.p,0]])
-for(let p of q)for(let v of [p+1,p-1,p+10,p-10]){
-if(v<0||v>79||dist(p,v)!==1||ds.has(v)||at(v)||(!u.fly&&f.terrain[v]==='河'))continue
-ds.set(v,ds.get(p)+1);q.push(v)}
+let ds=new Map([[u.p,0]]),q=[u.p]
+while(q.length){
+  q.sort((a,b)=>ds.get(a)-ds.get(b))
+  let p=q.shift(),d=ds.get(p)
+  for(let v of [p+1,p-1,p+10,p-10]){
+    if(v<0||v>79||dist(p,v)!==1||at(v)||f.terrain[v]==='桶')continue
+    if(!u.fly&&(f.terrain[v]==='河'||f.terrain[v]==='山'))continue
+    let nd=d+stepCost95(u,v)
+    if(!ds.has(v)||nd<ds.get(v)){ds.set(v,nd);q.push(v)}
+  }
+}
 return ds
 }
 function choices(u){return u.used||u.moved||f.end?[]:[...walk(u)].filter(([p,d])=>d&&d<=u.mov).map(a=>a[0])}
-function log4(t){f.log.unshift(t);f.log.length=Math.min(5,f.log.length)}
+function log4(t){f.log.unshift(t);f.log.length=Math.min(6,f.log.length)}
 function move4(u,p){u.p=p;u.moved=true
-if(!u.bad&&f.terrain[p]==='箱'){f.terrain[p]='地';f.loot+=50;log4('找到宝箱，首胜结算 +50 金')}}
+if(!u.bad&&f.terrain[p]==='箱'){f.terrain[p]='地';f.loot+=50;log4('找到宝箱，首胜结算 +50 金')}
+if(f.terrain[p]==='阵'){
+  let other=f.terrain.findIndex((t,idx)=>t==='阵'&&idx!==p)
+  if(other>=0&&!at(other)){
+    u.p=other
+    log4('✦ '+u.name+' 踏入星轨传送阵，折跃至 ('+(X(other)+1)+','+(Y(other)+1)+')！')
+    try{startSound();bell([523,784,1047])}catch{}
+    if(!u.bad&&f.affix==='warp'&&!u.warped95){u.warped95=true;u.moved=false;log4('⚡ 折跃奇袭：'+u.name+' 本回合可再移动一次！')}
+  }
+}
+if(!u.bad&&f.terrain[u.p]==='高')log4('⛰ '+u.name+' 占据高地！攻 +20% · 射程 +1')
+}
 function aura(u){return !u.bad&&f.team.some(v=>v.h&&dist(u.p,v.p)===1&&(s.r.bond[u.i]||s.r.bond[v.i]))}
+function bossBurst95(u){return u.boss&&(f.affix==='swift'?f.round%2===0:f.round%3===0)}
 function forecast(u,v,k){
-let land=f.terrain[v.p],cu=u.bad?0:conOf(u.i),crit=u.bad?5:12+(duo8(18,19)?15:0)+conCrit92(u.i),hit=(u.bad?90:100)-(land==='林'?20:0)
+let land=f.terrain[v.p],uLand=f.terrain[u.p],cu=u.bad?0:conOf(u.i)
+let hiAtk=uLand==='高'?(f.affix==='high'?1.3:1.2):1
+let hiCrit=uLand==='高'&&f.affix==='high'?35:0
+let crit=(u.bad?5:12+(duo8(18,19)?15:0)+conCrit92(u.i))+hiCrit,hit=(u.bad?90:100)-(land==='林'?20:0)
 let cMul=u.bad?1:(k===1&&cu>=3?1.2:k===2?(cu>=6?1.45:cu>=5?1.25:1):1)
-let dmg=Math.max(4,Math.round(u.atk*cMul*(!u.bad&&k&&duo8(18,19,22)?1.25:1)*(k===2?3.2:k===1?1.6:1)*(aura(u)?1.2:1)*(u.boss&&f.round%3===0?1.6:1)-v.def-(land==='城'?18:0)))
+let dmg=Math.max(4,Math.round(u.atk*hiAtk*cMul*(!u.bad&&k&&duo8(18,19,22)?1.25:1)*(k===2?3.2:k===1?1.6:1)*(aura(u)?1.2:1)*(bossBurst95(u)?1.6:1)-v.def-(land==='城'?18:0)))
 return {hit,crit,dmg}
+}
+function blastDmg95(){return Math.round((95+(f.tower?f.tower*16:f.n*12))*(f.affix==='barrel'?1.4:1))}
+function detonate95(u,startP){
+let q=[startP],seen=new Set([startP]),dmg=blastDmg95(),kills=0,hits=0,chains=0
+while(q.length){
+  let bp=q.shift()
+  if(f.terrain[bp]!=='桶')continue
+  f.terrain[bp]='火';chains++
+  for(let v of f.bad)if(v.h&&dist(v.p,bp)<=2){
+    let real=Math.min(dmg,v.h);v.h-=real;hits++;if(!u.bad)u.points=(u.points||0)+real
+    if(!v.h)kills++
+  }
+  for(let p of cells)if(f.terrain[p]==='桶'&&!seen.has(p)&&dist(p,bp)<=2){seen.add(p);q.push(p)}
+}
+u.en=Math.min(3,(u.en||0)+1)
+log4('💥 '+u.name+' 引爆'+(chains>1?chains+' 连':'')+'炸药桶！命中 '+hits+' 敌（每目标 −'+dmg+' 真伤'+(kills?'，击杀 '+kills+' 敌':'')+'）')
+flash('💥 '+(chains>1?chains+' 连连锁爆破！':'炸药桶引爆！')+'真伤 −'+dmg+(kills?' · 击败 '+kills+' 敌！':''))
+try{startSound();bell([196,262,392,523])}catch{}
+setTimeout(()=>{let g=sky.querySelector('#grid4');if(g){g.classList.remove('shake90');void g.offsetWidth;g.classList.add('shake90')}},20)
 }
 function strike(u,v,k){
 let {hit,crit,dmg}=forecast(u,v,k),isCrit=false,n=0
@@ -10625,9 +11043,12 @@ u.en=k===2?0:Math.min(3,(u.en||0)+1)
 }
 function finish4(){
 if(f.end)return true
-let win=!f.bad.some(v=>v.h)
+let allDead=!f.bad.some(v=>v.h)
+let bossDead=f.goal==='boss'&&!f.bad.some(v=>v.h&&v.boss)
+let held=f.goal==='hold'&&f.round>f.hold&&f.team.some(u=>u.h)
+let win=allDead||bossDead||held
 if(!win&&f.team.some(u=>u.h)&&f.round<=45)return false
-stop();f.end=true;f.win=win;f.note=win?'重温完成':'整备后再试，未消耗资源'
+stop();f.end=true;f.win=win;f.note=win?(bossDead?'斩首行动成功！':held?'坚守阵地成功！':'重温完成'):'整备后再试，未消耗资源'
 if(win)settle71()
 return true
 }
@@ -10636,22 +11057,49 @@ let foes=(u.bad?f.team:f.bad).filter(v=>v.h)
 if(!foes.length)return
 let ds=walk(u),best=Infinity,dest=u.p
 if(!u.moved)for(let [p,d] of ds)for(let v of foes){
-let score=Math.max(0,dist(p,v.p)-u.range)*100+d
+let rng=u.range+(f.terrain[p]==='高'?1:0)
+let tBonus=(f.terrain[p]==='高'?-20:0)+(f.terrain[p]==='泉'&&u.h<u.max*.85?-18:0)+(!u.fly&&f.terrain[p]==='火'?40:0)
+let score=Math.max(0,dist(p,v.p)-rng)*100+d*2+tBonus
 if(score<best){best=score;dest=p}}
-if(dest!==u.p&&best>=100){
-let step=dest
-while(ds.get(step)>u.mov)step=[step+1,step-1,step+10,step-10].find(v=>ds.get(v)===ds.get(step)-1&&dist(v,step)===1)
+if(dest!==u.p&&ds.get(dest)>u.mov){
+let step=dest,guard=0
+while(ds.get(step)>u.mov&&guard++<80){
+  let prev=[step+1,step-1,step+10,step-10].find(v=>ds.has(v)&&dist(v,step)===1&&ds.get(v)+stepCost95(u,step)===ds.get(step))
+  if(prev===undefined)break;step=prev
+}
 dest=step}
-if(dest!==u.p)move4(u,dest)
-let v=foes.filter(v=>dist(v.p,u.p)<=u.range).sort((a,b)=>a.h-b.h)[0]
+if(dest!==u.p&&ds.get(dest)<=u.mov)move4(u,dest)
+let rng=effRange95(u)
+// Smart hero auto-battle: detonate a barrel if it hits >=2 enemies or a Boss!
+if(!u.bad){
+  let bHit=cells.filter(p=>f.terrain[p]==='桶'&&dist(p,u.p)<=rng).map(p=>({p,cnt:f.bad.filter(e=>e.h&&dist(e.p,p)<=2).length,hasBoss:f.bad.some(e=>e.h&&e.boss&&dist(e.p,p)<=2)})).sort((a,b)=>(b.cnt+(b.hasBoss?2:0))-(a.cnt+(a.hasBoss?2:0)))[0]
+  if(bHit&&(bHit.cnt>=2||bHit.hasBoss)){detonate95(u,bHit.p);u.used=true;return}
+}
+let v=foes.filter(v=>dist(v.p,u.p)<=rng).sort((a,b)=>(f.goal==='boss'&&!u.bad?(Number(b.boss)-Number(a.boss)):0)||(a.h-b.h))[0]
 if(v)strike(u,v,u.bad?0:u.en===3?2:u.cd?0:1)
 u.used=true
 }
 function duo8(...ids){return ids.every(i=>f.team.some(u=>u.i===i&&u.h))}
+function turnTick95(units,isAlly){
+  for(let u of units)if(u.h){
+    let t=f.terrain[u.p]
+    if(t==='泉'){
+      let pct=isAlly?(f.affix==='spring'?.3:.15):.1
+      let heal=Math.ceil(u.max*pct);u.h=Math.min(u.max,u.h+heal)
+      if(isAlly)u.en=Math.min(3,(u.en||0)+(f.affix==='spring'?2:1))
+      log4('💧 月光圣泉：'+u.name+' +'+(heal)+' HP'+(isAlly?' · +'+(f.affix==='spring'?2:1)+' 能量':''))
+    }else if(t==='火'&&!u.fly){
+      let burn=Math.max(12,Math.round(u.max*.1));u.h=Math.max(0,u.h-burn)
+      log4('🔥 熔岩灼烧：'+u.name+' −'+burn+(u.h?'':' · 倒下'))
+    }
+  }
+}
 function enemyPhase(){
+turnTick95(f.bad,false);if(finish4())return
 for(let v of f.bad)if(v.h){v.moved=false;ai4(v);if(finish4())return}
-f.round++;if(finish4())return; if(duo8(20,21))for(let u of f.team)if(u.h)u.h=Math.min(u.max,u.h+Math.ceil(u.max*.08))
-for(let u of f.team){u.used=u.moved=false;u.cd=Math.max(0,u.cd-1)}
+f.round++;if(finish4())return;if(duo8(20,21))for(let u of f.team)if(u.h)u.h=Math.min(u.max,u.h+Math.ceil(u.max*.08))
+turnTick95(f.team,true);if(finish4())return
+for(let u of f.team){u.used=u.moved=false;u.warped95=false;u.cd=Math.max(0,u.cd-1)}
 f.sel=f.team.findIndex(u=>u.h);f.target=null;log4('第 '+f.round+' 回合 · 我方行动')
 }
 function next4(){
@@ -10660,29 +11108,37 @@ f.target=null;f.sel=f.team.findIndex(v=>v.h&&!v.used)
 if(f.sel<0){f.sel=0;enemyPhase()}
 }
 function turn(){
-if(!f||f.end||!energy71())return
+if(!f||f.end||(!f.tower&&!energy71())||(f.tower&&!energy71()&&!towerFreeLeft95()))return
 let u=who();if(u.h&&!u.used)ai4(u);next4()
 }
 function tile4(p){
 let u=who(),v=at(p)
 if(v&&!v.bad&&!v.used){f.sel=f.team.indexOf(v);f.target=null}
 else if(v){f.target=v}
+else if(f.terrain[p]==='桶'){f.target={barrel:true,p,name:'魔能炸药桶',h:1,max:1,range:0,mov:0}}
 else if(choices(u).includes(p)){move4(u,p);f.target=null}
-else log4('该格不可达。选择蓝格，或待机。')
+else log4(TERRAIN_INFO95[f.terrain[p]]||'该格不可达。选择蓝格，或待机。')
 }
 function fight(){
 if(f.win&&f.prize)return victory71()
-let u=who(),v=f.target,ok=v&&v.bad&&dist(u.p,v.p)<=u.range,heal=v&&!v.bad&&types[u.i]==='疗'&&dist(u.p,v.p)<=3,go=choices(u),intro=stories[region].split('｜')
-if(f.intro)return `<div class="banner"><div><small>CHAPTER 0${region+1}　/　${lands[region]}</small><strong>${intro[0]}</strong><p>${intro.slice(1).join('<br>')}</p>${btn('deploy',energy71()?'进入战场 · 胜利扣 1 体力':'体力不足',!energy71(),true)}${btn('back','返回地图')}</div><div style="width:30%">${art(9)}</div></div><p>45 回合内击败所有敌人。队伍不足三人时由见习伙伴支援。</p>① 选我方 → ② 点蓝格移动 → ③ 点红框敌人预览 → ④ 选择攻击或待机。<br>每人独立行动，队员全部行动后敌方反击。可随时开自动战斗。`
-return `<div class="top4"><b>${lands[region]} · ${f.n+1}　${f.end?f.win?'胜利':'撤退':'回合 '+f.round+'/45'}　敌军 ${f.bad.filter(v=>v.h).length}</b>${f.end?btn('rest','前往营地',false,true):btn('auto',timer2?'暂停':'自动战斗')+btn('pass','结束回合',timer2)}${btn('speed93',speed2x?'⚡ 2×':'1×',false,speed2x)}${btn('cinema',cinema?'演出开':'演出关')}${btn('back','地图')}</div>
+let u=who(),v=f.target,rng=effRange95(u),isBarrel=v&&v.barrel&&f.terrain[v.p]==='桶',barrelOk=isBarrel&&dist(u.p,v.p)<=rng,ok=v&&v.bad&&dist(u.p,v.p)<=rng,heal=v&&!v.bad&&!isBarrel&&types[u.i]==='疗'&&dist(u.p,v.p)<=3,go=choices(u)
+let chIdx=f.tower?9:Math.floor(f.n/5),intro=(stories[chIdx]||stories[0]).split('｜'),canEnter=f.tower?(towerFreeLeft95()>0||energy71()>0):energy71()>0
+let goalText=f.goal==='boss'?'🎯 斩首行动：击杀 ♛ Boss 立刻获胜！':f.goal==='hold'?'🛡 坚守阵地：存活满 '+f.hold+' 回合或全灭敌军即胜！':'⚔ 45 回合内击败所有敌人。'
+if(f.intro)return `<div class="banner"><div><small>${f.tower?'ENDLESS STAR TOWER · 第 '+f.tower+' 层':'CHAPTER '+String(chIdx+1).padStart(2,'0')+'　/　'+lands[chIdx]}${f.stageName?' · '+f.stageName:''}</small><strong>${f.tower?'无尽星塔 · '+f.stageName:intro[0]}</strong><p>${f.tower?(f.stageTip||''):intro.slice(1).join('<br>')}${f.stageTip&&!f.tower?'<br><span style="color:#fde68a">💡 '+f.stageTip+'</span>':''}</p>${btn('deploy',canEnter?(f.tower&&towerFreeLeft95()?'进入星塔 · 今日免费（0 体力）':'进入战场 · 胜利扣 1 体力'):'体力不足',!canEnter,true)}${btn('back','返回地图')}</div><div style="width:30%">${art(chIdx>=6?24:9)}</div></div><p>${goalText} 队伍不足三人时由见习伙伴支援。</p>① 选我方 → ② 点蓝格移动 → ③ 点红框敌人或橙框「桶」 → ④ 攻击 / 引爆 / 待机。<br>地形速查：⛰高地(攻+20%/射程+1) · 💧圣泉(回合+15%血/+1能) · 🔥熔岩(移耗2/灼烧) · ✦传送阵(瞬移) · 💥炸药桶(2格连锁真伤)。`
+let goalBadge=f.goal==='boss'?'<span class="obj95 boss">🎯 斩首 Boss 即胜</span>':f.goal==='hold'?'<span class="obj95 hold">🛡 坚守 '+Math.min(f.round,f.hold)+'/'+f.hold+' 回合</span>':''
+let affBadge=f.affixObj?'<span class="obj95 tower">⚡ '+f.affixObj.name+'</span>':''
+let bossPeriod=f.affix==='swift'?2:3
+return `<div class="top4"><b>${f.tower?'无尽星塔 '+f.tower+'F · '+f.stageName:lands[chIdx]+' · '+(f.n+1)+(f.stageName?' '+f.stageName:'')}　${f.end?f.win?'胜利':'撤退':'回合 '+f.round+'/45'}　敌军 ${f.bad.filter(v=>v.h).length}</b>${goalBadge}${affBadge}${f.end?btn('rest','前往营地',false,true):btn('auto',timer2?'暂停':'自动战斗')+btn('pass','结束回合',timer2)}${btn('speed93',speed2x?'⚡ 2×':'1×',false,speed2x)}${btn('cinema',cinema?'演出开':'演出关')}${btn('back','地图')}</div>
 <div class="war"><div><div id="grid4"><div id="land3"></div>${cells.map(p=>{
-let a=at(p),z=f.terrain[p],hot=a?.bad&&dist(p,u.p)<=u.range
-return `<button data-act="tile${p}" aria-label="${p} ${a?.name||z}" class="square ${a===u?'selected':a?.bad?'red':a?'ally':''} ${go.includes(p)?'can':''} ${hot?'hot':''}" ${f.end||timer2?'disabled':''}>${a?`<span class="flat">${a.name.slice(0,2)}</span><i style="width:${90*a.h/a.max}%"></i>${a.boss?'♛':a.used&&!a.bad?'✓':''}`:z==='地'?'':z}</button>`}).join('')}</div>
-<small>蓝格移动 · 红色实框可攻击 · 林闪避 +20% · 城防 +18 · 飞行可过河 · 箱首胜 +50 金</small></div>
-<div class="panel4">${f.end?`<strong>${f.win?'胜利':'撤退'}</strong><p>${f.note}</p><div class="tip90">✎ ${tip90()}</div>`:`<div style="float:right;width:33%">${art(u.i)}</div><b>${u.name} · ${job(u.i)?jobs[job(u.i)]:roles[u.i]}</b><br>HP ${u.h}/${u.max}<br>攻 ${u.atk}　防 ${u.def}<br>移动 ${u.mov}　射程 ${u.range}<br>${'◆'.repeat(u.en)+'◇'.repeat(3-u.en)} ${aura(u)?'羁绊 +20%':''}${duo8(18,19)?'<br><span style="color:#ffdb83;font-size:11px">✦ 诗社暴击 +15%</span>':''}${duo8(20,21)?'<br><span style="color:#86efac;font-size:11px">✦ 湖畔回血 +8%/回合</span>':''}
-${f.bad.some(b=>b.h&&b.boss)?(f.round%3===0?'<br><span class="boss90">⚠ Boss 本回合 1.6× 强击！</span>':f.round%3===2?'<br><span class="boss90 next">⏳ Boss 下回合 1.6× 蓄力</span>':''):''}
-<hr>${v?v.name+'　HP '+v.h+(f.terrain[v.p]==='林'?'<span class="land90">林 · 命中−20%</span>':f.terrain[v.p]==='城'?'<span class="land90">城 · 防御+18</span>':'')+'<br>射程 '+v.range+' · 移动 '+v.mov+'<br>':''}
-${ok?[0,1,2].map(k=>{let a=forecast(u,v,k);return btn('hit'+k,['普攻',skill[u.i],'终极技'][k]+' · '+a.dmg,timer2||k===1&&u.cd||k===2&&u.en<3,k===0)}).join('')+'<br>命中 '+forecast(u,v,0).hit+'% · 暴击 '+forecast(u,v,0).crit+'%':heal?btn('heal','治疗',timer2):v?'目标不在攻击范围内':u.moved?'选红框敌人，或待机':'点蓝格移动或选择目标'}
+let a=at(p),z=f.terrain[p],hot=a?.bad&&dist(p,u.p)<=rng,bhot=z==='桶'&&dist(p,u.p)<=rng
+let tCls=z==='高'?'t-high':z==='泉'?'t-spring':z==='火'?'t-lava':z==='阵'?'t-warp':z==='山'?'t-wall':''
+let sym=z==='地'?'':z==='桶'?'💥':z==='阵'?'✦':z==='泉'?'💧':z==='火'?'🔥':z==='高'?'▲':z==='山'?'⛰':z
+return `<button data-act="tile${p}" title="${TERRAIN_INFO95[z]||z}" aria-label="${p} ${a?.name||z}" class="square ${tCls} ${a===u?'selected':a?.bad?'red':a?'ally':''} ${go.includes(p)?'can':''} ${hot?'hot':''} ${bhot?'barrel-hot':''}" ${f.end||timer2?'disabled':''}>${a?`<span class="flat">${a.name.slice(0,2)}</span><i style="width:${90*a.h/a.max}%"></i>${a.boss?'♛':a.used&&!a.bad?'✓':''}`:sym}</button>`}).join('')}</div>
+<div class="tlegend95"><span>▲高地 攻+20%/射程+1</span><span>⛰山崖 仅飞行越</span><span>💧圣泉 +15%血/+1能</span><span>🔥熔岩 移耗2/灼烧</span><span>✦传送阵 瞬移</span><span>💥炸药桶 2格真伤</span></div></div>
+<div class="panel4">${f.end?`<strong>${f.win?'胜利':'撤退'}</strong><p>${f.note}</p><div class="tip90">✎ ${tip90()}</div>`:`<div style="float:right;width:33%">${art(u.i)}</div><b>${u.name} · ${job(u.i)?jobs[job(u.i)]:roles[u.i]}</b><br>HP ${u.h}/${u.max}<br>攻 ${u.atk}${f.terrain[u.p]==='高'?' <span style="color:#fde68a">▲+'+(f.affix==='high'?30:20)+'%</span>':''}　防 ${u.def}<br>移动 ${u.mov}　射程 ${rng}${f.terrain[u.p]==='高'?' <span style="color:#fde68a">(+1)</span>':''}<br>${'◆'.repeat(u.en)+'◇'.repeat(3-u.en)} ${aura(u)?'羁绊 +20%':''}${f.terrain[u.p]!=='地'?'<br><span class="land90">'+TERRAIN_INFO95[f.terrain[u.p]]+'</span>':''}${duo8(18,19)?'<br><span style="color:#ffdb83;font-size:11px">✦ 诗社暴击 +15%</span>':''}${duo8(20,21)?'<br><span style="color:#86efac;font-size:11px">✦ 湖畔回血 +8%/回合</span>':''}
+${f.bad.some(b=>b.h&&b.boss)?(f.round%bossPeriod===0?'<br><span class="boss90">⚠ Boss 本回合 1.6× 强击！</span>':f.round%bossPeriod===bossPeriod-1?'<br><span class="boss90 next">⏳ Boss 下回合 1.6× 蓄力</span>':''):''}
+<hr>${isBarrel?'<b>💥 魔能炸药桶</b><br>引爆对周围 2 格敌军造成 <b>'+blastDmg95()+'</b> 点真实伤害，并连锁引爆相邻炸药桶！<br>'+(barrelOk?btn('explode95','💥 引爆炸药桶 · 真伤 '+blastDmg95(),timer2,true):'<small>不在射程内，移近后再引爆</small>'):v?v.name+'　HP '+v.h+(f.terrain[v.p]!=='地'?'<span class="land90">'+TERRAIN_INFO95[f.terrain[v.p]]+'</span>':'')+'<br>射程 '+effRange95(v)+' · 移动 '+v.mov+'<br>':''}
+${isBarrel?'':ok?[0,1,2].map(k=>{let a=forecast(u,v,k);return btn('hit'+k,['普攻',skill[u.i],'终极技'][k]+' · '+a.dmg,timer2||k===1&&u.cd||k===2&&u.en<3,k===0)}).join('')+'<br>命中 '+forecast(u,v,0).hit+'% · 暴击 '+forecast(u,v,0).crit+'%':heal?btn('heal','治疗',timer2):v?'目标不在攻击范围内':u.moved?'选红框敌人 / 橙框炸药桶，或待机':'点蓝格移动或选择目标'}
 <br>${btn('wait4','待机',timer2)}${btn('smart','代为行动',timer2)}`}
 <hr><b>战场日志</b><small>${f.log.join('<br>')}</small></div></div>`
 }
@@ -10785,21 +11241,57 @@ function ring(g,c,r,y,thick=.02){
   let o=part(g,new T.TorusGeometry(r,thick,6,48),c,0,y,0,{mat:{emissive:c,emissiveIntensity:.35}});o.rotation.x=Math.PI/2;return o
 }
 
-// Upgraded tactile diorama board
-let green=['#5e9a7c','#7e8598','#6eb2cf','#8277b5','#986077','#998067'][region]
-let greenSide=['#345c49','#474d5e','#3b6e87','#4a4073','#5b3246','#5b4938'][region]
+// Upgraded tactile 3D diorama board (10 chapters + Endless Tower + 6 new 3D terrain blocks!)
+let palIdx=f&&f.tower?10:(f?Math.floor(f.n/5):region)
+let green=['#5e9a7c','#7e8598','#6eb2cf','#8277b5','#986077','#998067','#b38b59','#524b5c','#57609e','#4f756d','#4b538c'][palIdx]||'#5e9a7c'
+let greenSide=['#345c49','#474d5e','#3b6e87','#4a4073','#5b3246','#5b4938','#6e5232','#2c2733','#313763','#2a4440','#272c54'][palIdx]||'#345c49'
 if(!show)for(let p of cells){
   let x=X(p)-4.5,z=Y(p)-3.5,t=f.terrain[p]
-  let topCol=({林:'#2d6e59',城:'#9498ad',桥:'#d4a266',河:'#2b8fd6',箱:'#d99138'})[t]||green
-  let sideCol=({林:'#1a4236',城:'#525568',桥:'#805832',河:'#16548a',箱:'#80521c'})[t]||greenSide
+  let topCol=({林:'#2d6e59',城:'#9498ad',桥:'#d4a266',河:'#2b8fd6',箱:'#d99138',山:'#596070',高:'#d8be86',泉:'#38bdf8',火:'#d9480f',阵:'#7c3aed',桶:'#8a5a3c'})[t]||green
+  let sideCol=({林:'#1a4236',城:'#525568',桥:'#805832',河:'#16548a',箱:'#80521c',山:'#2d3240',高:'#8f7545',泉:'#164e63',火:'#6b1d07',阵:'#3b1875',桶:'#4a2e1c'})[t]||greenSide
   if(t==='河'){
     box(S,sideCol,x,-.22,z,.98,.18,.98)
-    let wt=part(S,new T.BoxGeometry(.96,.04,.96),topCol,x,-.12,z,{mat:{transparent:true,opacity:.88,emissive:'#1d6ca8',emissiveIntensity:.28}})
+    part(S,new T.BoxGeometry(.96,.04,.96),topCol,x,-.12,z,{mat:{transparent:true,opacity:.88,emissive:'#1d6ca8',emissiveIntensity:.28}})
     box(S,'#a5e4ff',x-.14,-.095,z+.08,.44,.012,.04)
     box(S,'#d4f4ff',x+.16,-.095,z-.12,.28,.012,.035)
+  }else if(t==='火'){
+    box(S,'#2b1414',x,-.21,z,.98,.18,.98)
+    part(S,new T.BoxGeometry(.94,.06,.94),'#ea580c',x,-.1,z,{mat:{emissive:'#f97316',emissiveIntensity:.75}})
+    part(S,new T.BoxGeometry(.56,.018,.08),'#fde047',x-.1,-.06,z+.12,{mat:{emissive:'#facc15',emissiveIntensity:1.1}})
+    part(S,new T.BoxGeometry(.38,.018,.07),'#fed7aa',x+.16,-.06,z-.18,{mat:{emissive:'#fb923c',emissiveIntensity:1.0}})
+  }else if(t==='高'){
+    box(S,sideCol,x,-.04,z,.98,.46,.98,{out:.02})
+    box(S,topCol,x,.215,z,.95,.085,.95)
+    box(S,'#fef3c7',x,.26,z+.45,.88,.025,.05)
+    box(S,'#fef3c7',x,.26,z-.45,.88,.025,.05)
+  }else if(t==='泉'){
+    box(S,sideCol,x,-.18,z,.98,.2,.98)
+    box(S,'#94a3b8',x,-.045,z,.95,.075,.95)
+    part(S,new T.CylinderGeometry(.36,.36,.04,16),'#38bdf8',x,.01,z,{mat:{emissive:'#0ea5e9',emissiveIntensity:.85,transparent:true,opacity:.92}})
+    let sr=ring(S,'#bae6fd',.39,.04,.025);sr.position.set(x,.04,z)
+    part(S,new T.OctahedronGeometry(.08),'#e0f2fe',x,.22,z,{mat:{emissive:'#7dd3fc',emissiveIntensity:1.1}})
+  }else if(t==='阵'){
+    box(S,sideCol,x,-.18,z,.98,.2,.98)
+    box(S,'#2e1065',x,-.045,z,.95,.075,.95)
+    let r1=ring(S,'#e879f9',.38,.02,.026);r1.position.set(x,.02,z)
+    let r2=ring(S,'#38bdf8',.24,.035,.018);r2.position.set(x,.035,z)
+    for(let a=0;a<4;a++){let ang=a*Math.PI/2+.78;part(S,new T.OctahedronGeometry(.055),'#f0abfc',x+Math.cos(ang)*.34,.15,z+Math.sin(ang)*.34,{mat:{emissive:'#d946ef',emissiveIntensity:1}})}
   }else{
     box(S,sideCol,x,-.18,z,.98,.2,.98)
     box(S,topCol,x,-.045,z,.95,.075,.95)
+  }
+  if(t==='山'){
+    box(S,'#475569',x,.16,z,.82,.34,.82,{out:.03})
+    cone(S,'#64748b',x-.08,.56,z-.06,.42,.62,.1,7,{out:.04})
+    cone(S,'#94a3b8',x+.2,.42,z+.14,.28,.44,.06,6,{out:.035})
+    cone(S,'#e2e8f0',x-.08,.81,z-.06,.14,.16,0,7)
+  }
+  if(t==='桶'){
+    blobShadow(group(S,x,0,z),.72,.008)
+    part(S,new T.CylinderGeometry(.24,.22,.46,12),'#b91c1c',x,.23,z,{out:.04})
+    part(S,new T.CylinderGeometry(.255,.255,.055,12),'#1e293b',x,.13,z,{metal:true})
+    part(S,new T.CylinderGeometry(.255,.255,.055,12),'#1e293b',x,.34,z,{metal:true})
+    part(S,new T.SphereGeometry(.085,8,8),'#fde047',x,.52,z,{mat:{emissive:'#facc15',emissiveIntensity:1.35}})
   }
   if(t==='林'){
     cone(S,'#5b3a29',x-.26,.09,z,.05,.24,0.04,6)
@@ -10851,7 +11343,7 @@ if(!monster&&heroCon>=6){
 
 // Upgraded Detailed Monsters (Slime / Bat / Boss & Golem)
 if(monster){
-  let hue=['#2e7266','#3e355e','#76bbef','#6a499f','#a23580','#4a457c','#7ee853','#7b3aa3','#e34f29'][i]||'#6a499f'
+  let hue=['#2e7266','#3e355e','#76bbef','#6a499f','#a23580','#4a457c','#7ee853','#7b3aa3','#e34f29','#14b8a6','#dc2626','#7c3aed','#d97706'][i]||'#6a499f'
   let darkHue=new T.Color(hue).multiplyScalar(.55)
   let eyeCol=u.boss?'#ffdf66':'#ff5533'
   if(i===6){
@@ -10907,7 +11399,11 @@ if(monster){
     cone(mw,'#2b2238',0,.34,0,.045,.9,.04,6)
     part(mw,new T.BoxGeometry(.16,.72,.06),u.boss?'#ff8066':'#a4b0c7',0,.86,0,{metal:true,out:.045})
     part(mw,new T.BoxGeometry(.36,.07,.12),'#ffcb57',0,.5,0,{metal:true})
-    if(u.boss||i<6){
+    if(u.boss||i<6||i>=9){
+      if(i===9){for(let q of [-1,1]){let w=group(body,q*.38,1.0,-.14);w.rotation.z=-q*.25;for(let m=0;m<3;m++)part(w,new T.BoxGeometry(.48,.16,.04),m===0?'#99f6e4':'#0d9488',q*(.26+m*.06),.12-m*.12,0,{mat:{emissive:'#2dd4bf',emissiveIntensity:.35}})}}
+      if(i===10){part(body,new T.OctahedronGeometry(.22),'#fb923c',0,.86,.3,{mat:{emissive:'#f97316',emissiveIntensity:1.3}});ring(body,'#fb923c',.66,.1,.025)}
+      if(i===11){let ah=ring(body,'#e879f9',.74,1.18,.025);ah.rotation.x=.5;let ah2=ring(body,'#fde047',.56,1.18,.02);ah2.rotation.x=-.4}
+      if(i===12){let gh=group(body,0,1.05,-.32);ring(gh,'#f59e0b',.68,0,.04);for(let m=0;m<10;m++){let a=m*Math.PI/5;part(gh,new T.BoxGeometry(.12,.18,.05),'#fde047',Math.cos(a)*.74,Math.sin(a)*.74,0,{metal:true}).rotation.z=a};part(gh,new T.OctahedronGeometry(.2),'#34d399',0,0,.04,{mat:{emissive:'#10b981',emissiveIntensity:1.2}})}
       // Dark crown + floating menacing boss halo
       for(let m=-2;m<=2;m++)cone(head,'#ffcb57',m*.095,.28,.16,.04,.22-.025*Math.abs(m),0,5).rotation.x=-.15
       let bh=ring(body,'#ff4d6d',.78,1.02,.025);bh.rotation.x=Math.PI/2-.22;bh.position.z=-.38
@@ -11232,7 +11728,7 @@ return g
 }
 
 if(!show){
-for(let u of live()){let g=model(u,f.team.indexOf(u));g.position.set(X(u.p)-4.5,0,Y(u.p)-3.21);g.rotation.x=-.52;g.scale.setScalar(u.bad?.53:.319)}
+for(let u of live()){let g=model(u,f.team.indexOf(u)),elev=f.terrain[u.p]==='高'?.26:0;g.position.set(X(u.p)-4.5,elev,Y(u.p)-3.21);g.rotation.x=-.52;g.scale.setScalar(u.bad?.53:.319)}
 renderer.render(S,C);dispose();return
 }
 
@@ -11388,7 +11884,7 @@ ${done()===56&&!s.r.pick?[0,1,2].map(j=>btn('pick'+j,'自选 '+names[j])).join('
 }
 function restore(data){
 let {state:x,study:y}=data,r=x.r,num=v=>Number.isSafeInteger(v)&&v>=0,idx=j=>num(j)&&j<names.length,dict=o=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.entries(o).every(([k,v])=>String(+k)===k&&idx(+k)&&num(v))
-if((x.guarantee8!==undefined&&typeof x.guarantee8!=="boolean")||(x.upChoice8!==undefined&&x.upChoice8!==0&&x.upChoice8!==1)||x.pity>79||x.ten>9||(r.jobs&&(!dict(r.jobs)||Object.values(r.jobs).some(v=>v>3)))||(r.con&&(!dict(r.con)||Object.values(r.con).some(v=>v>6)))||(r.pulls&&!Array.isArray(r.pulls))||data.version!==2||![x.cash,x.n,x.ten,x.pity,x.dust,r.clear,r.gold,r.stones,r.books,r.count].every(num)||r.clear>30||![x.cards,r.rank,r.eq,r.bond].every(dict)||!idx(x.pet)||!x.cards[x.pet]||!Array.isArray(r.team)||!r.team.length||r.team.length>5||!r.team.every(j=>idx(j)&&x.cards[j])||!Array.isArray(r.bag)||r.bag.length!==6||!r.bag.every(num)||![r.flags,r.reviews,x.paid].every(a=>Array.isArray(a)&&a.every(v=>typeof v==='string'))||!y||!Object.entries(y).every(([k,v])=>ids.includes(k)&&['todo','review','done'].includes(v)))throw Error()
+if((x.guarantee8!==undefined&&typeof x.guarantee8!=="boolean")||(x.upChoice8!==undefined&&x.upChoice8!==0&&x.upChoice8!==1)||x.pity>79||x.ten>9||(r.jobs&&(!dict(r.jobs)||Object.values(r.jobs).some(v=>v>3)))||(r.con&&(!dict(r.con)||Object.values(r.con).some(v=>v>6)))||(r.pulls&&!Array.isArray(r.pulls))||data.version!==2||![x.cash,x.n,x.ten,x.pity,x.dust,r.clear,r.gold,r.stones,r.books,r.count].every(num)||r.clear>50||(r.tower95&&(typeof r.tower95!=='object'||Array.isArray(r.tower95)||![r.tower95.floor,r.tower95.best,r.tower95.dailyDay,r.tower95.dailyDone].every(num)))||![x.cards,r.rank,r.eq,r.bond].every(dict)||!idx(x.pet)||!x.cards[x.pet]||!Array.isArray(r.team)||!r.team.length||r.team.length>5||!r.team.every(j=>idx(j)&&x.cards[j])||!Array.isArray(r.bag)||r.bag.length!==6||!r.bag.every(num)||![r.flags,r.reviews,x.paid].every(a=>Array.isArray(a)&&a.every(v=>typeof v==='string'))||!y||!Object.entries(y).every(([k,v])=>ids.includes(k)&&['todo','review','done'].includes(v)))throw Error()
 if(r.spent71!=null&&(!num(r.spent71)||!dict(r.xp71)||!r.best71||Object.values(r.best71).some(z=>!num(z)||z>3)||!Array.isArray(r.log71)||!r.log71.every(z=>z&&[z.n,z.pts,z.gold,z.books,z.stones,z.stars].every(num)&&z.stars<=3&&Array.isArray(z.items)&&z.items.every(v=>num(v)&&v<=5))||(r.catch71!=null&&!num(r.catch71))))throw Error()
 if(x.archive72&& (Array.isArray(x.archive72)||typeof x.archive72!=='object'||!Object.values(x.archive72).every(v=>['review','done'].includes(v))))throw Error()
 if(x.journal){let a=x.journal;if(!Array.isArray(a.days)||!a.days.every(num)||!Array.isArray(a.entries)||!a.entries.every(z=>z&&num(z.n)&&num(z.d)&&typeof z.key==='string'&&typeof z.label==='string')||!a.pending||typeof a.pending!=='object'||Array.isArray(a.pending)||!Object.values(a.pending).every(num))throw Error()}
@@ -11409,14 +11905,24 @@ else if(k==='shCon'){s.r.con??={};let cur=conOf(s.pet);if(s.dust>=120&&cur<6){s.
 else if(k==='cinema')cinema=!cinema
 else if(k==='study71'){sky.close();return}
 else if(k==='again71'||k==='next71'){
-let n=f.n+Number(k==='next71')
-if(!energy71()||n>=30||n>r.clear||progDone()<Math.floor(n/5)*10)return
-region=Math.floor(n/5);start(n);sky.scrollTop=0
+let n=f.n+Number(k==='next71'),reg=Math.floor(n/5)
+if(!energy71()||n>=TOTAL_STAGES95||n>r.clear||progDone()<chapNeed95(reg))return
+region=reg;start(n);sky.scrollTop=0
 }
-else if(k==='deploy'&&energy71())f.intro=false
+else if(k==='towerGo95'||k==='towerReplay95'||k==='towerNext95'||k==='towerAgain95'){
+let tw=towerState95(),can=towerFreeLeft95()>0||energy71()>0
+if(r.clear<30||!can)return
+let fl=k==='towerGo95'?tw.floor:k==='towerReplay95'?Math.max(1,tw.best):k==='towerNext95'?(f.tower+1):f.tower
+startTower95(fl);sky.scrollTop=0
+}
+else if(k==='deploy'&&(f.tower?(towerFreeLeft95()>0||energy71()>0):energy71()))f.intro=false
 else if(k.startsWith('tile'))tile4(j)
 else if(k==='smart')turn()
 else if(k==='pass')enemyPhase()
+else if(k==='explode95'){
+let u=who()
+if(f.target&&f.target.barrel&&f.terrain[f.target.p]==='桶'&&dist(u.p,f.target.p)<=effRange95(u)){detonate95(u,f.target.p);u.used=true;next4()}
+}
 else if(k==='wait4'||k==='heal'||k.startsWith('hit')){
 let u=who()
 if(k==='heal'){let v=f.target,before=v.h;v.h=Math.min(v.max,v.h+2*u.atk);u.points=(u.points||0)+v.h-before;if(cinema&&!broken)queue.push({u:{...u},v:{...v},n:before-v.h,k:1})}
@@ -11439,7 +11945,7 @@ else if(k.startsWith('sweep')&&energy71()){
   if(j<r.clear&&(r.best71[j]||0)>=3){r.spent71++;r.gold+=gold;r.books+=books;save();startSound();bell([523,659,784,1047]);flash('⚡ 扫荡第 '+(j+1)+' 关成功！+'+gold+' 金 · +'+books+' 经验书');render();return}
 }
 else if(k.startsWith('go')&&energy71()){start(j);sky.scrollTop=0}
-else if(k==='back'){stop();f=null;region=Math.min(5,Math.floor(progDone()/10),Math.floor(r.clear/5))}
+else if(k==='back'){stop();let wasCh=f&&!f.tower?Math.floor(f.n/5):region;f=null;region=Math.min(lands.length-1,wasCh);while(region>0&&progDone()<chapNeed95(region))region--}
 else if(k==='auto'){f.fx=null;if(timer2)stop();else timer2=setInterval(()=>{if(!show){turn(2);render()}},620)}
 else if(['atk','skill','ult'].includes(k))turn(['atk','skill','ult'].indexOf(k))
 else if(k.startsWith('pick')&&confirm('选择'+names[j]+'？已有角色将获得 6 石。')){if(s.cards[j])r.stones+=6;else s.cards[j]=1;s.pet=j;r.pick=true;tab=1}

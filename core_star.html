@@ -2925,7 +2925,7 @@ window.T10_EASY_SVG = {
   G: `<svg viewBox="0 0 110 86" class="ez-svg"><polygon points="15,72 95,72 48,12" fill="rgba(124,58,237,0.06)" stroke="#0F223D" stroke-width="1.8"/><line x1="48" y1="12" x2="55" y2="72" stroke="#7C3AED" stroke-width="1.4" stroke-dasharray="3 2"/><line x1="15" y1="72" x2="71.5" y2="42" stroke="#7C3AED" stroke-width="1.4" stroke-dasharray="3 2"/><line x1="95" y1="72" x2="31.5" y2="42" stroke="#7C3AED" stroke-width="1.4" stroke-dasharray="3 2"/><circle cx="52.7" cy="52" r="4" fill="#7C3AED"/><text x="58" y="51" font-size="10" font-weight="800" fill="#7C3AED">G</text></svg>`,
   I: `<svg viewBox="0 0 110 86" class="ez-svg"><polygon points="15,72 95,72 48,12" fill="rgba(4,120,87,0.06)" stroke="#0F223D" stroke-width="1.8"/><circle cx="51.13" cy="50.64" r="21.36" fill="rgba(4,120,87,0.12)" stroke="#047857" stroke-width="1.6"/><circle cx="51.13" cy="50.64" r="3.4" fill="#047857"/><line x1="51.13" y1="50.64" x2="51.13" y2="72" stroke="#047857" stroke-width="1.4" stroke-dasharray="2 2"/><text x="55" y="48" font-size="10" font-weight="800" fill="#047857">I</text><text x="54" y="65" font-size="8.5" font-weight="700" fill="#047857">r</text></svg>`,
   J: `<svg viewBox="0 0 110 86" class="ez-svg"><circle cx="55.00" cy="48.55" r="40.48" fill="none" stroke="rgba(29,78,216,0.45)" stroke-width="1.4" stroke-dasharray="3 2"/><polygon points="22,72 88,72 46,9.08" fill="rgba(29,78,216,0.05)" stroke="#0F223D" stroke-width="1.8"/><line x1="55.00" y1="48.55" x2="22" y2="72" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="55.00" y1="48.55" x2="88" y2="72" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="55.00" y1="48.55" x2="46" y2="9.08" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="55.00" cy="48.55" r="3.6" fill="#1D4ED8"/><text x="61" y="49" font-size="10" font-weight="800" fill="#1D4ED8">J</text></svg>`,
-  H: `<svg viewBox="0 0 110 86" class="ez-svg"><polygon points="15,72 95,72 45,12" fill="rgba(185,28,28,0.05)" stroke="#0F223D" stroke-width="1.8"/><line x1="45" y1="12" x2="45" y2="72" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="3 2"/><line x1="15" y1="72" x2="73" y2="45.6" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="3 2"/><rect x="45" y="65" width="7" height="7" fill="none" stroke="#B91C1C" stroke-width="1"/><circle cx="45" cy="57" r="3.8" fill="#B91C1C"/><text x="31" y="54" font-size="10" font-weight="800" fill="#B91C1C">H</text></svg>`,
+  H: `<svg viewBox="0 0 110 86" class="ez-svg"><polygon points="15,72 95,72 45,12" fill="rgba(185,28,28,0.05)" stroke="#0F223D" stroke-width="1.8"/><line x1="45" y1="12" x2="45" y2="72" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="3 2"/><line x1="15" y1="72" x2="62.21" y2="32.66" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="3 2"/><rect x="45" y="65" width="7" height="7" fill="none" stroke="#B91C1C" stroke-width="1"/><polyline points="57.60,36.50 61.44,41.11 66.05,37.27" fill="none" stroke="#B91C1C" stroke-width="1"/><circle cx="45" cy="47" r="3.8" fill="#B91C1C"/><text x="31" y="45" font-size="10" font-weight="800" fill="#B91C1C">H</text></svg>`,
   SIM_AHA: `<svg viewBox="0 0 320 155" class="prob-svg" style="max-width:340px;margin:8px auto 2px;">
     <polygon points="35,128 245,128 245,28" fill="rgba(4,120,87,0.12)" stroke="#047857" stroke-width="2"/>
     <polygon points="182,128 245,128 245,28 182,58" fill="rgba(245,196,81,0.38)" stroke="#B45309" stroke-width="1.6"/>
@@ -3580,26 +3580,32 @@ window.PROBLEM_DIAGRAMS = {
   },
 
   'T3-L3-3': () => {
-    // Line y = 2x - 3, C(0,7), foot P(4,5) -> check: 2(4)-3=5, slope CP = (5-7)/4 = -1/2 (perp to 2!)
-    const sx = x => 95 + x * 28, sy = y => 185 - y * 17;
+    // EXACT UNIFORM scale s = 17.5 so CP ⊥ L is visually and mathematically 90°!
+    const s = 17.5, sx = x => 92 + x * s, sy = y => 160 - y * s;
+    // Unit vectors at P(4,5) in screen coords: along L down-left (-1, 2)/sqrt5, along PC (-2, -1)/sqrt5
+    const u = [-1 / Math.sqrt(5), 2 / Math.sqrt(5)], v = [-2 / Math.sqrt(5), -1 / Math.sqrt(5)], d = 9;
+    const Px = sx(4), Py = sy(5);
+    const ra = `${(Px+u[0]*d).toFixed(1)},${(Py+u[1]*d).toFixed(1)} ${(Px+(u[0]+v[0])*d).toFixed(1)},${(Py+(u[1]+v[1])*d).toFixed(1)} ${(Px+v[0]*d).toFixed(1)},${(Py+v[1]*d).toFixed(1)}`;
     return `<svg viewBox="0 0 300 235" class="prob-svg">
       <line x1="25" y1="${sy(0)}" x2="275" y2="${sy(0)}" stroke="#94A3B8"/>
       <line x1="${sx(0)}" y1="12" x2="${sx(0)}" y2="225" stroke="#94A3B8"/>
-      <line x1="${sx(-1)}" y1="${sy(-5)}" x2="${sx(5.5)}" y2="${sy(8)}" stroke="#1D4ED8" stroke-width="2.2"/>
-      <line x1="${sx(0)}" y1="${sy(7)}" x2="${sx(4)}" y2="${sy(5)}" class="aux" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 3"/>
-      <circle cx="${sx(0)}" cy="${sy(7)}" r="4.5" fill="#0F223D"/><text x="${sx(0)+7}" y="${sy(7)+3}" font-size="11" font-weight="700">C(0, 7)</text>
-      <circle cx="${sx(4)}" cy="${sy(5)}" r="4.5" fill="#B91C1C"/><text x="${sx(4)+7}" y="${sy(5)+4}" font-size="11" font-weight="700" fill="#B91C1C">P (CP ⊥ L)</text>
+      <line x1="${sx(-0.5)}" y1="${sy(-4)}" x2="${sx(5.4)}" y2="${sy(7.8)}" stroke="#1D4ED8" stroke-width="2.2"/>
+      <line x1="${sx(0)}" y1="${sy(7)}" x2="${Px}" y2="${Py}" class="aux" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${ra}" class="aux" fill="none" stroke="#B91C1C" stroke-width="1.3"/>
+      <circle cx="${sx(0)}" cy="${sy(7)}" r="4.5" fill="#0F223D"/><text x="${sx(0)-48}" y="${sy(7)+3}" font-size="11" font-weight="700">C(0, 7)</text>
+      <circle cx="${Px}" cy="${Py}" r="4.5" fill="#B91C1C"/><text x="${Px+8}" y="${Py+4}" font-size="11" font-weight="700" fill="#B91C1C">P (CP ⊥ L)</text>
       <circle cx="${sx(1.5)}" cy="${sy(0)}" r="3.5" fill="#1D4ED8"/><text x="${sx(1.5)+6}" y="${sy(0)+13}" font-size="9.5" fill="#475569">(1.5, 0)</text>
-      <circle cx="${sx(0)}" cy="${sy(-3)}" r="3.5" fill="#1D4ED8"/><text x="${sx(0)-36}" y="${sy(-3)+4}" font-size="9.5" fill="#475569">(0, −3)</text>
-      <text x="${sx(4.4)}" y="${sy(7.3)}" font-size="10.5" font-weight="700" fill="#1D4ED8">L: y = 2x−3</text>
+      <circle cx="${sx(0)}" cy="${sy(-3)}" r="3.5" fill="#1D4ED8"/><text x="${sx(0)-44}" y="${sy(-3)+4}" font-size="9.5" fill="#475569">(0, −3)</text>
+      <text x="${sx(5.4)+5}" y="${sy(7.6)}" font-size="10.5" font-weight="700" fill="#1D4ED8">L: y = 2x−3</text>
     </svg>`;
   },
 
   'T5-L1-1': () => {
+    // Exact collinear line through (70, 49) and (204, 165): slope = 116/134 = 58/67
     return `<svg viewBox="0 0 280 210" class="prob-svg">
       <line x1="25" y1="165" x2="255" y2="165" stroke="#64748B" stroke-width="1.3"/>
       <line x1="70" y1="20" x2="70" y2="195" stroke="#64748B" stroke-width="1.3"/>
-      <line x1="48" y1="29" x2="232" y2="190" stroke="#1D4ED8" stroke-width="2.4"/>
+      <line x1="46.55" y1="28.70" x2="230.80" y2="188.20" stroke="#1D4ED8" stroke-width="2.4"/>
       <circle cx="70" cy="49" r="4.5" fill="#B91C1C"/><text x="78" y="48" font-size="11" font-weight="700" fill="#B91C1C">4</text>
       <circle cx="204" cy="165" r="4.5" fill="#B91C1C"/><text x="200" y="182" font-size="11" font-weight="700" fill="#B91C1C">2</text>
       <text x="54" y="178" font-size="10.5" fill="#475569">O</text>
@@ -3648,37 +3654,61 @@ window.PROBLEM_DIAGRAMS = {
   },
 
   'T7-L2-1': () => {
-    const sx = x => 35 + x * 3.8, sy = y => 115 - y * 2.5;
+    // EXACT UNIFORM scale s = 3.2 so Γ (slope -5/3) is genuinely perpendicular to L (slope 3/5)!
+    const s = 3.2, sx = x => 58 + x * s, sy = y => 92 - y * s;
+    const hyp = Math.hypot(5, 3);
+    const u = [5 / hyp, -3 / hyp], v = [-3 / hyp, -5 / hyp], d = 8.5;
+    const Mx = sx(25), My = sy(-15);
+    const ra = `${(Mx+u[0]*d).toFixed(1)},${(My+u[1]*d).toFixed(1)} ${(Mx+(u[0]+v[0])*d).toFixed(1)},${(My+(u[1]+v[1])*d).toFixed(1)} ${(Mx+v[0]*d).toFixed(1)},${(My+v[1]*d).toFixed(1)}`;
     return `<svg viewBox="0 0 300 225" class="prob-svg">
-      <line x1="15" y1="${sy(0)}" x2="285" y2="${sy(0)}" stroke="#94A3B8"/>
+      <line x1="18" y1="${sy(0)}" x2="285" y2="${sy(0)}" stroke="#94A3B8"/>
       <line x1="${sx(0)}" y1="15" x2="${sx(0)}" y2="215" stroke="#94A3B8"/>
-      <line x1="${sx(-2)}" y1="${sy(-31.2)}" x2="${sx(58)}" y2="${sy(4.8)}" stroke="#1D4ED8" stroke-width="2.2"/>
-      <line x1="${sx(11)}" y1="${sy(8.3)}" x2="${sx(37)}" y2="${sy(-35)}" class="aux" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 3"/>
+      <line x1="${sx(-8)}" y1="${sy(-34.8)}" x2="${sx(62)}" y2="${sy(7.2)}" stroke="#1D4ED8" stroke-width="2.2"/>
+      <line x1="${sx(7)}" y1="${sy(15)}" x2="${sx(37)}" y2="${sy(-35)}" class="aux" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${ra}" class="aux" fill="none" stroke="#B91C1C" stroke-width="1.3"/>
       <circle cx="${sx(50)}" cy="${sy(0)}" r="4" fill="#0F223D"/><text x="${sx(50)-12}" y="${sy(0)+15}" font-size="10" font-weight="700">A(50,0)</text>
-      <circle cx="${sx(0)}" cy="${sy(-30)}" r="4" fill="#0F223D"/><text x="${sx(0)+6}" y="${sy(-30)+4}" font-size="10" font-weight="700">B(0,−30)</text>
-      <circle cx="${sx(25)}" cy="${sy(-15)}" r="3.5" fill="#B91C1C"/><text x="${sx(25)+6}" y="${sy(-15)+4}" font-size="9.5" fill="#B91C1C">M(25,−15)</text>
-      <circle cx="${sx(16)}" cy="${sy(0)}" r="4" fill="#047857"/><text x="${sx(16)-14}" y="${sy(0)-9}" font-size="10" font-weight="700" fill="#047857">D</text>
-      <text x="${sx(48)}" y="${sy(8)}" font-size="10" fill="#1D4ED8" font-weight="700">L</text>
-      <text x="${sx(12)}" y="${sy(11)}" class="aux" font-size="10" fill="#B91C1C" font-weight="700">Γ (⊥ bisector)</text>
+      <circle cx="${sx(0)}" cy="${sy(-30)}" r="4" fill="#0F223D"/><text x="${sx(0)+6}" y="${sy(-30)+14}" font-size="10" font-weight="700">B(0,−30)</text>
+      <circle cx="${Mx}" cy="${My}" r="3.5" fill="#B91C1C"/><text x="${Mx+7}" y="${My+12}" font-size="9.5" fill="#B91C1C">M(25,−15)</text>
+      <circle cx="${sx(16)}" cy="${sy(0)}" r="4" fill="#047857"/><text x="${sx(16)-14}" y="${sy(0)-9}" font-size="10" font-weight="700" fill="#047857">D(16,0)</text>
+      <text x="${sx(58)}" y="${sy(10)}" font-size="10" fill="#1D4ED8" font-weight="700">L</text>
+      <text x="${sx(9)}" y="${sy(16)}" class="aux" font-size="10" fill="#B91C1C" font-weight="700">Γ (⊥ bisector)</text>
     </svg>`;
   },
 
   'T7-L2-3': () => {
+    // EXACT geometry: A(0,0), E(60,0), D(80,0), B(21.6, 28.8), C(67.2, 9.6)
+    // AB = 36, BE = 48, AE = 60 (3-4-5); EC = 12, CD = 16, ED = 20 (3-4-5); AB // EC; ∠BEC = ∠ECD = 90°!
+    const s = 3.0, sx = x => 30 + x * s, sy = y => 148 - y * s;
+    const A = [sx(0), sy(0)], E = [sx(60), sy(0)], D = [sx(80), sy(0)];
+    const B = [sx(21.6), sy(28.8)], C = [sx(67.2), sy(9.6)];
+    // Parallel chevron arrow helper on segment P->Q
+    const parArrow = (P, Q) => {
+      const mx = (P[0] + Q[0]) * 0.5, my = (P[1] + Q[1]) * 0.5;
+      const dx = Q[0] - P[0], dy = Q[1] - P[1], len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+      const p1 = [mx - ux * 5 + nx * 4, my - uy * 5 + ny * 4];
+      const p2 = [mx + ux * 2, my + uy * 2];
+      const p3 = [mx - ux * 5 - nx * 4, my - uy * 5 - ny * 4];
+      return `<polyline points="${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)} ${p3[0].toFixed(1)},${p3[1].toFixed(1)}" fill="none" stroke="#047857" stroke-width="1.6"/>`;
+    };
     return `<svg viewBox="0 0 300 185" class="prob-svg">
-      <polygon points="45,150 45,35 205,150 255,150 255,105 205,150" fill="none" stroke="none"/>
-      <polyline points="45,150 45,35 205,150" fill="rgba(29,78,216,0.06)" stroke="#0F223D" stroke-width="2"/>
-      <polyline points="45,150 255,150 255,105 205,150" fill="rgba(4,120,87,0.06)" stroke="#0F223D" stroke-width="2"/>
-      <line x1="205" y1="150" x2="255" y2="150" stroke="#0F223D" stroke-width="2"/>
-      <line x1="45" y1="35" x2="255" y2="105" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4 3"/>
-      <text x="32" y="34" font-size="12" font-weight="700">B</text>
-      <text x="32" y="156" font-size="12" font-weight="700">A</text>
-      <text x="200" y="167" font-size="12" font-weight="700">E</text>
-      <text x="260" y="156" font-size="12" font-weight="700">D</text>
-      <text x="260" y="103" font-size="12" font-weight="700">C</text>
-      <text x="16" y="96" font-size="10" fill="#475569">36</text>
-      <text x="260" y="131" font-size="10" fill="#475569">16</text>
-      <text x="216" y="124" font-size="10" fill="#047857">12</text>
-      <text x="135" y="167" font-size="10" fill="#64748B">AD = 80</text>
+      <polygon points="${A} ${B} ${E}" fill="rgba(29,78,216,0.06)" stroke="none"/>
+      <polygon points="${E} ${C} ${D}" fill="rgba(4,120,87,0.08)" stroke="none"/>
+      <polygon points="${A} ${B} ${C} ${D}" fill="none" stroke="#0F223D" stroke-width="2"/>
+      <line x1="${B[0]}" y1="${B[1]}" x2="${E[0]}" y2="${E[1]}" stroke="#1D4ED8" stroke-width="1.9"/>
+      <line x1="${E[0]}" y1="${E[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#047857" stroke-width="2"/>
+      <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#047857" stroke-width="2"/>
+      ${parArrow(A, B)}${parArrow(E, C)}
+      <text x="${A[0]-14}" y="${A[1]+4}" font-size="12" font-weight="700">A</text>
+      <text x="${B[0]-4}" y="${B[1]-9}" font-size="12" font-weight="700">B</text>
+      <text x="${C[0]+4}" y="${C[1]-6}" font-size="12" font-weight="700">C</text>
+      <text x="${D[0]+6}" y="${D[1]+4}" font-size="12" font-weight="700">D</text>
+      <text x="${E[0]-4}" y="${E[1]+16}" font-size="12" font-weight="700">E</text>
+      <text x="${(A[0]+B[0])/2-20}" y="${(A[1]+B[1])/2-4}" font-size="10.5" font-weight="700" fill="#047857">36</text>
+      <text x="${(E[0]+C[0])/2-15}" y="${(E[1]+C[1])/2-4}" font-size="10" font-weight="700" fill="#047857">12</text>
+      <text x="${(C[0]+D[0])/2+5}" y="${(C[1]+D[1])/2-2}" font-size="10.5" font-weight="700" fill="#475569">16</text>
+      <text x="${(A[0]+D[0])/2-22}" y="${A[1]+29}" font-size="10.5" font-weight="700" fill="#64748B">AD = 80</text>
+      <text x="195" y="42" class="aux" font-size="9.5" font-weight="700" fill="#B91C1C">AE=60, ED=20, BE=48</text>
     </svg>`;
   },
 
@@ -3720,23 +3750,50 @@ window.PROBLEM_DIAGRAMS = {
   },
 
   'T8-L1-1': () => {
-    // Circle centre (155, 118), r=68. A, B symmetric on right-bottom/top, P on left
-    const cx=168, cy=112, r=62;
-    const A=[cx-31, cy-53.7], B=[cx-31, cy+53.7], P=[cx-124, cy], C=[cx+60, cy-15.5];
-    return `<svg viewBox="0 0 300 225" class="prob-svg">
+    // EXACT geometry: ∠QPR = 70° (∠APO = 35°), ∠CAQ = 58°, ∠CBR = 67°, ∠ACB = 55°!
+    const d2r = d => d * Math.PI / 180;
+    const cx = 166, cy = 116, r = 58;
+    const OP = r / Math.sin(d2r(35)); // 101.12
+    const P = [cx - OP, cy];
+    const angA = -125, angB = 125; // central angle AOB = 110° -> ∠APB = 70°!
+    // ∠CAQ = 58° => central arc AC = 116° => angC = -125 + 116 = -9°; check arc BC = 125 - (-9) = 134° => ∠CBR = 67°!
+    const angC = -9;
+    const pt = deg => [cx + r * Math.cos(d2r(deg)), cy + r * Math.sin(d2r(deg))];
+    const A = pt(angA), B = pt(angB), C = pt(angC);
+    const tA = [Math.cos(d2r(-35)), Math.sin(d2r(-35))]; // unit ray P->A->Q
+    const tB = [Math.cos(d2r(35)), Math.sin(d2r(35))];   // unit ray P->B->R
+    const Q = [A[0] + tA[0] * 56, A[1] + tA[1] * 56];
+    const R = [B[0] + tB[0] * 56, B[1] + tB[1] * 56];
+    const arcPath = (V, P1, P2, rad) => {
+      const a1 = Math.atan2(P1[1] - V[1], P1[0] - V[0]);
+      const a2 = Math.atan2(P2[1] - V[1], P2[0] - V[0]);
+      let diff = a2 - a1;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      const sweep = diff >= 0 ? 1 : 0;
+      const s = [V[0] + rad * Math.cos(a1), V[1] + rad * Math.sin(a1)];
+      const e = [V[0] + rad * Math.cos(a2), V[1] + rad * Math.sin(a2)];
+      return `M ${s[0].toFixed(1)},${s[1].toFixed(1)} A ${rad},${rad} 0 0,${sweep} ${e[0].toFixed(1)},${e[1].toFixed(1)}`;
+    };
+    return `<svg viewBox="0 0 300 232" class="prob-svg">
       <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#0F223D" stroke-width="2"/>
-      <line x1="${P[0]}" y1="${P[1]}" x2="${A[0]+45}" y2="${A[1]-26}" stroke="#B45309" stroke-width="1.9"/>
-      <line x1="${P[0]}" y1="${P[1]}" x2="${B[0]+45}" y2="${B[1]+26}" stroke="#B45309" stroke-width="1.9"/>
-      <polyline points="${A[0]},${A[1]} ${C[0]},${C[1]} ${B[0]},${B[1]}" fill="none" stroke="#1D4ED8" stroke-width="2"/>
-      <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="aux" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4 3"/>
-      <text x="${P[0]-12}" y="${P[1]+4}" font-size="12" font-weight="700">P</text>
-      <text x="${A[0]-4}" y="${A[1]-10}" font-size="11.5" font-weight="700">A</text>
-      <text x="${B[0]-4}" y="${B[1]+17}" font-size="11.5" font-weight="700">B</text>
-      <text x="${C[0]+6}" y="${C[1]+4}" font-size="11.5" font-weight="700" fill="#1D4ED8">C</text>
-      <text x="${A[0]+47}" y="${A[1]-26}" font-size="11" font-weight="700" fill="#B45309">Q</text>
-      <text x="${B[0]+47}" y="${B[1]+30}" font-size="11" font-weight="700" fill="#B45309">R</text>
-      <text x="${A[0]+9}" y="${A[1]+2}" font-size="9.5" fill="#B45309">58°</text>
-      <text x="${B[0]+9}" y="${B[1]+7}" font-size="9.5" fill="#B45309">67°</text>
+      <line x1="${P[0].toFixed(1)}" y1="${P[1].toFixed(1)}" x2="${Q[0].toFixed(1)}" y2="${Q[1].toFixed(1)}" stroke="#B45309" stroke-width="1.9"/>
+      <line x1="${P[0].toFixed(1)}" y1="${P[1].toFixed(1)}" x2="${R[0].toFixed(1)}" y2="${R[1].toFixed(1)}" stroke="#B45309" stroke-width="1.9"/>
+      <polyline points="${A[0].toFixed(1)},${A[1].toFixed(1)} ${C[0].toFixed(1)},${C[1].toFixed(1)} ${B[0].toFixed(1)},${B[1].toFixed(1)}" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+      <line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" class="aux" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="${arcPath(A, Q, C, 20)}" fill="none" stroke="#B45309" stroke-width="1.3"/>
+      <path d="${arcPath(B, C, R, 20)}" fill="none" stroke="#B45309" stroke-width="1.3"/>
+      <circle cx="${A[0].toFixed(1)}" cy="${A[1].toFixed(1)}" r="2.8" fill="#0F223D"/>
+      <circle cx="${B[0].toFixed(1)}" cy="${B[1].toFixed(1)}" r="2.8" fill="#0F223D"/>
+      <circle cx="${C[0].toFixed(1)}" cy="${C[1].toFixed(1)}" r="2.8" fill="#1D4ED8"/>
+      <text x="${(P[0]-14).toFixed(1)}" y="${(P[1]+4).toFixed(1)}" font-size="12" font-weight="700">P</text>
+      <text x="${(A[0]-11).toFixed(1)}" y="${(A[1]-9).toFixed(1)}" font-size="11.5" font-weight="700">A</text>
+      <text x="${(B[0]-11).toFixed(1)}" y="${(B[1]+16).toFixed(1)}" font-size="11.5" font-weight="700">B</text>
+      <text x="${(C[0]+6).toFixed(1)}" y="${(C[1]+4).toFixed(1)}" font-size="11.5" font-weight="700" fill="#1D4ED8">C</text>
+      <text x="${(Q[0]+4).toFixed(1)}" y="${(Q[1]+2).toFixed(1)}" font-size="11" font-weight="700" fill="#B45309">Q</text>
+      <text x="${(R[0]+4).toFixed(1)}" y="${(R[1]+5).toFixed(1)}" font-size="11" font-weight="700" fill="#B45309">R</text>
+      <text x="${(A[0]+22).toFixed(1)}" y="${(A[1]-1).toFixed(1)}" font-size="9.5" font-weight="700" fill="#B45309">58°</text>
+      <text x="${(B[0]+22).toFixed(1)}" y="${(B[1]+1).toFixed(1)}" font-size="9.5" font-weight="700" fill="#B45309">67°</text>
     </svg>`;
   },
 
@@ -3749,59 +3806,143 @@ window.PROBLEM_DIAGRAMS = {
       <line x1="${cx-43.2}" y1="${cy-57.6}" x2="${cx+43.2}" y2="${cy-57.6}" stroke="#047857" stroke-width="2"/>
       <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+43.2}" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="4 3"/>
       <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-57.6}" stroke="#047857" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <rect x="${cx-8}" y="${cy+43.2-8}" width="8" height="8" fill="none" stroke="#1D4ED8" stroke-width="1.1"/>
+      <rect x="${cx-8}" y="${cy-57.6}" width="8" height="8" fill="none" stroke="#047857" stroke-width="1.1"/>
       <line x1="${cx}" y1="${cy}" x2="${cx+57.6}" y2="${cy+43.2}" class="aux" stroke="#B91C1C" stroke-width="1.8"/>
       <circle cx="${cx}" cy="${cy}" r="3.5" fill="#0F223D"/><text x="${cx-14}" y="${cy+4}" font-size="11" font-weight="700">O</text>
+      <text x="${cx-5}" y="${cy+57}" font-size="10" font-weight="700" fill="#1D4ED8">M</text>
+      <text x="${cx-5}" y="${cy-62}" font-size="10" font-weight="700" fill="#047857">N</text>
       <text x="${cx-70}" y="${cy+47}" font-size="11" font-weight="700">A</text><text x="${cx+62}" y="${cy+47}" font-size="11" font-weight="700">B</text>
       <text x="${cx-56}" y="${cy-55}" font-size="11" font-weight="700">C</text><text x="${cx+48}" y="${cy-55}" font-size="11" font-weight="700">D</text>
-      <text x="${cx+4}" y="${cy+28}" font-size="9.5" fill="#1D4ED8">OM=6</text>
-      <text x="${cx+4}" y="${cy-26}" font-size="9.5" fill="#047857">ON=?</text>
-      <text x="${cx+22}" y="${cy+18}" class="aux" font-size="9.5" font-weight="700" fill="#B91C1C">r=10</text>
+      <text x="${cx+5}" y="${cy+27}" font-size="9.5" fill="#1D4ED8">OM=6</text>
+      <text x="${cx+5}" y="${cy-26}" font-size="9.5" fill="#047857">ON=?</text>
+      <text x="${cx+24}" y="${cy+18}" class="aux" font-size="9.5" font-weight="700" fill="#B91C1C">r=10</text>
     </svg>`;
   },
 
   'T8-L1-3': () => {
-    // Circle QRTU centred at (190,115), r=62. PRT straight line through R(152,165) to T(242,81)
-    return `<svg viewBox="0 0 320 220" class="prob-svg">
-      <circle cx="195" cy="112" r="64" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
-      <polygon points="150,66 150,158 242,155 248,78" fill="rgba(29,78,216,0.05)" stroke="#0F223D" stroke-width="1.8"/>
-      <line x1="72" y1="158" x2="250" y2="155" stroke="#0F223D" stroke-width="2"/>
-      <line x1="72" y1="158" x2="150" y2="66" stroke="#0F223D" stroke-width="2"/>
-      <line x1="38" y1="186" x2="122" y2="118" stroke="#B45309" stroke-width="2"/>
-      <text x="58" y="160" font-size="12" font-weight="700">P</text>
-      <text x="142" y="57" font-size="12" font-weight="700">Q</text>
-      <text x="145" y="176" font-size="12" font-weight="700">R</text>
-      <text x="247" y="164" font-size="12" font-weight="700">T</text>
-      <text x="254" y="79" font-size="12" font-weight="700">U</text>
-      <text x="116" y="114" font-size="10.5" font-weight="700" fill="#B45309">V</text>
-      <text x="29" y="196" font-size="10.5" font-weight="700" fill="#B45309">W</text>
-      <text x="218" y="96" font-size="10" fill="#1D4ED8">72°</text>
-      <text x="86" y="148" font-size="10" fill="#B45309">48°</text>
+    // EXACT 2-CIRCLE GEOMETRY:
+    // △PQR: ∠QPR=60°, ∠PQR=48°, ∠QRP=72° -> Circle 1 (PQR) drawn clearly!
+    // PRT horizontal straight line; VW tangent to Circle 1 at P (outside Circle 1!), V on same side of PQ as R -> ∠RPV=48° EXACT!
+    // Circle 2 passes through Q, R, T, U in order -> ∠QRT=108° => ∠QUT=72° EXACT!
+    const d2r = d => d * Math.PI / 180;
+    const P = [72, 146], R = [156, 146], T = [242, 146];
+    const PR = R[0] - P[0]; // 84
+    const PQ = PR * Math.sin(d2r(72)) / Math.sin(d2r(48)); // 107.498
+    const Q = [P[0] + PQ * Math.cos(d2r(60)), P[1] - PQ * Math.sin(d2r(60))]; // (125.75, 52.90)
+    // Circumcircle 1 (PQR)
+    const R1 = PR / (2 * Math.sin(d2r(48))); // 56.52
+    const O1 = [(P[0] + R[0]) / 2, P[1] - R1 * Math.cos(d2r(48))]; // (114, 108.18)
+    // Tangent VW to Circle 1 at P: radius O1->P = (-42, 37.82), tangent unit = (cos 48°, sin 48°)
+    const tv = [Math.cos(d2r(48)), Math.sin(d2r(48))];
+    const V = [P[0] + tv[0] * 62, P[1] + tv[1] * 62];
+    const W = [P[0] - tv[0] * 48, P[1] - tv[1] * 48];
+    // Circumcircle 2 (QRTU) via circumcentre of Q, R, T
+    const cc = (A, B, C) => {
+      const D = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1]));
+      const ux = ((A[0]**2 + A[1]**2) * (B[1] - C[1]) + (B[0]**2 + B[1]**2) * (C[1] - A[1]) + (C[0]**2 + C[1]**2) * (A[1] - B[1])) / D;
+      const uy = ((A[0]**2 + A[1]**2) * (C[0] - B[0]) + (B[0]**2 + B[1]**2) * (A[0] - C[0]) + (C[0]**2 + C[1]**2) * (B[0] - A[0])) / D;
+      return { x: ux, y: uy, r: Math.hypot(A[0] - ux, A[1] - uy) };
+    };
+    const C2 = cc(Q, R, T);
+    // Pick U on upper-right arc of Circle 2 (automatically gives ∠QUT = 72° exact!)
+    const U = [C2.x + C2.r * Math.cos(d2r(-24)), C2.y + C2.r * Math.sin(d2r(-24))];
+    const arcPath = (V0, P1, P2, rad) => {
+      const a1 = Math.atan2(P1[1] - V0[1], P1[0] - V0[0]);
+      const a2 = Math.atan2(P2[1] - V0[1], P2[0] - V0[0]);
+      let diff = a2 - a1;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      const sweep = diff >= 0 ? 1 : 0;
+      const s = [V0[0] + rad * Math.cos(a1), V0[1] + rad * Math.sin(a1)];
+      const e = [V0[0] + rad * Math.cos(a2), V0[1] + rad * Math.sin(a2)];
+      return `M ${s[0].toFixed(1)},${s[1].toFixed(1)} A ${rad},${rad} 0 0,${sweep} ${e[0].toFixed(1)},${e[1].toFixed(1)}`;
+    };
+    return `<svg viewBox="0 0 335 225" class="prob-svg">
+      <circle cx="${O1[0].toFixed(1)}" cy="${O1[1].toFixed(1)}" r="${R1.toFixed(1)}" fill="rgba(180,83,9,0.035)" stroke="#0D9488" stroke-width="1.8"/>
+      <circle cx="${C2.x.toFixed(1)}" cy="${C2.y.toFixed(1)}" r="${C2.r.toFixed(1)}" fill="rgba(29,78,216,0.04)" stroke="#1D4ED8" stroke-width="1.8"/>
+      <polygon points="${Q[0].toFixed(1)},${Q[1].toFixed(1)} ${R[0]},${R[1]} ${T[0]},${T[1]} ${U[0].toFixed(1)},${U[1].toFixed(1)}" fill="rgba(29,78,216,0.05)" stroke="#0F223D" stroke-width="1.7"/>
+      <line x1="${P[0]}" y1="${P[1]}" x2="${T[0]}" y2="${T[1]}" stroke="#0F223D" stroke-width="2"/>
+      <line x1="${P[0]}" y1="${P[1]}" x2="${Q[0].toFixed(1)}" y2="${Q[1].toFixed(1)}" stroke="#0F223D" stroke-width="2"/>
+      <line x1="${W[0].toFixed(1)}" y1="${W[1].toFixed(1)}" x2="${V[0].toFixed(1)}" y2="${V[1].toFixed(1)}" stroke="#B45309" stroke-width="2.1"/>
+      <path d="${arcPath(P, R, V, 24)}" fill="none" stroke="#B45309" stroke-width="1.5"/>
+      <path d="${arcPath(U, Q, T, 22)}" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+      <path d="${arcPath(P, Q, R, 19)}" fill="none" stroke="#0D9488" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <circle cx="${P[0]}" cy="${P[1]}" r="3" fill="#B45309"/>
+      <circle cx="${Q[0].toFixed(1)}" cy="${Q[1].toFixed(1)}" r="2.8" fill="#0F223D"/>
+      <circle cx="${R[0]}" cy="${R[1]}" r="2.8" fill="#0F223D"/>
+      <circle cx="${T[0]}" cy="${T[1]}" r="2.8" fill="#0F223D"/>
+      <circle cx="${U[0].toFixed(1)}" cy="${U[1].toFixed(1)}" r="2.8" fill="#0F223D"/>
+      <text x="${P[0]-15}" y="${P[1]+10}" font-size="12" font-weight="800">P</text>
+      <text x="${(Q[0]-6).toFixed(1)}" y="${(Q[1]-9).toFixed(1)}" font-size="12" font-weight="800">Q</text>
+      <text x="${R[0]-5}" y="${R[1]+16}" font-size="12" font-weight="800">R</text>
+      <text x="${T[0]+6}" y="${T[1]+12}" font-size="12" font-weight="800">T</text>
+      <text x="${(U[0]+6).toFixed(1)}" y="${(U[1]+2).toFixed(1)}" font-size="12" font-weight="800">U</text>
+      <text x="${(V[0]+4).toFixed(1)}" y="${(V[1]+8).toFixed(1)}" font-size="11" font-weight="700" fill="#B45309">V</text>
+      <text x="${(W[0]-14).toFixed(1)}" y="${(W[1]+2).toFixed(1)}" font-size="11" font-weight="700" fill="#B45309">W</text>
+      <text x="${(U[0]-37).toFixed(1)}" y="${(U[1]+16).toFixed(1)}" font-size="10" font-weight="700" fill="#1D4ED8">72°</text>
+      <text x="${P[0]+27}" y="${P[1]+21}" font-size="10" font-weight="700" fill="#B45309">48°</text>
+      <text x="${P[0]+21}" y="${P[1]-7}" font-size="10" font-weight="700" fill="#0D9488">?</text>
+      <text x="${(Q[0]-2).toFixed(1)}" y="${(Q[1]+28).toFixed(1)}" class="aux" font-size="9.5" font-weight="700" fill="#B91C1C">48°</text>
+      <text x="${R[0]-27}" y="${R[1]-7}" class="aux" font-size="9.5" font-weight="700" fill="#B91C1C">72°</text>
     </svg>`;
   },
 
   'T8-L2-1': () => {
-    // Semi-circle ABQP centre O(160, 152), R_semi = 92; circle PQR tangent to AB at O (centre above O!)
-    return `<svg viewBox="0 0 320 215" class="prob-svg">
-      <path d="M 68,152 A 92,92 0 0,1 252,152" fill="none" stroke="#0F223D" stroke-width="2"/>
-      <line x1="55" y1="152" x2="265" y2="152" stroke="#B45309" stroke-width="2.2"/>
-      <circle cx="160" cy="96" r="56" fill="rgba(29,78,216,0.05)" stroke="#1D4ED8" stroke-width="1.9"/>
-      <line x1="68" y1="152" x2="213" y2="77" stroke="#0F223D" stroke-width="1.8"/>
-      <line x1="160" y1="152" x2="213" y2="77" class="aux" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4 3"/>
-      <line x1="160" y1="152" x2="115" y2="128" class="aux" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4 3"/>
-      <circle cx="160" cy="152" r="3.5" fill="#0F223D"/>
-      <text x="54" y="168" font-size="11.5" font-weight="700">A</text>
-      <text x="155" y="169" font-size="11.5" font-weight="700">O</text>
-      <text x="255" y="168" font-size="11.5" font-weight="700">B</text>
-      <text x="217" y="76" font-size="11.5" font-weight="700">Q</text>
-      <text x="103" y="121" font-size="11" font-weight="700">R</text>
-      <text x="156" y="34" font-size="11" font-weight="700" fill="#1D4ED8">T (75°)</text>
-      <text x="90" y="148" font-size="9.5" fill="#047857">x=?</text>
+    // EXACT GEOMETRY: Semi-circle ABQP centre O(160, 160), R_semi = 92; x = ∠BAQ = 25°!
+    // Q at 50° above OB; circle ORTQ tangent to AB at O and passing through Q -> r_s = 60.05; R on AQ ∩ circle; T on upper arc -> ∠RTQ = 75° EXACT!
+    const d2r = d => d * Math.PI / 180;
+    const O = [160, 160], Rs = 92;
+    const A = [O[0] - Rs, O[1]], B = [O[0] + Rs, O[1]];
+    const Q = [O[0] + Rs * Math.cos(d2r(50)), O[1] - Rs * Math.sin(d2r(50))]; // (219.14, 89.52)
+    const dxQ = Q[0] - O[0], dyQ = O[1] - Q[1];
+    const r2 = (dxQ * dxQ + dyQ * dyQ) / (2 * dyQ); // 60.05
+    const C2 = [O[0], O[1] - r2]; // (160, 99.95)
+    // Exact other intersection R of line AQ with circle C2:
+    const v = [Q[0] - A[0], Q[1] - A[1]];
+    const tR = 1 - 2 * ((Q[0] - C2[0]) * v[0] + (Q[1] - C2[1]) * v[1]) / (v[0] * v[0] + v[1] * v[1]);
+    const R = [A[0] + v[0] * tR, A[1] + v[1] * tR];
+    // Pick T on upper arc of small circle (angle -102° from C2) -> ∠RTQ = 75° EXACT!
+    const T = [C2[0] + r2 * Math.cos(d2r(-102)), C2[1] + r2 * Math.sin(d2r(-102))];
+    const arcPath = (V0, P1, P2, rad) => {
+      const a1 = Math.atan2(P1[1] - V0[1], P1[0] - V0[0]);
+      const a2 = Math.atan2(P2[1] - V0[1], P2[0] - V0[0]);
+      let diff = a2 - a1;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      const sweep = diff >= 0 ? 1 : 0;
+      const s = [V0[0] + rad * Math.cos(a1), V0[1] + rad * Math.sin(a1)];
+      const e = [V0[0] + rad * Math.cos(a2), V0[1] + rad * Math.sin(a2)];
+      return `M ${s[0].toFixed(1)},${s[1].toFixed(1)} A ${rad},${rad} 0 0,${sweep} ${e[0].toFixed(1)},${e[1].toFixed(1)}`;
+    };
+    return `<svg viewBox="0 0 320 205" class="prob-svg">
+      <path d="M ${A[0]},${A[1]} A ${Rs},${Rs} 0 0,1 ${B[0]},${B[1]}" fill="none" stroke="#0F223D" stroke-width="2"/>
+      <line x1="48" y1="${O[1]}" x2="272" y2="${O[1]}" stroke="#B45309" stroke-width="2.1"/>
+      <circle cx="${C2[0]}" cy="${C2[1].toFixed(1)}" r="${r2.toFixed(1)}" fill="rgba(29,78,216,0.05)" stroke="#1D4ED8" stroke-width="1.9"/>
+      <line x1="${A[0]}" y1="${A[1]}" x2="${Q[0].toFixed(1)}" y2="${Q[1].toFixed(1)}" stroke="#0F223D" stroke-width="1.8"/>
+      <polyline points="${R[0].toFixed(1)},${R[1].toFixed(1)} ${T[0].toFixed(1)},${T[1].toFixed(1)} ${Q[0].toFixed(1)},${Q[1].toFixed(1)}" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+      <line x1="${O[0]}" y1="${O[1]}" x2="${Q[0].toFixed(1)}" y2="${Q[1].toFixed(1)}" class="aux" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <line x1="${O[0]}" y1="${O[1]}" x2="${R[0].toFixed(1)}" y2="${R[1].toFixed(1)}" class="aux" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <path d="${arcPath(T, R, Q, 18)}" fill="none" stroke="#1D4ED8" stroke-width="1.4"/>
+      <path d="${arcPath(A, Q, O, 28)}" fill="none" stroke="#047857" stroke-width="1.4"/>
+      <circle cx="${O[0]}" cy="${O[1]}" r="3.4" fill="#0F223D"/>
+      <circle cx="${R[0].toFixed(1)}" cy="${R[1].toFixed(1)}" r="2.8" fill="#0F223D"/>
+      <circle cx="${Q[0].toFixed(1)}" cy="${Q[1].toFixed(1)}" r="2.8" fill="#0F223D"/>
+      <circle cx="${T[0].toFixed(1)}" cy="${T[1].toFixed(1)}" r="2.8" fill="#1D4ED8"/>
+      <text x="${A[0]-14}" y="${A[1]+16}" font-size="11.5" font-weight="700">A</text>
+      <text x="${O[0]-5}" y="${O[1]+17}" font-size="11.5" font-weight="700">O</text>
+      <text x="${B[0]+3}" y="${B[1]+16}" font-size="11.5" font-weight="700">B</text>
+      <text x="${(Q[0]+6).toFixed(1)}" y="${(Q[1]+1).toFixed(1)}" font-size="11.5" font-weight="700">Q</text>
+      <text x="${(R[0]-14).toFixed(1)}" y="${(R[1]-5).toFixed(1)}" font-size="11" font-weight="700">R</text>
+      <text x="${(T[0]-6).toFixed(1)}" y="${(T[1]-9).toFixed(1)}" font-size="11.5" font-weight="700" fill="#1D4ED8">T</text>
+      <text x="${(T[0]-3).toFixed(1)}" y="${(T[1]+29).toFixed(1)}" font-size="10" font-weight="700" fill="#1D4ED8">75°</text>
+      <text x="${A[0]+31}" y="${A[1]-4}" font-size="10" font-weight="700" fill="#047857">x=?</text>
     </svg>`;
   },
 
   'T8-L2-2': () => {
     const B=[160,28], A=[64,194], C=[256,194], R=[160,194], S=[88,152.5], T=[232,152.5];
-    return `<svg viewBox="0 0 320 225" class="prob-svg">
+    return `<svg viewBox="0 0 320 262" class="prob-svg">
       <line x1="48" y1="28" x2="272" y2="28" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 3"/>
       <circle cx="160" cy="138.7" r="110.7" fill="none" stroke="#94A3B8" stroke-width="1.7"/>
       <circle cx="160" cy="111" r="83" fill="rgba(29,78,216,0.05)" stroke="#1D4ED8" stroke-width="1.8"/>
@@ -3818,24 +3959,52 @@ window.PROBLEM_DIAGRAMS = {
   },
 
   'T8-L2-3': () => {
-    // Cyclic order A,B,C,D,E
-    const cx=155, cy=108, r=74;
-    const pt = deg => [cx + r*Math.cos(deg*Math.PI/180), cy + r*Math.sin(deg*Math.PI/180)];
-    const A=pt(215), B=pt(290), C=pt(350), D=pt(70), E=pt(145);
-    return `<svg viewBox="0 0 310 215" class="prob-svg">
+    // EXACT CYCLIC ARCS: AB=68° (∠ACB=34°), BC=108° (∠FDC=54°), CD=76° (∠DAC=38°), DA=108° (∠FCD=54°) -> sum=360°, FC=FD EXACT!
+    const d2r = d => d * Math.PI / 180;
+    const cx = 155, cy = 110, r = 76;
+    const pt = deg => [cx + r * Math.cos(d2r(deg)), cy + r * Math.sin(d2r(deg))];
+    const A = pt(202), B = pt(270), C = pt(18), D = pt(94), E = pt(148);
+    // Exact intersection F of AC and BD
+    const det = (A[0] - C[0]) * (B[1] - D[1]) - (A[1] - C[1]) * (B[0] - D[0]);
+    const t = ((A[0] - B[0]) * (B[1] - D[1]) - (A[1] - B[1]) * (B[0] - D[0])) / det;
+    const F = [A[0] + t * (C[0] - A[0]), A[1] + t * (C[1] - A[1])];
+    const tick = (P, Q) => {
+      const mx = (P[0] + Q[0]) * 0.5, my = (P[1] + Q[1]) * 0.5;
+      const dx = Q[0] - P[0], dy = Q[1] - P[1], len = Math.hypot(dx, dy);
+      const nx = -dy / len * 4.5, ny = dx / len * 4.5;
+      return `<line x1="${(mx-nx).toFixed(1)}" y1="${(my-ny).toFixed(1)}" x2="${(mx+nx).toFixed(1)}" y2="${(my+ny).toFixed(1)}" stroke="#B91C1C" stroke-width="1.8"/>`;
+    };
+    const arcPath = (V0, P1, P2, rad) => {
+      const a1 = Math.atan2(P1[1] - V0[1], P1[0] - V0[0]);
+      const a2 = Math.atan2(P2[1] - V0[1], P2[0] - V0[0]);
+      let diff = a2 - a1;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      const sweep = diff >= 0 ? 1 : 0;
+      const s = [V0[0] + rad * Math.cos(a1), V0[1] + rad * Math.sin(a1)];
+      const e = [V0[0] + rad * Math.cos(a2), V0[1] + rad * Math.sin(a2)];
+      return `M ${s[0].toFixed(1)},${s[1].toFixed(1)} A ${rad},${rad} 0 0,${sweep} ${e[0].toFixed(1)},${e[1].toFixed(1)}`;
+    };
+    return `<svg viewBox="0 0 310 220" class="prob-svg">
       <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#0F223D" stroke-width="2"/>
-      <line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1D4ED8" stroke-width="2"/>
-      <line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#1D4ED8" stroke-width="2"/>
-      <line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748B" stroke-width="1.3"/>
-      <polyline points="${A[0]},${A[1]} ${E[0]},${E[1]} ${D[0]},${D[1]}" fill="none" stroke="#047857" stroke-width="1.8"/>
-      <line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#64748B" stroke-width="1.3"/>
-      <line x1="${C[0]}" y1="${C[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#64748B" stroke-width="1.3"/>
-      <text x="${A[0]-15}" y="${A[1]+2}" font-size="11.5" font-weight="700">A</text>
-      <text x="${B[0]-2}" y="${B[1]-8}" font-size="11.5" font-weight="700">B</text>
-      <text x="${C[0]+6}" y="${C[1]+4}" font-size="11.5" font-weight="700">C</text>
-      <text x="${D[0]+2}" y="${D[1]+14}" font-size="11.5" font-weight="700">D</text>
-      <text x="${E[0]-15}" y="${E[1]+10}" font-size="11.5" font-weight="700" fill="#047857">E</text>
-      <text x="190" y="102" font-size="10.5" font-weight="700" fill="#1D4ED8">F</text>
+      <line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${C[0].toFixed(1)}" y2="${C[1].toFixed(1)}" stroke="#1D4ED8" stroke-width="2"/>
+      <line x1="${B[0].toFixed(1)}" y1="${B[1].toFixed(1)}" x2="${D[0].toFixed(1)}" y2="${D[1].toFixed(1)}" stroke="#1D4ED8" stroke-width="2"/>
+      <line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${D[0].toFixed(1)}" y2="${D[1].toFixed(1)}" stroke="#64748B" stroke-width="1.4"/>
+      <polyline points="${A[0].toFixed(1)},${A[1].toFixed(1)} ${E[0].toFixed(1)},${E[1].toFixed(1)} ${D[0].toFixed(1)},${D[1].toFixed(1)}" fill="none" stroke="#047857" stroke-width="1.9"/>
+      <line x1="${B[0].toFixed(1)}" y1="${B[1].toFixed(1)}" x2="${C[0].toFixed(1)}" y2="${C[1].toFixed(1)}" stroke="#64748B" stroke-width="1.4"/>
+      <line x1="${C[0].toFixed(1)}" y1="${C[1].toFixed(1)}" x2="${D[0].toFixed(1)}" y2="${D[1].toFixed(1)}" stroke="#64748B" stroke-width="1.4"/>
+      ${tick(F, C)}${tick(F, D)}
+      <path d="${arcPath(C, A, B, 22)}" fill="none" stroke="#B45309" stroke-width="1.4"/>
+      <path d="${arcPath(A, C, D, 22)}" fill="none" stroke="#047857" stroke-width="1.4"/>
+      <circle cx="${F[0].toFixed(1)}" cy="${F[1].toFixed(1)}" r="3.2" fill="#B91C1C"/>
+      <text x="${(A[0]-15).toFixed(1)}" y="${(A[1]+2).toFixed(1)}" font-size="11.5" font-weight="700">A</text>
+      <text x="${(B[0]-4).toFixed(1)}" y="${(B[1]-8).toFixed(1)}" font-size="11.5" font-weight="700">B</text>
+      <text x="${(C[0]+6).toFixed(1)}" y="${(C[1]+4).toFixed(1)}" font-size="11.5" font-weight="700">C</text>
+      <text x="${(D[0]-3).toFixed(1)}" y="${(D[1]+16).toFixed(1)}" font-size="11.5" font-weight="700">D</text>
+      <text x="${(E[0]-15).toFixed(1)}" y="${(E[1]+11).toFixed(1)}" font-size="11.5" font-weight="700" fill="#047857">E</text>
+      <text x="${(F[0]-15).toFixed(1)}" y="${(F[1]-5).toFixed(1)}" font-size="11" font-weight="800" fill="#B91C1C">F</text>
+      <text x="${(C[0]-45).toFixed(1)}" y="${(C[1]-12).toFixed(1)}" font-size="9.5" font-weight="700" fill="#B45309">34°</text>
+      <text x="${(A[0]+22).toFixed(1)}" y="${(A[1]+26).toFixed(1)}" font-size="9.5" font-weight="700" fill="#047857">38°</text>
     </svg>`;
   },
 
@@ -3857,40 +4026,95 @@ window.PROBLEM_DIAGRAMS = {
   },
 
   'T8-L3-2': () => {
-    return `<svg viewBox="0 0 300 220" class="prob-svg">
-      <circle cx="150" cy="122" r="56" fill="none" stroke="#0F223D" stroke-width="2"/>
-      <line x1="150" y1="18" x2="72" y2="128" stroke="#B45309" stroke-width="2"/>
-      <line x1="150" y1="18" x2="228" y2="128" stroke="#B45309" stroke-width="2"/>
-      <line x1="100" y1="96" x2="200" y2="96" stroke="#1D4ED8" stroke-width="2"/>
-      <circle cx="176" cy="171" r="4" fill="#B91C1C"/>
-      <line x1="176" y1="171" x2="176" y2="96" class="aux" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4 3"/>
-      <line x1="176" y1="171" x2="108" y2="122" class="aux" stroke="#047857" stroke-width="1.6" stroke-dasharray="4 3"/>
-      <line x1="176" y1="171" x2="222" y2="138" class="aux" stroke="#047857" stroke-width="1.6" stroke-dasharray="4 3"/>
-      <text x="146" y="13" font-size="11.5" font-weight="700">A</text>
-      <text x="86" y="96" font-size="11.5" font-weight="700">B</text>
-      <text x="206" y="96" font-size="11.5" font-weight="700">C</text>
-      <text x="180" y="185" font-size="11.5" font-weight="800" fill="#B91C1C">P</text>
-      <text x="181" y="136" class="aux" font-size="9.5" fill="#B91C1C">PD=?</text>
-      <text x="122" y="156" class="aux" font-size="9.5" fill="#047857">10</text>
-      <text x="202" y="160" class="aux" font-size="9.5" fill="#047857">15</text>
+    // EXACT GEOMETRY: O=(150, 126), r=56, A=(150, 20) -> tangents AB & AC touch circle at exact B & C!
+    // P on lower arc chosen so d(P, AB) : d(P, AC) = 10 : 15 EXACTLY, with exact perpendicular feet D, E, F!
+    const Ox = 150, Oy = 126, r = 56, Ay = 20, OA = Oy - Ay; // 106
+    const sinA = r / OA, cosA = Math.sqrt(1 - sinA * sinA);
+    const B = [Ox - r * cosA, Oy - r * sinA];
+    const C = [Ox + r * cosA, Oy - r * sinA];
+    // Extend tangents AB and AC cleanly past B and C
+    const uAB = [-sinA, cosA], uAC = [sinA, cosA];
+    const Bext = [Ox + uAB[0] * 172, Ay + uAB[1] * 172];
+    const Cext = [Ox + uAC[0] * 172, Ay + uAC[1] * 172];
+    // Outward unit normals at B and C: nB = (-cosA, -sinA), nC = (cosA, -sinA)
+    // Solve d(P, AB)/d(P, AC) = 10/15 = 2/3 for P = O + r*(cos t, sin t) on lower arc (t near 105°)
+    let bestT = 1.8, bestErr = 1e9;
+    for (let i = 0; i <= 4000; i++) {
+      const t = Math.PI * 0.52 + (i / 4000) * Math.PI * 0.44;
+      const cx0 = Math.cos(t), cy0 = Math.sin(t);
+      const dB = r * (1 - (-cosA * cx0 - sinA * cy0));
+      const dC = r * (1 - (cosA * cx0 - sinA * cy0));
+      const err = Math.abs(dB / dC - 10 / 15);
+      if (err < bestErr) { bestErr = err; bestT = t; }
+    }
+    const P = [Ox + r * Math.cos(bestT), Oy + r * Math.sin(bestT)];
+    // Exact perpendicular feet D on BC, E on AB, F on AC
+    const proj = (Pt, L0, u) => {
+      const t = (Pt[0] - L0[0]) * u[0] + (Pt[1] - L0[1]) * u[1];
+      return [L0[0] + u[0] * t, L0[1] + u[1] * t];
+    };
+    const D = [P[0], B[1]];
+    const E = proj(P, [Ox, Ay], uAB);
+    const F = proj(P, [Ox, Ay], uAC);
+    const raBox = (Foot, Dir1, Dir2, sz = 7.5) => {
+      const n1 = Math.hypot(Dir1[0], Dir1[1]), n2 = Math.hypot(Dir2[0], Dir2[1]);
+      const u1 = [Dir1[0] / n1, Dir1[1] / n1], u2 = [Dir2[0] / n2, Dir2[1] / n2];
+      const p1 = [Foot[0] + u1[0] * sz, Foot[1] + u1[1] * sz];
+      const p2 = [Foot[0] + (u1[0] + u2[0]) * sz, Foot[1] + (u1[1] + u2[1]) * sz];
+      const p3 = [Foot[0] + u2[0] * sz, Foot[1] + u2[1] * sz];
+      return `<polyline points="${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)} ${p3[0].toFixed(1)},${p3[1].toFixed(1)}" class="aux" fill="none" stroke="#047857" stroke-width="1.2"/>`;
+    };
+    return `<svg viewBox="0 0 300 222" class="prob-svg">
+      <circle cx="${Ox}" cy="${Oy}" r="${r}" fill="none" stroke="#0F223D" stroke-width="2"/>
+      <line x1="${Ox}" y1="${Ay}" x2="${Bext[0].toFixed(1)}" y2="${Bext[1].toFixed(1)}" stroke="#B45309" stroke-width="2"/>
+      <line x1="${Ox}" y1="${Ay}" x2="${Cext[0].toFixed(1)}" y2="${Cext[1].toFixed(1)}" stroke="#B45309" stroke-width="2"/>
+      <line x1="${B[0].toFixed(1)}" y1="${B[1].toFixed(1)}" x2="${C[0].toFixed(1)}" y2="${C[1].toFixed(1)}" stroke="#1D4ED8" stroke-width="2"/>
+      <line x1="${P[0].toFixed(1)}" y1="${P[1].toFixed(1)}" x2="${D[0].toFixed(1)}" y2="${D[1].toFixed(1)}" class="aux" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <line x1="${P[0].toFixed(1)}" y1="${P[1].toFixed(1)}" x2="${E[0].toFixed(1)}" y2="${E[1].toFixed(1)}" class="aux" stroke="#047857" stroke-width="1.7" stroke-dasharray="4 3"/>
+      <line x1="${P[0].toFixed(1)}" y1="${P[1].toFixed(1)}" x2="${F[0].toFixed(1)}" y2="${F[1].toFixed(1)}" class="aux" stroke="#047857" stroke-width="1.7" stroke-dasharray="4 3"/>
+      ${raBox(E, [P[0]-E[0], P[1]-E[1]], [-uAB[0], -uAB[1]])}
+      ${raBox(F, [P[0]-F[0], P[1]-F[1]], [-uAC[0], -uAC[1]])}
+      ${raBox(D, [P[0]-D[0], P[1]-D[1]], [1, 0])}
+      <circle cx="${B[0].toFixed(1)}" cy="${B[1].toFixed(1)}" r="2.8" fill="#0F223D"/>
+      <circle cx="${C[0].toFixed(1)}" cy="${C[1].toFixed(1)}" r="2.8" fill="#0F223D"/>
+      <circle cx="${P[0].toFixed(1)}" cy="${P[1].toFixed(1)}" r="3.8" fill="#B91C1C"/>
+      <text x="${Ox-4}" y="${Ay-6}" font-size="11.5" font-weight="700">A</text>
+      <text x="${(B[0]-15).toFixed(1)}" y="${(B[1]+2).toFixed(1)}" font-size="11.5" font-weight="700">B</text>
+      <text x="${(C[0]+6).toFixed(1)}" y="${(C[1]+2).toFixed(1)}" font-size="11.5" font-weight="700">C</text>
+      <text x="${(P[0]-5).toFixed(1)}" y="${(P[1]+16).toFixed(1)}" font-size="11.5" font-weight="800" fill="#B91C1C">P</text>
+      <text x="${(D[0]-4).toFixed(1)}" y="${(D[1]-6).toFixed(1)}" class="aux" font-size="10" font-weight="700" fill="#B91C1C">D</text>
+      <text x="${(E[0]-14).toFixed(1)}" y="${(E[1]+4).toFixed(1)}" class="aux" font-size="10" font-weight="700" fill="#047857">E</text>
+      <text x="${(F[0]+6).toFixed(1)}" y="${(F[1]+4).toFixed(1)}" class="aux" font-size="10" font-weight="700" fill="#047857">F</text>
+      <text x="${(P[0]+5).toFixed(1)}" y="${((P[1]+D[1])/2+2).toFixed(1)}" class="aux" font-size="9.5" font-weight="700" fill="#B91C1C">PD=?</text>
+      <text x="${((P[0]+E[0])/2-14).toFixed(1)}" y="${((P[1]+E[1])/2+11).toFixed(1)}" class="aux" font-size="9.5" font-weight="700" fill="#047857">10</text>
+      <text x="${((P[0]+F[0])/2+5).toFixed(1)}" y="${((P[1]+F[1])/2+12).toFixed(1)}" class="aux" font-size="9.5" font-weight="700" fill="#047857">15</text>
     </svg>`;
   },
 
   'T8-L3-3': () => {
-    // 13-14-15 scaled by 14: B(45,175), C(241,175), A(115, 175-168=7? Use scale 11: B(55,172), C(209,172), A(110,40), r=44, I(132,128))
+    // EXACT 13-14-15 scaled by 11: B(55,172), C(209,172), A(110,40), r=44, I(121,128)!
+    // Exact tangency points: Q on AB (AQ=7*11=77), R on BC (BR=6*11=66 -> (121,172)), P on CA (AP=7*11=77)
+    const A = [110, 40], B = [55, 172], C = [209, 172], I = [121, 128], r = 44;
+    const Q = [A[0] + (B[0] - A[0]) * (7 / 13), A[1] + (B[1] - A[1]) * (7 / 13)]; // (80.38, 111.08)
+    const P = [A[0] + (C[0] - A[0]) * (7 / 15), A[1] + (C[1] - A[1]) * (7 / 15)]; // (156.20, 101.60)
+    const R = [121, 172];
     return `<svg viewBox="0 0 285 205" class="prob-svg">
       <polygon points="110,40 55,172 209,172" fill="none" stroke="#0F223D" stroke-width="2"/>
-      <circle cx="132" cy="128" r="44" fill="rgba(29,78,216,0.08)" stroke="#1D4ED8" stroke-width="1.9"/>
-      <circle cx="132" cy="128" r="3" fill="#1D4ED8"/><text x="137" y="127" font-size="10.5" fill="#1D4ED8" font-weight="700">I (r=?)</text>
+      <circle cx="${I[0]}" cy="${I[1]}" r="${r}" fill="rgba(29,78,216,0.08)" stroke="#1D4ED8" stroke-width="1.9"/>
+      <line x1="${I[0]}" y1="${I[1]}" x2="${R[0]}" y2="${R[1]}" class="aux" stroke="#1D4ED8" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <circle cx="${Q[0].toFixed(1)}" cy="${Q[1].toFixed(1)}" r="2.8" fill="#B91C1C"/>
+      <circle cx="${P[0].toFixed(1)}" cy="${P[1].toFixed(1)}" r="2.8" fill="#B91C1C"/>
+      <circle cx="${R[0]}" cy="${R[1]}" r="2.8" fill="#B91C1C"/>
+      <circle cx="${I[0]}" cy="${I[1]}" r="3.2" fill="#1D4ED8"/><text x="${I[0]+6}" y="${I[1]-2}" font-size="10.5" fill="#1D4ED8" font-weight="700">I (r=?)</text>
       <text x="106" y="32" font-size="12" font-weight="700">A</text>
       <text x="41" y="180" font-size="12" font-weight="700">B</text>
       <text x="214" y="180" font-size="12" font-weight="700">C</text>
-      <text x="74" y="96" font-size="10.5" font-weight="700" fill="#B91C1C">Q</text>
-      <text x="164" y="96" font-size="10.5" font-weight="700" fill="#B91C1C">P</text>
-      <text x="128" y="188" font-size="10.5" font-weight="700" fill="#B91C1C">R</text>
-      <text x="58" y="114" font-size="9.5" fill="#64748B">13</text>
-      <text x="172" y="114" font-size="9.5" fill="#64748B">15</text>
-      <text x="150" y="186" font-size="9.5" fill="#64748B">14</text>
+      <text x="${(Q[0]-15).toFixed(1)}" y="${(Q[1]+2).toFixed(1)}" font-size="10.5" font-weight="700" fill="#B91C1C">Q</text>
+      <text x="${(P[0]+7).toFixed(1)}" y="${(P[1]+1).toFixed(1)}" font-size="10.5" font-weight="700" fill="#B91C1C">P</text>
+      <text x="${R[0]-4}" y="${R[1]+16}" font-size="10.5" font-weight="700" fill="#B91C1C">R</text>
+      <text x="64" y="142" font-size="9.5" fill="#64748B">13</text>
+      <text x="180" y="128" font-size="9.5" fill="#64748B">15</text>
+      <text x="158" y="186" font-size="9.5" fill="#64748B">14</text>
     </svg>`;
   },
 
@@ -6896,7 +7120,7 @@ window.MICRO_TIPS = {
         <div class="lab-title"><h4>${LP('Interactive Lab · 12.18 Q30 Animated Proof','交互动画 · 12.18 Q30 两圆内切证明')}</h4>
           <div class="lab-presets">${steps.map((s,i)=>`<button class="btn ${i===0?'btn-primary':''}" data-gs="${i}">${LP('Step','步')} ${i}</button>`).join('')}</div>
         </div>
-        <div class="lab-grid"><svg id="lab-t8-svg" class="lab-svg" viewBox="0 0 360 250"></svg><div class="lab-ctrl"><div class="lab-readout" id="lab-t8-out"></div></div></div>
+        <div class="lab-grid"><svg id="lab-t8-svg" class="lab-svg" viewBox="0 0 360 278"></svg><div class="lab-ctrl"><div class="lab-readout" id="lab-t8-out"></div></div></div>
       </div>`;
       const B=[180,32], A=[78,208], C=[282,208], R=[180,208], S=[103.5,164], T=[256.5,164];
       const draw=(s)=>{
